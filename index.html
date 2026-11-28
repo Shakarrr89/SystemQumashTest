@@ -495,6 +495,17 @@ body.locked>*:not(#gate){display:none!important}
 #adm table{width:100%;border-collapse:collapse;font-size:12.5px;direction:ltr}
 #adm th,#adm td{padding:8px 6px;border-bottom:1px solid #e5e9f2;text-align:start}
 #adm .gclose{margin-top:14px}
+
+/* ===== v8: month number badge, calendar nav buttons, tappable category rows ===== */
+.mnb{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .4em;margin-inline:.45em;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:.7em;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;vertical-align:.1em;direction:ltr;white-space:nowrap}
+#dpc .hd>.ib,.row.sb>.ib[data-a=calnav]{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:12px;display:grid;place-items:center;padding:0;background:var(--soft);border:1px solid var(--line);color:inherit;transition:transform .15s,background .2s}
+#dpc .hd>.ib:active,.row.sb>.ib[data-a=calnav]:active{transform:scale(.92)}
+#dpc .hd>.ib svg.i,.row.sb>.ib[data-a=calnav] svg.i{width:16px;height:16px}
+.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}.tap:active{background:var(--soft)}
+.cmsec .tx{flex-wrap:nowrap;align-items:center}
+.cmsec .tx .amt{margin-inline-start:auto;min-width:max-content}
+.edg{display:grid;place-items:center;width:28px;height:28px;flex:none;color:var(--muted);opacity:.7}.edg svg.i{width:15px;height:15px}
+
 </style>
 </head>
 <body class="locked">
@@ -3382,17 +3393,7 @@ H.stmpdf=async function(){if(!window.html2canvas||!window.jspdf)return toast(t('
   for(var i=0;i<pg.length;i++){var cv=await html2canvas(pg[i],{scale:2,backgroundColor:'#ffffff'});if(i)pdf.addPage();pdf.addImage(cv.toDataURL('image/jpeg',.92),'JPEG',0,0,210,297)}
   await saveFile(stmName(D)+'.pdf',pdf.output('blob'))}catch(e){toast(t('e_dl'),1)}w.remove()};
 H.stmprint=function(){var D=stmData(),ck=S.set.lang==='ckb',body=stmHTML(D),f=document.createElement('iframe');f.style.cssText='position:fixed;right:0;bottom:0;width:1px;height:1px;border:0;opacity:0';document.body.appendChild(f);
- var doc=f.contentDocument;doc.open();doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+stmName(D)+'</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet"><style>'+STMCSS+'@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}.sq-pg{break-after:page;page-break-after:always}.sq-pg:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-/* ===== v8: month number badge, calendar nav buttons, tappable category rows ===== */
-.mnb{display:inline-grid;place-items:center;min-width:1.75em;height:1.75em;padding:0 .4em;margin-inline:.45em;border-radius:999px;background:color-mix(in srgb,currentColor 14%,transparent);border:1px solid color-mix(in srgb,currentColor 22%,transparent);font-size:.7em;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums;vertical-align:.1em;direction:ltr;white-space:nowrap}
-#dpc .hd>.ib,.row.sb>.ib[data-a=calnav]{width:40px;height:40px;min-width:40px;min-height:40px;border-radius:12px;display:grid;place-items:center;padding:0;background:var(--soft);border:1px solid var(--line);color:inherit;transition:transform .15s,background .2s}
-#dpc .hd>.ib:active,.row.sb>.ib[data-a=calnav]:active{transform:scale(.92)}
-#dpc .hd>.ib svg.i,.row.sb>.ib[data-a=calnav] svg.i{width:16px;height:16px}
-.tap{cursor:pointer;-webkit-tap-highlight-color:transparent}.tap:active{background:var(--soft)}
-.cmsec .tx{flex-wrap:nowrap;align-items:center}
-.cmsec .tx .amt{margin-inline-start:auto;min-width:max-content}
-.edg{display:grid;place-items:center;width:28px;height:28px;flex:none;color:var(--muted);opacity:.7}.edg svg.i{width:15px;height:15px}
-</style></head><body>'+body+'</body></html>');doc.close();
+ var doc=f.contentDocument;doc.open();doc.write('<!DOCTYPE html><html><head><meta charset="UTF-8"><title>'+stmName(D)+'</title><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet"><style>'+STMCSS+'@page{size:A4;margin:0}html,body{margin:0;padding:0;background:#fff}.sq-pg{break-after:page;page-break-after:always}.sq-pg:last-child{break-after:auto;page-break-after:auto}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}</style></head><body>'+body+'</body></html>');doc.close();
  var go=function(){try{f.contentWindow.focus();f.contentWindow.print()}catch(e){toast(ck?'چاپکردن لێرە کار ناکات، PDF دابگرە':'Printing is blocked here. Download the PDF instead.',1)}setTimeout(function(){f.remove()},60000)};
  setTimeout(function(){(doc.fonts&&doc.fonts.ready?doc.fonts.ready:Promise.resolve()).then(go,go)},700)};
 ['dlg','pks','dps'].forEach(function(i){var d=$('#'+i);d.addEventListener('click',function(e){var r=d.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)d.close()});if(i!=='dlg')d.addEventListener('close',function(){if(!$('#dlg').open)document.documentElement.classList.remove('mo')})});
