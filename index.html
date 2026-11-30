@@ -486,6 +486,15 @@ font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;color:var(--g-text);box-s
 #gate .gbtn:active{transform:translateY(1px)}
 #gate .gbtn:disabled{opacity:.6;cursor:default}
 #gate .gfoot{font-size:11px;color:var(--g-muted);text-align:center;margin:20px 0 0;direction:ltr}
+#gate.sheet{position:fixed;inset:0;z-index:2147483600;background:rgba(8,12,24,.5);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#gate.sheet .gcard{position:relative}
+#gate .gx{display:none;position:absolute;top:14px;inset-inline-end:14px;width:32px;height:32px;border:0;border-radius:10px;background:var(--g-field);color:var(--g-muted);font-size:20px;line-height:1;cursor:pointer;place-items:center}
+#gate.sheet .gx{display:grid}
+#gate .gtoggle{display:block;width:100%;margin-top:14px;border:0;background:none;color:var(--g-accent);font:600 13px 'Noto Sans Arabic',Tahoma,Arial,sans-serif;cursor:pointer}
+#gate .gbtn2{background:var(--g-field);color:var(--g-text);border:1px solid var(--g-line);box-shadow:none}
+#gate .gkeep{text-align:center}
+#gate .gk-t{font-size:15px;font-weight:700;margin:6px 0 8px;direction:ltr}
+#gate .gk-s{font-size:12.5px;color:var(--g-muted);line-height:1.6;margin:0 0 16px;direction:ltr}
 body.locked>*:not(#gate){display:none!important}
 #gbar{position:fixed;bottom:10px;inset-inline-start:10px;z-index:9000;display:flex;gap:6px}
 #gbar button,#adm button{font:600 11.5px 'Noto Sans Arabic',Tahoma,Arial,sans-serif;padding:7px 12px;border-radius:10px;border:1px solid #d1d5db;background:#fff;color:#111827;cursor:pointer}
@@ -526,13 +535,15 @@ body.locked>*:not(#gate){display:none!important}
 <div id="toasts"></div>
 <div id="gate">
  <div class="gcard">
+  <button type="button" class="gx" id="g-close" aria-label="Close">&times;</button>
   <div class="gbrand">
    <div class="glogo">G</div>
    <div><div class="gname">Girfan</div><div class="gtag">Personal Finance</div></div>
   </div>
-  <h1 class="gh">چوونەژوورەوە</h1>
-  <p class="gsub">Sign in to your account</p>
+  <h1 class="gh" id="g-title">چوونەژوورەوە</h1>
+  <p class="gsub" id="g-sub">Sign in to your account</p>
   <form id="gate-form" novalidate>
+   <div id="g-name-w" style="display:none"><label for="g-name">Full name</label><div class="gfield"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg><input id="g-name" type="text" autocomplete="name" maxlength="60" placeholder="Your name"></div></div>
    <label for="g-email">Email</label>
    <div class="gfield"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><input id="g-email" type="email" autocomplete="username" placeholder="name@example.com" required></div>
    <label for="g-pass">Password</label>
@@ -542,7 +553,16 @@ body.locked>*:not(#gate){display:none!important}
    <p id="gate-msg" class="gerr" role="alert"></p>
    <button id="gate-login" type="submit" class="gbtn">Sign in</button>
   </form>
-  <p class="gfoot">Accounts are created by the administrator</p>
+  <button type="button" id="g-guest" class="gbtn gbtn2">Continue as guest</button>
+  <div id="g-keep" class="gkeep" style="display:none">
+   <p class="gk-t">This phone has data from guest mode</p>
+   <p class="gk-s">Add it to this account, or start this account empty. If the account already has data, guest data is not added.</p>
+   <button type="button" class="gbtn" onclick="gKeep(1)">Add it to this account</button>
+   <button type="button" class="gbtn gbtn2" onclick="gKeep(0)">Start empty</button>
+   <button type="button" class="gtoggle" onclick="gKeepCancel()">Back</button>
+  </div>
+  <button type="button" id="g-mode" class="gtoggle">New here? Create an account</button>
+  <p class="gfoot">Your data stays on this phone until you sign in</p>
  </div>
 </div>
 <svg width="0" height="0" style="position:absolute"><clipPath id="hc"><path d="M48 0V48H0z"/></clipPath>
@@ -600,13 +620,14 @@ body.locked>*:not(#gate){display:none!important}
   }
 
   function setMsg(m){msg.textContent=m||''}
-  function busy(b){btn.disabled=b;btn.textContent=b?'…':'Sign in'}
+  function busy(b){btn.disabled=b;btn.textContent=b?'…':(mode?'Create account':'Sign in')}
   function friendly(e){var m=(e&&e.message)||String(e);
+    if(/already registered|already exists/i.test(m))return 'An account with this email already exists. Sign in instead.';
     if(/invalid login/i.test(m))return 'Wrong email or password.';
     if(/email not confirmed/i.test(m))return 'This account is not confirmed. Ask the administrator.';
     if(/failed to fetch|networkerror|load failed/i.test(m))return 'No connection. Check your internet and try again.';
     return m}
-  function showLogin(m){form.style.display='';setMsg(m);busy(false);gate.classList.remove('boot');gate.classList.remove('hide')}
+  function showLogin(m){form.style.display='';$('g-guest').style.display='';setMsg(m);busy(false);gate.classList.remove('boot');gate.classList.remove('hide')}
 
   function readStored(){try{return JSON.parse(localStorage.getItem(AUTH_KEY)||'null')}catch(e){return null}}
   function storeSess(s){sess=s;if(s)rawSet.call(localStorage,AUTH_KEY,JSON.stringify(s));else rawRemove.call(localStorage,AUTH_KEY)}
@@ -653,7 +674,7 @@ body.locked>*:not(#gate){display:none!important}
       body:{user_id:sess.user.id,data:data,updated_at:new Date().toISOString()}});
   }
   function saveNow(){
-    if(!sess||!ready)return;
+    if(!sess||!ready||owner()!==sess.user.id||!Object.keys(heda()).length)return;
     setDirty(true);status();
     if(!navigator.onLine||syncing)return;
     syncing=true;
@@ -672,18 +693,24 @@ body.locked>*:not(#gate){display:none!important}
   window.addEventListener('pagehide',flush);
   document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')flush()});
 
+  /* Each device's local data is labelled with the account that owns it.
+     Local data is only ever uploaded to the account that owns it. */
+  var OWN_KEY='girfan-owner';
+  function owner(){try{return localStorage.getItem(OWN_KEY)}catch(e){return null}}
+  function setOwner(v){try{if(v)rawSet.call(localStorage,OWN_KEY,v);else rawRemove.call(localStorage,OWN_KEY)}catch(e){}}
+  function wipeLocal(){clearHeda();setDirty(false);try{indexedDB.deleteDatabase('heda-files')}catch(e){}}
+  function guestHasTx(){var h=heda();return Object.keys(h).some(function(k){try{var o=JSON.parse(h[k]);return !!(o&&o.tx&&o.tx.length)}catch(e){return false}})}
+  async function checkProfile(){
+    var rows=await rest('profiles?select=id&id=eq.'+sess.user.id);
+    if(!rows||!rows.length){var e=new Error('This account is not set up yet. Please try again in a moment.');e.noProfile=true;throw e}
+  }
   async function hydrate(){
     var rows=await rest('finance_snapshots?select=data&user_id=eq.'+sess.user.id);
     var cloud=rows&&rows[0]&&rows[0].data;
-    if(isDirty()&&Object.keys(heda()).length){
-      await push(heda());setDirty(false);
-    }else if(cloud&&Object.keys(cloud).length){
-      clearHeda();
-      Object.keys(cloud).forEach(function(k){rawSet.call(localStorage,k,cloud[k])});
-    }else{
-      var local=heda();
-      if(Object.keys(local).length)await push(local);
-    }
+    var local=heda(),hasLocal=Object.keys(local).length>0,hasCloud=!!(cloud&&Object.keys(cloud).length);
+    if(isDirty()&&hasLocal){await push(local);setDirty(false);return}
+    if(hasCloud){clearHeda();Object.keys(cloud).forEach(function(k){rawSet.call(localStorage,k,cloud[k])});setDirty(false);return}
+    if(hasLocal)await push(local);
   }
 
   function fillProfile(fullName,email){
@@ -699,6 +726,7 @@ body.locked>*:not(#gate){display:none!important}
 
   window.gUser={name:'',email:''};
   window.gAcct=function(){
+    if(!sess)return '<section class="card pad mb"><h2>هەژمار · Account</h2><div class="row sb wrap mt"><div><b style="font-size:15px">Guest</b><div class="sub">Your data stays on this phone until you sign in.</div></div><div class="row wrap"><button class="btn sm p" onclick="gAuth(0)">Sign in</button><button class="btn sm" onclick="gAuth(1)">Sign up</button></div></div></section>';
     var u=window.gUser||{name:'',email:''};
     var esc=function(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
     return '<section class="card pad mb"><h2>'+(isAdmin?'بەڕێوەبەر · Admin':'هەژمار · Account')+'</h2>'+
@@ -724,7 +752,7 @@ body.locked>*:not(#gate){display:none!important}
       catch(err){if(err.status)rows=await rest('profiles?select=role,email&id=eq.'+sess.user.id);else throw err}
     }catch(netErr){
       var c=cachedProfile();
-      if(!netErr.status&&c&&Object.keys(heda()).length){
+      if(!netErr.status&&c&&owner()===sess.user.id&&Object.keys(heda()).length){
         isAdmin=c.role==='admin';
         window.gUser={name:c.name,email:c.email};
         unlock();
@@ -739,6 +767,7 @@ body.locked>*:not(#gate){display:none!important}
     isAdmin=p.role==='admin';
     var email=sess.user.email||p.email||'';
     window.gUser={name:p.full_name||email.split('@')[0],email:email};
+    if(owner()!==sess.user.id){wipeLocal();setOwner(sess.user.id)}
     await hydrate();
     fillProfile(p.full_name,email);
     rest('profiles?id=eq.'+sess.user.id,{method:'PATCH',prefer:'return=minimal',body:{last_seen_at:new Date().toISOString()}}).catch(function(){});
@@ -781,7 +810,8 @@ body.locked>*:not(#gate){display:none!important}
     if(saveT){clearTimeout(saveT);saveT=null;saveNow()}
     try{if(sess)await authCall('/logout',{},sess.access_token)}catch(e){}
     storeSess(null);
-    clearHeda();
+    wipeLocal();
+    setOwner(null);
     location.reload();
   }
   window.gSignOut=function(){signOut()};
@@ -793,15 +823,71 @@ body.locked>*:not(#gate){display:none!important}
     eye.style.color=show?'var(--g-accent)':'';
   });
 
+  var mode=0;
+  function setMode(m){
+    mode=m;
+    $('g-title').textContent=m?'خۆتۆمارکردن':'چوونەژوورەوە';
+    $('g-sub').textContent=m?'Create an account to keep your data safe':'Sign in to your account';
+    $('g-name-w').style.display=m?'':'none';
+    pw.setAttribute('autocomplete',m?'new-password':'current-password');
+    $('g-mode').textContent=m?'Already have an account? Sign in':'New here? Create an account';
+    btn.textContent=m?'Create account':'Sign in';
+    setMsg('');
+  }
+  function openAuth(m){
+    $('g-keep').style.display='none';$('g-mode').style.display='';$('g-guest').style.display='none';form.style.display='';
+    gate.classList.remove('hide','boot');gate.classList.add('sheet');
+    setMode(m);busy(false);
+    setTimeout(function(){em.focus()},60);
+  }
+  function closeAuth(){
+    if($('g-keep').style.display!=='none')storeSess(null);
+    pw.value='';setMsg('');busy(false);
+    gate.classList.remove('sheet');gate.classList.add('hide');
+  }
+  function askKeep(){
+    form.style.display='none';$('g-mode').style.display='none';
+    $('g-keep').style.display='';busy(false);
+  }
+  /* Switching accounts always reloads, so no in-memory data from one account survives into another. */
+  function finishAuth(keep){
+    var uid=sess.user.id;
+    ready=false;
+    if(owner()!==uid){
+      if(keep&&owner()==='guest'){setOwner(uid);setDirty(false)}
+      else{wipeLocal();setOwner(uid)}
+    }
+    location.reload();
+  }
+  window.gKeep=function(k){finishAuth(!!k)};
+  window.gKeepCancel=function(){storeSess(null);$('g-keep').style.display='none';$('g-mode').style.display='';form.style.display='';busy(false)};
+  window.gAuth=function(m){openAuth(m?1:0)};
+  $('g-close').addEventListener('click',closeAuth);
+  $('g-guest').addEventListener('click',function(){startGuest()});
+  $('g-mode').addEventListener('click',function(){setMode(mode?0:1)});
+
   form.addEventListener('submit',async function(e){
     e.preventDefault();
     setMsg('');
-    var email=em.value.trim(), pass=pw.value;
+    var email=em.value.trim(), pass=pw.value, name=$('g-name').value.trim();
     if(!email||!pass){setMsg('Enter your email and password.');return}
+    if(mode&&pass.length<6){setMsg('Password must be at least 6 characters.');return}
     busy(true);
     try{
-      setSess(await authCall('/token?grant_type=password',{email:email,password:pass}));
-      await enter();
+      if(mode){
+        var j=await authCall('/signup',{email:email,password:pass,data:{full_name:name||email.split('@')[0]}});
+        if(!j||!j.access_token){
+          pw.value='';setMode(0);busy(false);
+          setMsg('Check your email to confirm your account, then sign in.');
+          return;
+        }
+        setSess(j);
+      }else{
+        setSess(await authCall('/token?grant_type=password',{email:email,password:pass}));
+      }
+      await checkProfile();
+      if(owner()==='guest'&&guestHasTx()){askKeep();return}
+      finishAuth(false);
     }catch(err){
       if(!sess||err.noProfile)storeSess(null);
       setMsg(friendly(err));
@@ -809,6 +895,11 @@ body.locked>*:not(#gate){display:none!important}
     }
   });
 
+  /* Guest mode: the app opens without an account. Data stays on this device, labelled 'guest'. */
+  function startGuest(){
+    if(owner()!=='guest'){wipeLocal();setOwner('guest')}
+    unlock();
+  }
   async function boot(){
     var saved=readStored();
     if(saved&&saved.refresh_token){
@@ -818,14 +909,16 @@ body.locked>*:not(#gate){display:none!important}
       setMsg('');
       try{await enter();return}
       catch(e){
-        if(e.noProfile||!sess)storeSess(null);
+        if(e.noProfile||!sess){storeSess(null);startGuest();return}
         showLogin(friendly(e));
         return;
       }
     }
     showLogin('');
   }
-  boot();
+  /* Start only after the whole page is parsed, so the app source block exists. */
+  function bootWhenReady(){if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot()}
+  bootWhenReady();
 })();
 </script>
 <script>
@@ -1830,789 +1923,9 @@ H.pkac=function(d){pkKeep();AF.cc=d.v;pkAdd()};
 H.pkcancel=function(){BK[cur.pk.b]()};
 H.pksave=function(){pkKeep();var n=(AF.cn||'').trim();if(!n)return toast(t('e_req'),1);var id='u'+uid();S.cats.push({id:id,name:n,emoji:AF.ce,color:AF.cc});persist();form[cur.pk.k]=id;BK[cur.pk.b]()};
 /* CSV import */
-var CSVD=`"TIME","TYPE","AMOUNT","CATEGORY","ACCOUNT","NOTES" 
-"Jul 01, 2025 1:53 AM","(+) Income","347250.00","Salary","Cash","" 
-"Jul 01, 2025 1:55 AM","(-) Expense","70000.00","Petrol","Cash","" 
-"Jul 01, 2025 1:56 AM","(-) Expense","70000.00","Mother","Cash","" 
-"Jul 01, 2025 1:56 AM","(-) Expense","50000.00","Father","Cash","" 
-"Jul 02, 2025 1:57 AM","(-) Expense","45750.00","Health","Cash","" 
-"Jul 03, 2025 1:57 AM","(-) Expense","45000.00","Qarz","Cash","" 
-"Jul 04, 2025 1:58 AM","(-) Expense","33500.00","Food","Cash","" 
-"Jul 05, 2025 1:58 AM","(-) Expense","10000.00","Transportation","Cash","" 
-"Jul 06, 2025 1:59 AM","(-) Expense","6000.00","Cafe","Cash","" 
-"Jul 07, 2025 1:59 AM","(-) Expense","5000.00","Travel","Cash","" 
-"Jul 08, 2025 2:00 AM","(-) Expense","5000.00","Buy thing for home","Cash","" 
-"Jul 15, 2025 2:00 AM","(-) Expense","3000.00","Tax","Cash","Delevery fee for barcelona card" 
-"Jul 18, 2025 2:01 AM","(-) Expense","1250.00","Food","Cash","" 
-"Jul 24, 2025 2:01 AM","(-) Expense","1500.00","Telephone","Cash","" 
-"Jul 24, 2025 10:25 PM","(-) Expense","250.00","Food","Cash","" 
-"Jul 31, 2025 3:00 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 01, 2025 2:59 PM","(*) Transfer","35000.00","  -  ","Card->Cash","" 
-"Aug 02, 2025 2:59 PM","(*) Transfer","35000.00","  -  ","Cash->Card","" 
-"Aug 02, 2025 10:28 PM","(+) Income","14500.00","Salary","Cash","" 
-"Aug 03, 2025 12:36 AM","(-) Expense","3750.00","Delevery app","Cash","" 
-"Aug 04, 2025 4:07 AM","(-) Expense","3750.00","Delevery app","Cash","" 
-"Aug 04, 2025 4:36 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Aug 05, 2025 2:33 AM","(-) Expense","2000.00","Food","Cash","" 
-"Aug 05, 2025 2:46 AM","(+) Income","165750.00","Salary","Cash","" 
-"Aug 05, 2025 3:00 AM","(-) Expense","45000.00","Mother","Cash","" 
-"Aug 05, 2025 3:01 AM","(-) Expense","10000.00","Father","Cash","" 
-"Aug 05, 2025 3:01 AM","(-) Expense","40000.00","Qarz","Cash","" 
-"Aug 05, 2025 3:02 AM","(-) Expense","5000.00","Rahand","Cash","" 
-"Aug 06, 2025 1:29 AM","(-) Expense","5000.00","Petrol","Cash","" 
-"Aug 06, 2025 3:08 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 06, 2025 5:53 PM","(-) Expense","2000.00","Delevery app","Cash","" 
-"Aug 07, 2025 2:05 AM","(+) Income","400000.00","Salary","Savings","" 
-"Aug 07, 2025 12:46 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 07, 2025 6:56 PM","(-) Expense","5000.00","Barber","Cash","" 
-"Aug 07, 2025 6:56 PM","(-) Expense","1000.00","Buy thing for home","Cash","نان" 
-"Aug 07, 2025 11:38 PM","(-) Expense","4000.00","Food","Cash","9 ba 9" 
-"Aug 08, 2025 4:04 PM","(-) Expense","2000.00","Food","Cash","kek u sharbat" 
-"Aug 08, 2025 9:35 PM","(-) Expense","2250.00","Food","Cash","" 
-"Aug 08, 2025 9:46 PM","(-) Expense","1500.00","Food","Cash","" 
-"Aug 08, 2025 10:01 PM","(-) Expense","750.00","Food","Cash","creepe" 
-"Aug 09, 2025 12:16 AM","(-) Expense","5000.00","Gift","Cash","gift to mom and dad " 
-"Aug 09, 2025 12:17 AM","(-) Expense","10000.00","Hotel","Cash","" 
-"Aug 09, 2025 12:18 AM","(-) Expense","1250.00","Food","Cash","Sharbat" 
-"Aug 09, 2025 1:35 PM","(-) Expense","6250.00","Food","Cash","special chicken" 
-"Aug 09, 2025 2:21 PM","(-) Expense","500.00","Food","Cash","" 
-"Aug 09, 2025 5:30 PM","(-) Expense","2000.00","Food","Cash","cafe" 
-"Aug 09, 2025 11:37 PM","(-) Expense","3500.00","Food","Cash","pasta" 
-"Aug 10, 2025 7:32 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 11, 2025 1:15 PM","(-) Expense","6500.00","Health","Cash","darman u cannula u ringer u syringe" 
-"Aug 11, 2025 5:37 PM","(-) Expense","25000.00","Health","Cash","parai dxtor" 
-"Aug 11, 2025 11:36 PM","(-) Expense","22000.00","Entertainment","Cash","Cinema" 
-"Aug 12, 2025 3:26 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 12, 2025 11:05 PM","(-) Expense","15000.00","Petrol","Cash","" 
-"Aug 12, 2025 11:05 PM","(-) Expense","3000.00","Mother","Cash","" 
-"Aug 14, 2025 12:22 AM","(-) Expense","22250.00","Health","Cash","shampo and minoxidil" 
-"Aug 15, 2025 1:40 AM","(-) Expense","750.00","Food","Cash","" 
-"Aug 16, 2025 12:59 AM","(*) Transfer","20000.00","  -  ","Savings->Cash","" 
-"Aug 16, 2025 12:59 AM","(-) Expense","1500.00","Food","Cash","" 
-"Aug 16, 2025 12:59 AM","(-) Expense","4500.00","Delevery app","Cash","" 
-"Aug 16, 2025 1:00 AM","(-) Expense","5000.00","Food","Cash","" 
-"Aug 17, 2025 12:02 AM","(-) Expense","1000.00","Cafe","Cash","" 
-"Aug 17, 2025 12:02 AM","(-) Expense","2000.00","Food","Cash","9 ba 9" 
-"Aug 17, 2025 12:02 AM","(*) Transfer","20000.00","  -  ","Savings->Cash","" 
-"Aug 17, 2025 12:06 AM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 17, 2025 12:09 AM","(-) Expense","3000.00","unknown (bzrbu)","Cash","" 
-"Aug 18, 2025 9:35 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 18, 2025 9:35 PM","(-) Expense","750.00","Food","Cash","" 
-"Aug 18, 2025 11:21 PM","(-) Expense","5250.00","Delevery app","Cash","" 
-"Aug 20, 2025 12:07 AM","(-) Expense","5000.00","Delevery app","Cash","" 
-"Aug 20, 2025 3:45 AM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 20, 2025 3:48 AM","(-) Expense","500.00","unknown (bzrbu)","Cash","" 
-"Aug 20, 2025 10:53 PM","(*) Transfer","20000.00","  -  ","Savings->Cash","" 
-"Aug 21, 2025 1:58 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Aug 21, 2025 1:58 PM","(-) Expense","3750.00","Food","Cash","" 
-"Aug 22, 2025 12:24 AM","(*) Transfer","5000.00","  -  ","Savings->Cash","" 
-"Aug 22, 2025 12:25 AM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 22, 2025 12:25 AM","(-) Expense","2500.00","Food","Cash","" 
-"Aug 22, 2025 3:18 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 24, 2025 10:53 AM","(*) Transfer","35000.00","  -  ","Savings->Cash","" 
-"Aug 25, 2025 2:02 AM","(-) Expense","500.00","Food","Cash","" 
-"Aug 25, 2025 4:36 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 25, 2025 4:37 PM","(-) Expense","2000.00","Food","Cash","" 
-"Aug 25, 2025 5:51 PM","(-) Expense","1500.00","Health","Cash","" 
-"Aug 26, 2025 6:47 PM","(-) Expense","5000.00","Barber","Cash","" 
-"Aug 27, 2025 12:21 AM","(-) Expense","3000.00","Food","Cash","9 ba 9" 
-"Aug 27, 2025 12:27 PM","(*) Transfer","60000.00","  -  ","Savings->Cash","" 
-"Aug 27, 2025 12:27 PM","(-) Expense","60000.00","Car","Cash","نۆزڵ" 
-"Aug 28, 2025 8:07 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 28, 2025 9:58 PM","(-) Expense","10000.00","Buy thing for home","Cash","کارتی ئینتەرنێت" 
-"Aug 28, 2025 9:58 PM","(*) Transfer","30000.00","  -  ","Savings->Cash","" 
-"Aug 29, 2025 7:34 PM","(-) Expense","1250.00","Food","Cash","" 
-"Aug 29, 2025 7:34 PM","(-) Expense","3750.00","Buy thing for home","Cash","" 
-"Aug 30, 2025 3:14 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 30, 2025 10:06 PM","(-) Expense","7500.00","Food","Cash","مەڵتی فروتی لەگەر داکم" 
-"Aug 31, 2025 2:42 AM","(-) Expense","6000.00","Food","Cash","" 
-"Aug 31, 2025 7:01 PM","(-) Expense","15000.00","Petrol","Cash","" 
-"Aug 31, 2025 7:01 PM","(-) Expense","4000.00","Mother","Cash","" 
-"Aug 31, 2025 7:01 PM","(-) Expense","250.00","Food","Cash","" 
-"Aug 31, 2025 8:35 PM","(-) Expense","4250.00","Food","Cash","" 
-"Aug 31, 2025 8:36 PM","(-) Expense","1000.00","Food","Cash","" 
-"Aug 31, 2025 8:57 PM","(-) Expense","1750.00","Food","Cash","" 
-"Aug 31, 2025 8:57 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Aug 31, 2025 9:01 PM","(-) Expense","2750.00","unknown (bzrbu)","Cash","" 
-"Aug 31, 2025 9:01 PM","(*) Transfer","40000.00","  -  ","Savings->Cash","" 
-"Aug 31, 2025 10:14 PM","(*) Transfer","49000.00","  -  ","Savings->Cash","" 
-"Aug 31, 2025 10:14 PM","(-) Expense","65000.00","Shopping","Cash","داتاشۆ" 
-"Sep 03, 2025 10:51 PM","(+) Income","458500.00","Salary","Savings","" 
-"Sep 03, 2025 10:57 PM","(*) Transfer","40000.00","  -  ","Savings->Cash","" 
-"Sep 04, 2025 8:49 PM","(-) Expense","6000.00","Health","Cash","" 
-"Sep 04, 2025 8:49 PM","(-) Expense","1000.00","Cigarette","Cash","" 
-"Sep 04, 2025 8:53 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 04, 2025 11:10 PM","(-) Expense","5500.00","Delevery app","Cash","" 
-"Sep 05, 2025 11:27 PM","(*) Transfer","40000.00","  -  ","Savings->Cash","" 
-"Sep 06, 2025 3:31 AM","(-) Expense","1500.00","Delevery app","Cash","" 
-"Sep 06, 2025 3:31 AM","(-) Expense","2500.00","Delevery app","Cash","" 
-"Sep 06, 2025 3:32 AM","(-) Expense","5000.00","Petrol","Cash","sentra" 
-"Sep 07, 2025 3:55 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 08, 2025 12:41 AM","(-) Expense","5750.00","Delevery app","Cash","" 
-"Sep 08, 2025 4:33 PM","(*) Transfer","42250.00","  -  ","Savings->Cash","" 
-"Sep 08, 2025 10:38 PM","(-) Expense","3000.00","Delevery app","Cash","" 
-"Sep 09, 2025 11:17 PM","(-) Expense","10500.00","Delevery app","Cash","" 
-"Sep 10, 2025 12:43 AM","(-) Expense","2000.00","Food","Cash","9 ba 9" 
-"Sep 11, 2025 12:53 AM","(-) Expense","2500.00","Delevery app","Cash","" 
-"Sep 11, 2025 2:07 AM","(-) Expense","13500.00","Health","Cash","" 
-"Sep 11, 2025 2:08 AM","(-) Expense","10000.00","Petrol","Cash","benzin" 
-"Sep 11, 2025 2:08 AM","(-) Expense","1250.00","Food","Cash","" 
-"Sep 11, 2025 2:42 AM","(-) Expense","50000.00","Mother","Savings","" 
-"Sep 11, 2025 3:47 PM","(-) Expense","500.00","Food","Cash","" 
-"Sep 12, 2025 2:38 AM","(+) Income","50000.00","Refunds","Savings","qarz" 
-"Sep 12, 2025 11:08 PM","(-) Expense","1500.00","Food","Cash","" 
-"Sep 14, 2025 10:19 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 14, 2025 10:19 PM","(-) Expense","4750.00","Buy thing for home","Cash","" 
-"Sep 14, 2025 10:19 PM","(-) Expense","1250.00","Food","Cash","" 
-"Sep 15, 2025 7:37 PM","(-) Expense","500.00","Food","Cash","" 
-"Sep 15, 2025 7:37 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 16, 2025 1:07 AM","(-) Expense","4750.00","Delevery app","Cash","" 
-"Sep 16, 2025 1:08 AM","(*) Transfer","50000.00","  -  ","Savings->Cash","" 
-"Sep 16, 2025 1:53 AM","(-) Expense","2000.00","Food","Cash","9 ba 9" 
-"Sep 16, 2025 4:40 PM","(-) Expense","1000.00","Food","Cash","" 
-"Sep 17, 2025 7:49 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 17, 2025 8:25 PM","(-) Expense","750.00","Food","Cash","" 
-"Sep 18, 2025 12:21 AM","(-) Expense","5500.00","Delevery app","Cash","" 
-"Sep 19, 2025 1:25 AM","(-) Expense","2750.00","Entertainment","Cash","sablax" 
-"Sep 20, 2025 2:24 AM","(-) Expense","6500.00","Delevery app","Cash","" 
-"Sep 20, 2025 8:33 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Sep 20, 2025 8:33 PM","(-) Expense","50000.00","Car","Savings","" 
-"Sep 21, 2025 7:25 PM","(-) Expense","2000.00","Food","Cash","" 
-"Sep 21, 2025 7:25 PM","(-) Expense","6750.00","Buy thing for home","Cash","nan" 
-"Sep 22, 2025 12:30 AM","(*) Transfer","50000.00","  -  ","Savings->Cash","" 
-"Sep 23, 2025 12:18 AM","(-) Expense","4750.00","Food","Cash","" 
-"Sep 23, 2025 7:16 PM","(-) Expense","3000.00","Food","Cash","" 
-"Sep 23, 2025 7:17 PM","(-) Expense","3250.00","Transportation","Cash","" 
-"Sep 23, 2025 7:18 PM","(-) Expense","5000.00","Transportation","Cash","" 
-"Sep 23, 2025 7:18 PM","(-) Expense","2750.00","Food","Cash","" 
-"Sep 23, 2025 11:12 PM","(-) Expense","3000.00","Food","Cash","" 
-"Sep 23, 2025 11:50 PM","(-) Expense","750.00","unknown (bzrbu)","Cash","" 
-"Sep 24, 2025 1:34 AM","(-) Expense","5500.00","Transportation","Cash","" 
-"Sep 24, 2025 4:15 PM","(-) Expense","100000.00","Car","Savings","" 
-"Sep 24, 2025 4:44 PM","(-) Expense","12500.00","Gift","Cash","da3wati sharika" 
-"Sep 24, 2025 9:37 PM","(-) Expense","3000.00","unknown (bzrbu)","Cash","" 
-"Sep 25, 2025 12:22 AM","(-) Expense","2000.00","Food","Cash","" 
-"Sep 26, 2025 2:02 PM","(-) Expense","5000.00","Delevery app","Cash","" 
-"Sep 26, 2025 10:53 PM","(-) Expense","1000.00","Food","Cash","" 
-"Sep 27, 2025 4:31 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Sep 27, 2025 4:31 PM","(*) Transfer","10000.00","  -  ","Savings->Cash","" 
-"Sep 27, 2025 4:31 PM","(-) Expense","3500.00","Delevery app","Cash","" 
-"Sep 27, 2025 8:43 PM","(*) Transfer","50000.00","  -  ","Savings->Cash","" 
-"Sep 28, 2025 7:54 PM","(-) Expense","1000.00","Food","Cash","" 
-"Sep 29, 2025 8:04 PM","(-) Expense","5000.00","Barber","Cash","" 
-"Sep 29, 2025 10:56 PM","(*) Transfer","40000.00","  -  ","Savings->Cash","" 
-"Sep 30, 2025 2:04 AM","(-) Expense","7500.00","Delevery app","Cash","" 
-"Sep 30, 2025 4:08 PM","(-) Expense","8500.00","Delevery app","Cash","" 
-"Sep 30, 2025 4:12 PM","(-) Expense","1000.00","Food","Cash","" 
-"Sep 30, 2025 4:56 PM","(-) Expense","5000.00","Health","Cash","" 
-"Sep 30, 2025 8:08 PM","(-) Expense","3000.00","Food","Cash","" 
-"Sep 30, 2025 10:18 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 30, 2025 10:18 PM","(-) Expense","1000.00","Food","Cash","" 
-"Sep 30, 2025 10:18 PM","(-) Expense","5500.00","Delevery app","Cash","" 
-"Sep 30, 2025 10:19 PM","(-) Expense","5000.00","Cafe","Cash","" 
-"Sep 30, 2025 10:53 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 30, 2025 10:53 PM","(-) Expense","9500.00","Delevery app","Cash","" 
-"Sep 30, 2025 11:00 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Sep 30, 2025 11:00 PM","(-) Expense","1000.00","Food","Cash","" 
-"Oct 06, 2025 8:03 PM","(+) Income","813750.00","Salary","Savings","" 
-"Oct 06, 2025 8:04 PM","(-) Expense","50000.00","Mother","Savings","" 
-"Oct 06, 2025 9:37 PM","(-) Expense","6000.00","Food","Cash","99 grill" 
-"Oct 06, 2025 11:52 PM","(*) Transfer","7750.00","  -  ","Cash->Savings","" 
-"Oct 07, 2025 12:07 AM","(*) Transfer","100000.00","  -  ","Savings->Cash","" 
-"Oct 07, 2025 4:39 PM","(-) Expense","1000.00","Food","Cash","" 
-"Oct 07, 2025 7:11 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Oct 07, 2025 9:43 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Oct 08, 2025 4:42 PM","(-) Expense","6000.00","Gift","Cash","دەعوەتی شەریکە" 
-"Oct 08, 2025 5:15 PM","(-) Expense","1000.00","Food","Cash","" 
-"Oct 09, 2025 7:21 PM","(-) Expense","3500.00","Food","Cash","ئایس کرێم" 
-"Oct 09, 2025 9:14 PM","(-) Expense","4500.00","Delevery app","Cash","" 
-"Oct 09, 2025 11:05 PM","(-) Expense","1500.00","Gift","Cash","" 
-"Oct 11, 2025 9:51 PM","(-) Expense","5000.00","Petrol","Cash","" 
-"Oct 11, 2025 9:51 PM","(-) Expense","6500.00","Delevery app","Cash","" 
-"Oct 11, 2025 9:51 PM","(-) Expense","2000.00","Entertainment","Cash","" 
-"Oct 11, 2025 9:52 PM","(-) Expense","1500.00","Food","Cash","" 
-"Oct 12, 2025 5:41 PM","(-) Expense","2000.00","Food","Cash","" 
-"Oct 12, 2025 5:41 PM","(-) Expense","5500.00","Telephone","Cash","" 
-"Oct 12, 2025 10:43 PM","(-) Expense","500.00","Food","Cash","" 
-"Oct 12, 2025 10:43 PM","(-) Expense","15000.00","Petrol","Cash","" 
-"Oct 13, 2025 11:46 AM","(-) Expense","6250.00","Transportation","Cash","" 
-"Oct 13, 2025 1:03 PM","(-) Expense","5750.00","Transportation","Cash","" 
-"Oct 13, 2025 8:42 PM","(*) Transfer","20000.00","  -  ","Savings->Cash","" 
-"Oct 14, 2025 11:04 AM","(-) Expense","3250.00","Transportation","Cash","" 
-"Oct 14, 2025 7:39 PM","(-) Expense","5000.00","Transportation","Cash","" 
-"Oct 15, 2025 2:43 PM","(-) Expense","1750.00","Transportation","Cash","" 
-"Oct 15, 2025 7:13 PM","(-) Expense","1500.00","Food","Cash","" 
-"Oct 15, 2025 8:16 PM","(+) Income","324500.00","Salary","Savings","" 
-"Oct 15, 2025 11:01 PM","(-) Expense","3250.00","Transportation","Cash","" 
-"Oct 16, 2025 6:44 PM","(-) Expense","840000.00","byd","Savings","" 
-"Oct 16, 2025 6:44 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Oct 16, 2025 6:54 PM","(-) Expense","2500.00","Rahand","Cash","" 
-"Oct 16, 2025 6:56 PM","(*) Transfer","10250.00","  -  ","Cash->Savings","" 
-"Oct 16, 2025 9:29 PM","(-) Expense","2250.00","Food","Savings","" 
-"Oct 18, 2025 2:04 AM","(-) Expense","500.00","Food","Savings","" 
-"Oct 19, 2025 9:06 PM","(-) Expense","25000.00","Health","Savings","" 
-"Oct 21, 2025 10:22 PM","(-) Expense","2000.00","Food","Savings","" 
-"Oct 22, 2025 3:13 PM","(-) Expense","2000.00","Food","Savings","" 
-"Oct 22, 2025 3:14 PM","(-) Expense","4000.00","Food","Savings","" 
-"Oct 22, 2025 3:14 PM","(-) Expense","1500.00","Food","Savings","" 
-"Oct 22, 2025 10:10 PM","(-) Expense","2500.00","Food","Savings","" 
-"Oct 23, 2025 1:39 PM","(-) Expense","30000.00","Petrol","Savings","" 
-"Oct 23, 2025 2:27 PM","(-) Expense","2000.00","Car","Savings","garaj" 
-"Oct 25, 2025 9:57 PM","(-) Expense","4000.00","Delevery app","Savings","" 
-"Oct 25, 2025 9:57 PM","(-) Expense","2000.00","Food","Savings","" 
-"Oct 25, 2025 10:54 PM","(-) Expense","1500.00","Cafe","Savings","" 
-"Oct 27, 2025 4:58 PM","(-) Expense","1000.00","Food","Savings","" 
-"Oct 27, 2025 4:58 PM","(-) Expense","22250.00","Delevery app","Savings","" 
-"Oct 27, 2025 4:59 PM","(-) Expense","30000.00","Loan","Savings","" 
-"Nov 07, 2025 11:55 PM","(+) Income","829000.00","Salary","Savings","" 
-"Nov 07, 2025 11:56 PM","(-) Expense","4000.00","Food","Savings","" 
-"Nov 07, 2025 11:56 PM","(-) Expense","2500.00","Food","Savings","" 
-"Nov 07, 2025 11:56 PM","(-) Expense","15750.00","Health","Savings","" 
-"Nov 07, 2025 11:56 PM","(-) Expense","25000.00","Gift","Savings","dyars wedding " 
-"Nov 09, 2025 11:53 PM","(-) Expense","4500.00","Buy thing for home","Savings","" 
-"Nov 10, 2025 12:38 AM","(-) Expense","2000.00","Rahand","Savings","" 
-"Nov 15, 2025 11:19 PM","(-) Expense","25750.00","Clothing","Savings","" 
-"Nov 15, 2025 11:19 PM","(-) Expense","7250.00","Food","Savings","" 
-"Nov 17, 2025 7:27 PM","(+) Income","30000.00","Refunds","Savings","" 
-"Nov 17, 2025 7:27 PM","(-) Expense","1750.00","Food","Savings","" 
-"Nov 17, 2025 7:27 PM","(-) Expense","8000.00","Food","Savings","" 
-"Nov 17, 2025 11:01 PM","(-) Expense","3500.00","Food","Savings","" 
-"Nov 20, 2025 2:01 AM","(-) Expense","10000.00","Petrol","Savings","" 
-"Nov 20, 2025 2:03 AM","(-) Expense","1500.00","Food","Savings","" 
-"Nov 21, 2025 5:09 PM","(-) Expense","2000.00","Food","Savings","" 
-"Nov 21, 2025 5:09 PM","(-) Expense","30000.00","Mother","Savings","" 
-"Nov 23, 2025 10:46 PM","(-) Expense","7500.00","Delevery app","Savings","" 
-"Nov 25, 2025 10:38 PM","(-) Expense","7500.00","Food","Savings","" 
-"Nov 26, 2025 6:17 PM","(-) Expense","20000.00","Clothing","Savings","" 
-"Nov 26, 2025 6:17 PM","(-) Expense","2750.00","Health","Savings","" 
-"Nov 27, 2025 10:37 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Nov 28, 2025 10:39 PM","(-) Expense","1500.00","Buy thing for home","Savings","" 
-"Nov 28, 2025 11:10 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Nov 28, 2025 11:10 PM","(-) Expense","10000.00","Buy thing for home","Savings","internet" 
-"Nov 28, 2025 11:10 PM","(-) Expense","2250.00","Food","Savings","" 
-"Nov 28, 2025 11:10 PM","(-) Expense","1000.00","Cafe","Savings","" 
-"Nov 30, 2025 10:35 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Nov 30, 2025 10:43 PM","(-) Expense","28000.00","unknown (bzrbu)","Savings","" 
-"Nov 30, 2025 10:49 PM","(-) Expense","210000.00","to dec","Savings","" 
-"Dec 04, 2025 10:52 PM","(+) Income","755750.00","Salary","Savings","" 
-"Dec 04, 2025 10:53 PM","(+) Income","221000.00","Refunds","Cash","" 
-"Dec 04, 2025 10:56 PM","(*) Transfer","102500.00","  -  ","Cash->Savings","" 
-"Dec 06, 2025 2:51 AM","(+) Income","500000.00","Qarz","Savings","Qasm" 
-"Dec 06, 2025 2:51 AM","(+) Income","213000.00","Qarz","Savings","Hedayat" 
-"Dec 06, 2025 2:52 AM","(-) Expense","1250.00","Food","Cash","" 
-"Dec 07, 2025 11:40 PM","(-) Expense","3750.00","Food","Cash","" 
-"Dec 08, 2025 3:50 PM","(-) Expense","5000.00","byd","Savings","هەزە" 
-"Dec 09, 2025 8:54 AM","(-) Expense","1274750.00","byd","Savings","چەکی ڕەقەم" 
-"Dec 09, 2025 8:54 AM","(-) Expense","1000.00","byd","Savings","پاڕک" 
-"Dec 09, 2025 1:32 PM","(-) Expense","274000.00","byd","Savings","ڕسومات" 
-"Dec 09, 2025 1:32 PM","(-) Expense","54000.00","byd","Savings","غرامە" 
-"Dec 09, 2025 6:44 PM","(-) Expense","1000.00","Food","Cash","" 
-"Dec 09, 2025 10:19 PM","(-) Expense","500.00","Food","Cash","" 
-"Dec 11, 2025 4:36 PM","(-) Expense","2000.00","Cafe","Cash","" 
-"Dec 11, 2025 4:36 PM","(-) Expense","4000.00","Delevery app","Cash","" 
-"Dec 11, 2025 10:11 PM","(-) Expense","1250.00","Rahand","Cash","" 
-"Dec 13, 2025 11:30 PM","(-) Expense","3000.00","Home","Cash","" 
-"Dec 14, 2025 2:27 AM","(-) Expense","3000.00","Food","Cash","" 
-"Dec 14, 2025 2:28 AM","(-) Expense","15000.00","Petrol","Cash","" 
-"Dec 14, 2025 9:22 PM","(-) Expense","3250.00","Food","Cash","" 
-"Dec 15, 2025 7:41 PM","(-) Expense","2500.00","Delevery app","Cash","" 
-"Dec 15, 2025 7:41 PM","(-) Expense","2000.00","Food","Cash","" 
-"Dec 17, 2025 12:26 PM","(-) Expense","4250.00","Food","Cash","" 
-"Dec 19, 2025 9:23 AM","(-) Expense","3000.00","Delevery app","Cash","" 
-"Dec 19, 2025 11:53 PM","(-) Expense","2500.00","Delevery app","Cash","" 
-"Dec 21, 2025 6:51 PM","(-) Expense","2500.00","Food","Cash","" 
-"Dec 23, 2025 8:27 PM","(-) Expense","15000.00","Petrol","Cash","" 
-"Dec 25, 2025 10:17 PM","(-) Expense","5500.00","Delevery app","Cash","" 
-"Dec 26, 2025 11:11 PM","(-) Expense","1750.00","Food","Cash","" 
-"Dec 26, 2025 11:20 PM","(-) Expense","4000.00","Rahand","Cash","" 
-"Jan 03, 2026 3:13 AM","(-) Expense","3000.00","Food","Cash","" 
-"Jan 03, 2026 1:42 PM","(-) Expense","1000.00","Food","Cash","" 
-"Jan 03, 2026 1:49 PM","(-) Expense","3250.00","Food","Cash","" 
-"Jan 03, 2026 6:54 PM","(-) Expense","1750.00","Food","Cash","" 
-"Jan 03, 2026 6:58 PM","(-) Expense","1000.00","Tax","Cash","" 
-"Jan 03, 2026 8:08 PM","(-) Expense","500.00","Food","Cash","" 
-"Jan 04, 2026 3:12 AM","(-) Expense","1750.00","Food","Cash","" 
-"Jan 04, 2026 11:39 AM","(-) Expense","3000.00","Food","Cash","" 
-"Jan 04, 2026 5:31 PM","(-) Expense","10000.00","Entertainment","Cash","" 
-"Jan 04, 2026 5:31 PM","(-) Expense","1500.00","Food","Cash","" 
-"Jan 04, 2026 5:31 PM","(-) Expense","500.00","Entertainment","Cash","" 
-"Jan 05, 2026 11:35 PM","(-) Expense","10000.00","Petrol","Cash","" 
-"Jan 05, 2026 11:39 PM","(+) Income","678000.00","Salary","Savings","" 
-"Jan 05, 2026 11:40 PM","(+) Income","70000.00","Refunds","Savings","dec" 
-"Jan 05, 2026 11:40 PM","(+) Income","3600000.00","Lottery","Savings","مشروع" 
-"Jan 05, 2026 11:40 PM","(-) Expense","1550000.00","Loan","Savings","qarzi dakm" 
-"Jan 05, 2026 11:50 PM","(-) Expense","105000.00","Mother","Savings","" 
-"Jan 05, 2026 11:50 PM","(-) Expense","5000.00","Food","Savings","" 
-"Jan 06, 2026 10:37 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jan 06, 2026 10:37 PM","(-) Expense","8000.00","Cafe","Savings","" 
-"Jan 07, 2026 10:46 PM","(-) Expense","16500.00","Gift","Savings","da3wati mare" 
-"Jan 09, 2026 11:17 PM","(-) Expense","2500.00","Cafe","Savings","" 
-"Jan 10, 2026 11:05 PM","(-) Expense","3000.00","Food","Savings","" 
-"Jan 11, 2026 1:00 AM","(-) Expense","1465000.00","Loan","Savings","shahram" 
-"Jan 11, 2026 1:00 AM","(-) Expense","280000.00","Loan","Savings","hedayat" 
-"Jan 11, 2026 1:02 AM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jan 11, 2026 5:07 PM","(-) Expense","70000.00","Car","Savings","ron gorren" 
-"Jan 11, 2026 5:07 PM","(-) Expense","2000.00","Mother","Savings","blity 7ab" 
-"Jan 11, 2026 5:36 PM","(-) Expense","10000.00","Shopping","Savings","kala" 
-"Jan 14, 2026 1:12 AM","(-) Expense","500000.00","Loan","Savings","qasm" 
-"Jan 15, 2026 8:02 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Jan 17, 2026 8:02 PM","(-) Expense","4500.00","Food","Savings","" 
-"Jan 18, 2026 9:15 PM","(-) Expense","45000.00","Gym","Savings","gym" 
-"Jan 21, 2026 1:45 AM","(-) Expense","6500.00","Delevery app","Savings","" 
-"Jan 22, 2026 5:29 PM","(-) Expense","4000.00","Delevery app","Savings","" 
-"Jan 23, 2026 5:07 PM","(-) Expense","1000.00","Buy thing for home","Savings","" 
-"Jan 24, 2026 12:30 AM","(-) Expense","2000.00","Cafe","Savings","" 
-"Jan 24, 2026 12:30 AM","(-) Expense","2250.00","Delevery app","Savings","" 
-"Jan 24, 2026 6:23 PM","(-) Expense","65000.00","Gym","Savings","" 
-"Jan 25, 2026 5:06 PM","(-) Expense","6250.00","Telephone","Savings","lo babm" 
-"Jan 25, 2026 5:06 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Jan 25, 2026 8:37 PM","(-) Expense","25000.00","Health","Savings","" 
-"Jan 25, 2026 8:37 PM","(-) Expense","4000.00","Car","Savings","plak" 
-"Jan 27, 2026 10:33 PM","(-) Expense","13500.00","Delevery app","Savings","" 
-"Jan 29, 2026 8:26 PM","(-) Expense","6750.00","Delevery app","Savings","" 
-"Jan 31, 2026 5:58 PM","(-) Expense","12000.00","Gift","Savings","xastaxana dakm" 
-"Jan 31, 2026 10:53 PM","(-) Expense","60000.00","Shopping","Savings","pantol + chakrdni" 
-"Feb 02, 2026 11:16 PM","(+) Income","680000.00","Salary","Savings","" 
-"Feb 03, 2026 9:14 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Feb 03, 2026 10:02 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Feb 04, 2026 11:34 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Feb 04, 2026 11:34 PM","(-) Expense","75000.00","Mother","Savings","" 
-"Feb 04, 2026 11:34 PM","(-) Expense","50000.00","Father","Savings","" 
-"Feb 05, 2026 11:34 PM","(-) Expense","13750.00","Health","Savings","" 
-"Feb 05, 2026 11:34 PM","(-) Expense","1500.00","Delevery app","Savings","" 
-"Feb 09, 2026 6:32 PM","(-) Expense","4750.00","Delevery app","Savings","" 
-"Feb 10, 2026 5:24 PM","(-) Expense","1000.00","Cafe","Savings","" 
-"Feb 10, 2026 5:25 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Feb 10, 2026 9:48 PM","(-) Expense","5000.00","Health","Savings","shyaw" 
-"Feb 11, 2026 12:52 AM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Feb 11, 2026 8:00 PM","(-) Expense","11000.00","Mother","Savings","" 
-"Feb 14, 2026 1:24 AM","(-) Expense","2750.00","Food","Savings","" 
-"Feb 14, 2026 1:05 PM","(-) Expense","3500.00","Food","Savings","" 
-"Feb 16, 2026 12:18 AM","(-) Expense","3500.00","Food","Savings","" 
-"Feb 16, 2026 12:19 AM","(-) Expense","1000.00","Food","Savings","" 
-"Feb 16, 2026 12:19 AM","(-) Expense","500.00","Food","Savings","" 
-"Feb 16, 2026 12:20 AM","(-) Expense","10000.00","Petrol","Savings","" 
-"Feb 17, 2026 9:57 PM","(-) Expense","9250.00","Entertainment","Savings","cinema" 
-"Feb 17, 2026 11:11 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Feb 17, 2026 11:11 PM","(-) Expense","1000.00","Food","Savings","" 
-"Feb 17, 2026 11:47 PM","(-) Expense","250.00","Food","Savings","" 
-"Feb 20, 2026 4:16 PM","(-) Expense","500.00","Delevery app","Savings","" 
-"Feb 21, 2026 10:49 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Feb 21, 2026 10:50 PM","(-) Expense","2750.00","Food","Savings","" 
-"Feb 23, 2026 5:24 PM","(-) Expense","1000.00","Food","Savings","" 
-"Feb 24, 2026 1:57 AM","(-) Expense","10000.00","Sport","Savings","padel" 
-"Feb 24, 2026 1:58 AM","(-) Expense","3750.00","Delevery app","Savings","" 
-"Feb 24, 2026 6:37 PM","(-) Expense","4000.00","Mother","Savings","" 
-"Feb 24, 2026 6:37 PM","(-) Expense","4000.00","unknown (bzrbu)","Savings","" 
-"Feb 25, 2026 12:26 AM","(-) Expense","2500.00","Delevery app","Savings","" 
-"Feb 28, 2026 1:25 AM","(-) Expense","2000.00","Cafe","Savings","" 
-"Feb 28, 2026 8:09 PM","(-) Expense","11000.00","Food","Savings","" 
-"Feb 28, 2026 9:13 PM","(-) Expense","1250.00","Food","Savings","" 
-"Mar 02, 2026 1:25 AM","(-) Expense","10000.00","Petrol","Savings","" 
-"Mar 04, 2026 2:14 PM","(-) Expense","4000.00","Rahand","Savings","" 
-"Mar 04, 2026 2:15 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Mar 06, 2026 3:01 AM","(-) Expense","2000.00","Food","Savings","" 
-"Mar 08, 2026 3:03 AM","(-) Expense","10000.00","Petrol","Savings","" 
-"Mar 08, 2026 4:15 PM","(-) Expense","125000.00","Car","Savings","کەمەلیات" 
-"Mar 09, 2026 2:00 AM","(-) Expense","5000.00","Food","Savings","" 
-"Mar 10, 2026 2:59 AM","(-) Expense","2000.00","Food","Savings","" 
-"Mar 11, 2026 3:01 AM","(-) Expense","2000.00","Food","Savings","" 
-"Mar 11, 2026 3:57 PM","(+) Income","621000.00","Salary","Savings","" 
-"Mar 12, 2026 2:56 AM","(-) Expense","7500.00","Gift","Savings","دەعوەتی شەریکە" 
-"Mar 12, 2026 2:56 AM","(-) Expense","2250.00","Food","Savings","" 
-"Mar 12, 2026 3:03 AM","(-) Expense","3250.00","unknown (bzrbu)","Savings","" 
-"Mar 12, 2026 9:48 PM","(-) Expense","3250.00","Delevery app","Savings","" 
-"Mar 13, 2026 7:20 AM","(-) Expense","100000.00","Mother","Savings","" 
-"Mar 14, 2026 7:19 AM","(-) Expense","20000.00","Petrol","Savings","" 
-"Mar 16, 2026 9:45 PM","(-) Expense","5000.00","Buy thing for home","Savings","" 
-"Mar 17, 2026 1:09 PM","(-) Expense","2000.00","Car","Savings","" 
-"Mar 17, 2026 1:09 PM","(-) Expense","2000.00","Food","Savings","" 
-"Mar 20, 2026 12:15 AM","(-) Expense","5000.00","Delevery app","Savings","" 
-"Mar 20, 2026 5:44 PM","(+) Income","3600000.00","Lottery","Savings","" 
-"Mar 20, 2026 5:44 PM","(-) Expense","3250000.00","Loan","Savings","شیاو" 
-"Mar 20, 2026 5:45 PM","(-) Expense","2000.00","Cafe","Savings","" 
-"Mar 21, 2026 2:17 AM","(-) Expense","1000.00","Food","Savings","" 
-"Mar 21, 2026 2:17 AM","(-) Expense","100000.00","Father","Savings","" 
-"Mar 22, 2026 2:17 AM","(-) Expense","500.00","Food","Savings","" 
-"Mar 24, 2026 2:18 AM","(-) Expense","3250.00","Food","Savings","" 
-"Mar 25, 2026 11:16 PM","(-) Expense","500000.00","Mother","Savings","" 
-"Mar 25, 2026 11:17 PM","(-) Expense","1000.00","Food","Savings","" 
-"Mar 25, 2026 11:17 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Mar 27, 2026 4:27 PM","(-) Expense","3750.00","Food","Savings","" 
-"Mar 30, 2026 12:08 AM","(-) Expense","15000.00","Petrol","Savings","" 
-"Mar 31, 2026 3:01 PM","(-) Expense","4250.00","Food","Savings","" 
-"Mar 31, 2026 3:02 PM","(-) Expense","5000.00","Health","Savings","" 
-"Apr 02, 2026 10:38 PM","(-) Expense","11750.00","Health","Savings","" 
-"Apr 03, 2026 3:55 AM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Apr 05, 2026 3:21 PM","(-) Expense","7000.00","Delevery app","Savings","" 
-"Apr 05, 2026 3:21 PM","(-) Expense","2750.00","Food","Savings","" 
-"Apr 06, 2026 1:50 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Apr 06, 2026 10:30 PM","(-) Expense","2750.00","Delevery app","Savings","" 
-"Apr 07, 2026 4:25 PM","(-) Expense","5000.00","Barber","Savings","" 
-"Apr 07, 2026 9:48 PM","(-) Expense","4750.00","Food","Savings","" 
-"Apr 08, 2026 2:04 PM","(-) Expense","2250.00","Food","Savings","" 
-"Apr 08, 2026 2:05 PM","(-) Expense","500.00","unknown (bzrbu)","Savings","" 
-"Apr 08, 2026 5:54 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Apr 08, 2026 5:59 PM","(+) Income","547250.00","Salary","Savings","" 
-"Apr 10, 2026 3:54 PM","(-) Expense","2250.00","Delevery app","Savings","" 
-"Apr 12, 2026 1:24 AM","(-) Expense","6000.00","Delevery app","Savings","" 
-"Apr 13, 2026 3:02 AM","(-) Expense","5250.00","Delevery app","Savings","" 
-"Apr 13, 2026 2:36 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Apr 13, 2026 2:37 PM","(-) Expense","70000.00","Mother","Savings","" 
-"Apr 13, 2026 2:37 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Apr 18, 2026 4:43 PM","(-) Expense","24000.00","Entertainment","Savings","سەفرە" 
-"Apr 18, 2026 4:44 PM","(-) Expense","1500.00","Food","Savings","" 
-"Apr 18, 2026 4:46 PM","(-) Expense","8000.00","Petrol","Savings","" 
-"Apr 18, 2026 4:47 PM","(-) Expense","20000.00","Mother","Savings","" 
-"Apr 19, 2026 5:39 PM","(-) Expense","5500.00","Delevery app","Savings","" 
-"Apr 22, 2026 2:15 AM","(-) Expense","8000.00","Delevery app","Savings","" 
-"Apr 22, 2026 10:40 PM","(-) Expense","2250.00","Food","Savings","" 
-"Apr 22, 2026 10:44 PM","(-) Expense","4000.00","unknown (bzrbu)","Savings","" 
-"Apr 23, 2026 3:47 PM","(-) Expense","8000.00","Delevery app","Savings","" 
-"Apr 23, 2026 3:51 PM","(+) Income","126750.00","driver salary","Savings","" 
-"Apr 25, 2026 3:06 PM","(-) Expense","1000.00","Delevery app","Savings","" 
-"Apr 25, 2026 7:25 PM","(-) Expense","1500.00","Food","Savings","" 
-"Apr 28, 2026 2:45 AM","(-) Expense","20000.00","Delevery app","Savings","" 
-"Apr 28, 2026 7:25 PM","(-) Expense","1750.00","Food","Savings","" 
-"Apr 29, 2026 3:33 PM","(-) Expense","4250.00","Delevery app","Savings","" 
-"Apr 29, 2026 5:43 PM","(-) Expense","13000.00","Clothing","Savings","" 
-"Apr 30, 2026 3:05 PM","(-) Expense","2000.00","online buying","Savings","" 
-"May 02, 2026 3:15 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"May 03, 2026 9:14 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"May 04, 2026 8:46 PM","(-) Expense","500.00","Delevery app","Savings","" 
-"May 05, 2026 4:37 AM","(-) Expense","22750.00","Gift","Savings","da3wati malli dyar u hidayat" 
-"May 06, 2026 2:33 AM","(-) Expense","5500.00","Delevery app","Savings","" 
-"May 06, 2026 3:11 PM","(-) Expense","4250.00","Food","Savings","" 
-"May 06, 2026 8:52 PM","(-) Expense","35000.00","Gift","Savings","دیاری هەرزاڵ" 
-"May 06, 2026 10:00 PM","(-) Expense","750.00","Food","Savings","" 
-"May 07, 2026 3:12 PM","(-) Expense","6750.00","Delevery app","Savings","" 
-"May 08, 2026 4:03 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"May 08, 2026 4:09 PM","(-) Expense","100000.00","Mother","Savings","" 
-"May 08, 2026 4:09 PM","(+) Income","786250.00","Salary","Savings","" 
-"May 08, 2026 4:09 PM","(+) Income","79500.00","driver salary","Savings","" 
-"May 10, 2026 3:35 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"May 10, 2026 10:23 PM","(-) Expense","4500.00","Food","Savings","" 
-"May 11, 2026 3:34 PM","(-) Expense","7000.00","Delevery app","Savings","" 
-"May 12, 2026 2:57 PM","(-) Expense","1500.00","Food","Savings","" 
-"May 12, 2026 3:34 PM","(-) Expense","11000.00","Delevery app","Savings","" 
-"May 13, 2026 12:09 PM","(-) Expense","3250.00","Food","Savings","" 
-"May 13, 2026 5:29 PM","(-) Expense","25000.00","Health","Savings","" 
-"May 13, 2026 8:59 PM","(-) Expense","8000.00","Delevery app","Savings","" 
-"May 15, 2026 4:25 PM","(-) Expense","20000.00","Buy thing for home","Savings","electricity" 
-"May 16, 2026 3:43 PM","(-) Expense","11750.00","Health","Savings","" 
-"May 18, 2026 3:02 AM","(-) Expense","2250.00","Delevery app","Savings","" 
-"May 19, 2026 1:44 AM","(-) Expense","5500.00","Delevery app","Savings","" 
-"May 19, 2026 3:02 PM","(-) Expense","28000.00","online buying","Savings","" 
-"May 19, 2026 3:08 PM","(-) Expense","7250.00","unknown (bzrbu)","Savings","" 
-"May 20, 2026 9:15 PM","(-) Expense","4250.00","Delevery app","Savings","" 
-"May 21, 2026 5:01 PM","(-) Expense","4750.00","Food","Savings","" 
-"May 21, 2026 5:02 PM","(-) Expense","2000.00","Barber","Savings","" 
-"May 22, 2026 3:30 PM","(-) Expense","15250.00","Petrol","Savings","" 
-"May 22, 2026 5:02 PM","(-) Expense","5000.00","Cafe","Savings","" 
-"May 22, 2026 11:18 PM","(-) Expense","6500.00","Food","Savings","" 
-"May 23, 2026 10:07 PM","(-) Expense","1000.00","Food","Savings","" 
-"May 24, 2026 9:19 PM","(-) Expense","3750.00","Food","Savings","" 
-"May 24, 2026 10:48 PM","(-) Expense","30000.00","Health","Savings","sunglasses.  3aynak" 
-"May 25, 2026 6:50 PM","(+) Income","24000.00","driver salary","Savings","" 
-"May 25, 2026 11:21 PM","(-) Expense","1000.00","Food","Savings","" 
-"May 26, 2026 3:33 PM","(-) Expense","2500.00","Food","Savings","" 
-"May 26, 2026 6:57 PM","(-) Expense","34000.00","Shopping","Savings","perfume" 
-"May 26, 2026 9:04 PM","(-) Expense","6000.00","Food","Savings","" 
-"May 27, 2026 12:20 PM","(-) Expense","3750.00","Delevery app","Savings","" 
-"May 27, 2026 3:38 PM","(-) Expense","9000.00","Rahand","Savings","" 
-"May 28, 2026 11:05 PM","(-) Expense","3000.00","Delevery app","Savings","" 
-"May 29, 2026 3:38 PM","(-) Expense","10000.00","Buy thing for home","Savings","internet" 
-"May 31, 2026 10:45 PM","(-) Expense","3000.00","Food","Savings","" 
-"Jun 02, 2026 9:05 PM","(-) Expense","8250.00","Food","Savings","" 
-"Jun 02, 2026 9:45 PM","(-) Expense","13000.00","Petrol","Savings","" 
-"Jun 03, 2026 11:21 PM","(-) Expense","5000.00","Transportation","Savings","" 
-"Jun 03, 2026 11:21 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jun 04, 2026 1:27 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Jun 04, 2026 1:27 PM","(-) Expense","80000.00","Mother","Savings","" 
-"Jun 05, 2026 10:18 PM","(-) Expense","3000.00","Food","Savings","" 
-"Jun 06, 2026 1:39 AM","(-) Expense","3500.00","Food","Savings","" 
-"Jun 06, 2026 1:25 PM","(+) Income","655500.00","Salary","Savings","" 
-"Jun 07, 2026 8:04 PM","(-) Expense","2250.00","Delevery app","Savings","" 
-"Jun 07, 2026 8:04 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jun 09, 2026 10:52 PM","(-) Expense","4250.00","Delevery app","Savings","" 
-"Jun 09, 2026 10:52 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jun 10, 2026 12:03 AM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jun 10, 2026 5:32 PM","(-) Expense","5000.00","Delevery app","Savings","" 
-"Jun 10, 2026 5:32 PM","(-) Expense","500.00","Food","Savings","" 
-"Jun 13, 2026 5:01 PM","(-) Expense","2000.00","Buy thing for home","Savings","" 
-"Jun 13, 2026 5:01 PM","(-) Expense","2000.00","Food","Savings","" 
-"Jun 15, 2026 3:26 AM","(-) Expense","1250.00","Food","Savings","" 
-"Jun 16, 2026 3:33 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jun 16, 2026 3:33 PM","(-) Expense","5000.00","Delevery app","Savings","" 
-"Jun 17, 2026 7:46 PM","(-) Expense","2000.00","Delevery app","Savings","" 
-"Jun 18, 2026 12:57 PM","(-) Expense","8500.00","Delevery app","Savings","" 
-"Jun 18, 2026 12:57 PM","(-) Expense","500.00","Food","Savings","" 
-"Jun 19, 2026 6:17 PM","(-) Expense","2000.00","Food","Savings","" 
-"Jun 20, 2026 3:15 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Jun 21, 2026 3:50 PM","(+) Income","3250.00","driver salary","Savings","" 
-"Jun 21, 2026 10:24 PM","(-) Expense","750.00","Health","Savings","" 
-"Jun 22, 2026 11:00 PM","(-) Expense","2750.00","Food","Savings","" 
-"Jun 23, 2026 11:00 PM","(-) Expense","8000.00","Food","Savings","" 
-"Jun 25, 2026 4:10 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Jun 25, 2026 6:19 PM","(-) Expense","3500.00","Delevery app","Savings","" 
-"Jun 26, 2026 6:20 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jun 28, 2026 10:17 PM","(-) Expense","10000.00","Buy thing for home","Savings","" 
-"Jun 29, 2026 8:57 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jun 29, 2026 8:57 PM","(-) Expense","11750.00","Health","Savings","" 
-"Jun 29, 2026 11:07 PM","(-) Expense","3250.00","Delevery app","Savings","" 
-"Jun 30, 2026 1:02 PM","(-) Expense","7500.00","Buy thing for home","Savings","m3amalati asaysh" 
-"Jun 30, 2026 3:24 PM","(-) Expense","3250.00","Health","Savings","" 
-"Jun 30, 2026 11:08 PM","(-) Expense","500.00","Delevery app","Savings","" 
-"Jul 02, 2026 6:38 PM","(+) Income","384250.00","Salary","Savings","" 
-"Jul 02, 2026 6:45 PM","(-) Expense","500.00","Food","Savings","" 
-"Jul 04, 2026 8:28 PM","(-) Expense","4000.00","Delevery app","Savings","" 
-"Jul 04, 2026 9:31 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jul 04, 2026 9:31 PM","(-) Expense","4000.00","Rahand","Savings","game pass" 
-"Jul 04, 2026 9:31 PM","(-) Expense","1750.00","Cafe","Savings","" 
-"Jul 04, 2026 10:58 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jul 05, 2026 9:54 PM","(-) Expense","8500.00","Delevery app","Savings","" 
-"Jul 05, 2026 10:36 PM","(-) Expense","2250.00","Delevery app","Savings","" 
-"Jul 07, 2026 2:28 PM","(-) Expense","1500.00","Delevery app","Savings","" 
-"Jul 07, 2026 9:51 PM","(-) Expense","4500.00","Delevery app","Savings","" 
-"Jul 08, 2026 7:52 PM","(-) Expense","74000.00","Mother","Savings","" 
-"Jul 08, 2026 7:52 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Jul 08, 2026 8:19 PM","(+) Income","693000.00","Salary","Savings","last month" 
-"Jul 08, 2026 8:25 PM","(-) Expense","3000.00","Health","Savings","" 
-"Jul 08, 2026 8:33 PM","(-) Expense","21500.00","unknown (bzrbu)","Savings","" 
-"Jul 11, 2026 1:57 PM","(-) Expense","6750.00","Delevery app","Savings","" 
-"Jul 11, 2026 1:57 PM","(-) Expense","1250.00","Food","Savings","" 
-"Jul 13, 2026 6:44 PM","(-) Expense","45000.00","ژن هینان","Savings","فەحسی خین" 
-"Jul 13, 2026 6:45 PM","(-) Expense","5000.00","ژن هینان","Savings","ڕسم" 
-"Jul 13, 2026 6:45 PM","(-) Expense","10000.00","ژن هینان","Savings","اوراق" 
-"Jul 13, 2026 6:45 PM","(-) Expense","7000.00","ژن هینان","Savings","استنساخ" 
-"Jul 13, 2026 6:45 PM","(-) Expense","22750.00","Gift","Savings","دەعواتی ڕۆژی مارەکردنی لە مەحکەمە شەربەت و کونافە پڵەس" 
-"Jul 13, 2026 6:46 PM","(-) Expense","10000.00","ژن هینان","Savings","خول" 
-"Jul 13, 2026 6:47 PM","(-) Expense","30000.00","ژن هینان","Savings","گوڵ" 
-"Jul 13, 2026 6:47 PM","(-) Expense","54000.00","ژن هینان","Savings","پاقڵاوە و شوکلاتە" 
-"Jul 13, 2026 6:47 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Jul 13, 2026 6:48 PM","(-) Expense","10000.00","ژن هینان","Savings","بریدی فەحسی خین" 
-"Jul 14, 2026 5:12 PM","(-) Expense","12000.00","Gift","Savings","دەعوەتی ماری پلکم" 
-"Jul 14, 2026 11:29 PM","(-) Expense","1500.00","Food","Savings","" 
-"Jul 14, 2026 11:29 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jul 17, 2026 5:12 PM","(-) Expense","3500.00","Food","Savings","بابم" 
-"Jul 18, 2026 7:40 PM","(-) Expense","70000.00","Clothing","Savings","جلی کوردی" 
-"Jul 18, 2026 7:40 PM","(-) Expense","5000.00","Car","Savings","washing" 
-"Jul 19, 2026 12:54 AM","(-) Expense","2000.00","Food","Savings","" 
-"Jul 19, 2026 12:54 AM","(-) Expense","15000.00","Petrol","Savings","" 
-"Jul 20, 2026 1:08 AM","(-) Expense","5500.00","Delevery app","Savings","" 
-"Jul 21, 2026 4:32 PM","(-) Expense","25000.00","ژن هینان","Savings","fa7si dwam" 
-"Jul 21, 2026 4:33 PM","(-) Expense","2500.00","ژن هینان","Savings","ma7amalaty surat qaid" 
-"Jul 21, 2026 6:21 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jul 22, 2026 10:03 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Jul 22, 2026 10:03 PM","(-) Expense","1000.00","Food","Savings","" 
-"Jul 23, 2026 5:52 PM","(-) Expense","145000.00","ژن هینان","Savings","jlki kurdi" 
-"Jul 23, 2026 5:54 PM","(-) Expense","50000.00","ژن هینان","Savings","xayati jlki kurdi" 
-"Jul 23, 2026 5:56 PM","(-) Expense","2500.00","Car","Savings","parking" 
-"Jul 25, 2026 11:07 PM","(-) Expense","4000.00","Delevery app","Savings","" 
-"Jul 26, 2026 5:24 PM","(-) Expense","30000.00","Gift","Savings","da3wati rozhi zawaji ma7kama" 
-"Jul 26, 2026 5:25 PM","(-) Expense","10000.00","ژن هینان","Savings","re form of zawaj" 
-"Jul 26, 2026 5:25 PM","(-) Expense","4000.00","ژن هینان","Savings","wasli kota zhori zawaj" 
-"Jul 27, 2026 5:38 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Jul 28, 2026 10:47 PM","(-) Expense","45000.00","ژن هینان","Savings","sng u kamar" 
-"Jul 28, 2026 10:48 PM","(-) Expense","5000.00","ژن هینان","Savings","jafya" 
-"Jul 28, 2026 10:48 PM","(-) Expense","9000.00","ژن هینان","Savings","tara" 
-"Jul 28, 2026 10:49 PM","(-) Expense","25000.00","ژن هینان","Savings","meru bo tara" 
-"Jul 28, 2026 10:50 PM","(-) Expense","300000.00","ژن هینان","Savings","sallo" 
-"Jul 30, 2026 5:38 PM","(-) Expense","21000.00","ژن هینان","Savings","kek" 
-"Jul 30, 2026 5:38 PM","(-) Expense","40000.00","ژن هینان","Savings","gull" 
-"Jul 30, 2026 5:39 PM","(+) Income","700000.00","Qarz","Savings","qasm u hidayat" 
-"Jul 30, 2026 5:40 PM","(-) Expense","120000.00","ژن هینان","Savings","dikor" 
-"Jul 31, 2026 12:12 AM","(-) Expense","2500.00","Food","Savings","" 
-"Jul 31, 2026 12:30 PM","(-) Expense","12000.00","ژن هینان","Savings","7alaq u ashyay alqa" 
-"Jul 31, 2026 6:01 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Aug 01, 2026 6:01 PM","(-) Expense","12000.00","Telephone","Savings","korek" 
-"Aug 02, 2026 6:04 PM","(-) Expense","1250.00","Food","Savings","" 
-"Aug 02, 2026 6:07 PM","(+) Income","384250.00","Salary","Savings","" 
-"Aug 04, 2026 9:18 AM","(-) Expense","12000.00","Delevery app","Savings","xom u harzakam" 
-"Aug 04, 2026 9:19 AM","(-) Expense","7000.00","Food","Savings","xom u harzakam" 
-"Aug 04, 2026 5:16 PM","(-) Expense","15000.00","ژن هینان","Savings","paqlawa lo sharika" 
-"Aug 04, 2026 5:43 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Aug 05, 2026 5:39 PM","(+) Income","804250.00","Salary","Savings","" 
-"Aug 05, 2026 5:40 PM","(-) Expense","200000.00","ژن هینان","Savings","msawr" 
-"Aug 09, 2026 1:14 AM","(-) Expense","3000.00","Food","Savings","" 
-"Aug 11, 2026 1:09 AM","(-) Expense","5000.00","ژن هینان","Savings","kriny flash bo naw mall shushtn" 
-"Aug 11, 2026 10:48 AM","(-) Expense","210000.00","ژن هینان","Savings","kriny tabax" 
-"Aug 13, 2026 12:08 AM","(-) Expense","4000.00","Food","Savings","" 
-"Aug 13, 2026 12:08 AM","(-) Expense","18750.00","Entertainment","Savings","cinema  spidey" 
-"Aug 13, 2026 2:06 PM","(-) Expense","15000.00","Petrol","Savings","" 
-"Aug 13, 2026 2:07 PM","(-) Expense","1000.00","Food","Savings","" 
-"Aug 14, 2026 2:06 PM","(-) Expense","11000.00","Delevery app","Savings","" 
-"Aug 15, 2026 12:48 AM","(-) Expense","10000.00","Petrol","Savings","" 
-"Aug 15, 2026 1:04 AM","(-) Expense","30000.00","Paray molida","Savings","" 
-"Aug 15, 2026 8:48 PM","(-) Expense","5000.00","Food","Savings","" 
-"Aug 16, 2026 8:53 PM","(-) Expense","11750.00","Delevery app","Savings","" 
-"Aug 17, 2026 8:49 PM","(-) Expense","3250.00","Food","Savings","" 
-"Aug 17, 2026 8:54 PM","(-) Expense","6000.00","Delevery app","Savings","" 
-"Aug 18, 2026 2:14 PM","(-) Expense","40000.00","Petrol","Savings","" 
-"Aug 18, 2026 11:36 PM","(-) Expense","750.00","Food","Savings","" 
-"Aug 18, 2026 11:36 PM","(-) Expense","10000.00","Delevery app","Savings","" 
-"Aug 18, 2026 11:36 PM","(-) Expense","25000.00","Gift","Savings","mndari heday" 
-"Aug 18, 2026 11:38 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Aug 19, 2026 12:52 AM","(-) Expense","10000.00","unknown (bzrbu)","Savings","" 
-"Aug 20, 2026 6:24 PM","(-) Expense","500.00","Food","Savings","" 
-"Aug 23, 2026 1:51 AM","(-) Expense","5000.00","Delevery app","Savings","" 
-"Aug 24, 2026 1:51 AM","(-) Expense","8500.00","Delevery app","Savings","" 
-"Aug 24, 2026 3:12 PM","(-) Expense","14000.00","Health","Savings","" 
-"Aug 25, 2026 3:12 PM","(-) Expense","30000.00","Health","Savings","" 
-"Aug 27, 2026 1:09 PM","(-) Expense","2000.00","Home","Savings","sonday maxsal" 
-"Aug 27, 2026 5:21 PM","(-) Expense","2500.00","Delevery app","Savings","" 
-"Aug 29, 2026 5:21 PM","(-) Expense","3000.00","Food","Savings","" 
-"Aug 31, 2026 1:37 AM","(-) Expense","5000.00","Father","Savings","health" 
-"Aug 31, 2026 5:21 PM","(-) Expense","1000.00","Food","Savings","" 
-"Aug 31, 2026 7:56 PM","(-) Expense","13750.00","Food","Savings","" 
-"Aug 31, 2026 10:11 PM","(-) Expense","37000.00","Petrol","Savings","" 
-"Sep 02, 2026 1:37 AM","(-) Expense","1000.00","Food","Savings","" 
-"Sep 05, 2026 11:21 AM","(+) Income","2000000.00","Qarz","Savings","قەرزی هاوڕێ" 
-"Sep 06, 2026 8:58 AM","(-) Expense","1000.00","Food","Savings","" 
-"Sep 06, 2026 11:21 AM","(-) Expense","2000000.00","ژن هینان","Savings","پارەی هەرزاڵ " 
-"Sep 06, 2026 8:31 PM","(-) Expense","2000.00","Food","Savings","" 
-"Sep 07, 2026 8:30 PM","(+) Income","979000.00","Salary","Savings","" 
-"Sep 07, 2026 8:31 PM","(-) Expense","305000.00","ژن هینان","Savings","غەسالە" 
-"Sep 08, 2026 1:50 AM","(-) Expense","2000.00","Food","Savings","" 
-"Sep 08, 2026 8:43 PM","(-) Expense","245000.00","ژن هینان","Savings","کومبار" 
-"Sep 08, 2026 8:58 PM","(-) Expense","3750.00","Food","Savings","" 
-"Sep 09, 2026 1:50 AM","(-) Expense","1500.00","Food","Savings","" 
-"Sep 10, 2026 10:58 PM","(-) Expense","1000.00","Food","Savings","" 
-"Sep 11, 2026 8:49 PM","(-) Expense","500.00","Food","Savings","" 
-"Sep 11, 2026 10:17 PM","(-) Expense","1500.00","Delevery app","Savings","" 
-"Sep 12, 2026 10:03 PM","(-) Expense","1500.00","Delevery app","Savings","" 
-"Sep 13, 2026 2:41 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Sep 13, 2026 6:46 PM","(-) Expense","11000.00","Delevery app","Savings","" 
-"Sep 13, 2026 6:46 PM","(-) Expense","13000.00","ژن هینان","Savings","مختار و کۆپی" 
-"Sep 13, 2026 6:47 PM","(-) Expense","13000.00","Telephone","Savings","کۆرەک" 
-"Sep 14, 2026 1:24 PM","(-) Expense","1500.00","Delevery app","Savings","" 
-"Sep 14, 2026 6:47 PM","(-) Expense","1000.00","ژن هینان","Savings","زاهی" 
-"Sep 15, 2026 1:24 PM","(+) Income","1000000.00","Qarz","Savings","" 
-"Sep 15, 2026 2:40 PM","(-) Expense","25000.00","Petrol","Savings","" 
-"Sep 15, 2026 4:40 PM","(-) Expense","690000.00","ژن هینان","Savings","بەدلە و ساڵۆن" 
-"Sep 16, 2026 2:06 PM","(+) Income","1000000.00","Qarz","Savings","" 
-"Sep 16, 2026 11:09 PM","(-) Expense","6000.00","Food","Savings","" 
-"Sep 17, 2026 11:18 AM","(-) Expense","40000.00","ژن هینان","Savings","سەرچەفی سەر سیسەم" 
-"Sep 17, 2026 11:19 AM","(-) Expense","65000.00","ژن هینان","Savings","مەنجەر و کەلوپەل" 
-"Sep 18, 2026 10:58 AM","(-) Expense","400000.00","مشروع","Savings","" 
-"Sep 18, 2026 5:48 PM","(-) Expense","109250.00","Home","Savings","ئەرزاق" 
-"Sep 19, 2026 3:22 PM","(-) Expense","90000.00","Clothing","Savings","قات" 
-"Sep 19, 2026 3:22 PM","(-) Expense","10000.00","Clothing","Savings","قایش" 
-"Sep 19, 2026 3:22 PM","(-) Expense","14000.00","Clothing","Savings","دەرپێ و فامیلە علاگە" 
-"Sep 19, 2026 3:22 PM","(-) Expense","1500.00","Food","Savings","" 
-"Sep 19, 2026 3:23 PM","(-) Expense","400000.00","Loan","Savings","قەرزی قاسمی" 
-"Sep 19, 2026 7:34 PM","(-) Expense","27000.00","Paray molida","Savings","" 
-"Sep 19, 2026 7:34 PM","(-) Expense","5500.00","Telephone","Savings","" 
-"Sep 19, 2026 7:35 PM","(-) Expense","6000.00","Home","Savings","پلاک" 
-"Sep 19, 2026 8:33 PM","(-) Expense","20000.00","Home","Savings","شەحنی مۆبایل" 
-"Sep 19, 2026 11:35 PM","(-) Expense","3500.00","Delevery app","Savings","" 
-"Sep 20, 2026 9:45 AM","(-) Expense","10500.00","Delevery app","Savings","" 
-"Sep 20, 2026 10:28 AM","(-) Expense","25000.00","Home","Savings","فتتج" 
-"Sep 20, 2026 11:29 AM","(-) Expense","2000.00","Car","Savings","پاڕکینگ" 
-"Sep 20, 2026 6:44 PM","(-) Expense","15000.00","Home","Savings","غاز" 
-"Sep 20, 2026 6:48 PM","(-) Expense","5000.00","Car","Savings","غسلی سەیارە" 
-"Sep 21, 2026 10:28 AM","(-) Expense","25000.00","ژن هینان","Savings","ڕازاندنەوەی سەیارە" 
-"Sep 21, 2026 10:47 AM","(-) Expense","4000.00","ژن هینان","Savings","ئوتت" 
-"Sep 21, 2026 10:53 AM","(-) Expense","16500.00","Delevery app","Savings","" 
-"Sep 21, 2026 11:20 AM","(-) Expense","5000.00","Food","Savings","" 
-"Sep 21, 2026 12:13 PM","(-) Expense","10000.00","Barber","Savings","" 
-"Sep 22, 2026 4:28 PM","(-) Expense","15000.00","Home","Savings","ناحلو سەرە غاز" 
-"Sep 22, 2026 4:29 PM","(-) Expense","13000.00","Food","Savings","ماڕکێت" 
-"Sep 22, 2026 4:29 PM","(-) Expense","4500.00","Food","Savings","میوە" 
-"Sep 22, 2026 4:29 PM","(-) Expense","220000.00","ژن هینان","Savings","پارەی کامیرە" 
-"Sep 23, 2026 10:53 AM","(-) Expense","12500.00","Food","Savings","" 
-"Sep 23, 2026 10:53 AM","(-) Expense","1000.00","Food","Savings","" 
-"Sep 23, 2026 10:54 AM","(-) Expense","6000.00","Home","Savings","فڵچەی ددان و سەلە" 
-"Sep 23, 2026 11:25 PM","(-) Expense","25000.00","Petrol","Savings","" 
-"Sep 24, 2026 11:25 PM","(-) Expense","6000.00","ژن هینان","Savings","بایەعی" 
-"Sep 26, 2026 10:59 PM","(-) Expense","20000.00","Food","Savings","" 
-"Sep 26, 2026 11:26 PM","(-) Expense","3750.00","Home","Savings","" 
-"Sep 29, 2026 8:46 PM","(-) Expense","8500.00","Delevery app","Savings","" 
-"Sep 30, 2026 10:59 PM","(-) Expense","10750.00","Food","Savings","" 
-"Oct 01, 2026 12:30 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Oct 04, 2026 6:56 PM","(-) Expense","50000.00","Home","Savings","" 
-"Oct 06, 2026 8:46 PM","(-) Expense","25000.00","Petrol","Savings","" 
-"Oct 06, 2026 9:02 PM","(+) Income","1007250.00","Salary","Savings","" 
-"Oct 06, 2026 9:03 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Oct 10, 2026 12:07 AM","(-) Expense","10500.00","Delevery app","Savings","" 
-"Oct 10, 2026 12:07 AM","(-) Expense","5500.00","Home","Savings","" 
-"Oct 10, 2026 7:08 PM","(-) Expense","30000.00","Paray molida","Savings","" 
-"Oct 11, 2026 9:07 PM","(-) Expense","13750.00","Home","Savings","" 
-"Oct 11, 2026 9:08 PM","(-) Expense","9000.00","Food","Savings","" 
-"Oct 11, 2026 9:08 PM","(-) Expense","4250.00","Food","Savings","" 
-"Oct 11, 2026 9:08 PM","(-) Expense","4250.00","Home","Savings","" 
-"Oct 11, 2026 9:15 PM","(-) Expense","3500.00","Home","Savings","" 
-"Oct 13, 2026 10:50 PM","(-) Expense","4250.00","Home","Savings","" 
-"Oct 16, 2026 12:40 AM","(-) Expense","5000.00","Home","Savings","دائیرە" 
-"Oct 16, 2026 12:41 AM","(-) Expense","500.00","Food","Savings","" 
-"Oct 16, 2026 1:29 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Oct 17, 2026 12:38 AM","(-) Expense","19750.00","Food","Savings","" 
-"Oct 18, 2026 2:12 PM","(-) Expense","31250.00","Home","Savings","" 
-"Oct 18, 2026 10:26 PM","(-) Expense","30000.00","Petrol","Savings","" 
-"Oct 20, 2026 1:29 AM","(-) Expense","4500.00","Health","Savings","" 
-"Oct 20, 2026 1:26 PM","(-) Expense","18500.00","Home","Savings","مریشک" 
-"Oct 20, 2026 1:26 PM","(-) Expense","2500.00","Home","Savings","ئیندۆمی و دەفتەر" 
-"Oct 20, 2026 1:26 PM","(-) Expense","26000.00","Telephone","Savings","ئینتەرنێت" 
-"Oct 20, 2026 7:11 PM","(-) Expense","10000.00","Petrol","Savings","" 
-"Oct 21, 2026 12:33 AM","(-) Expense","4000.00","Food","Savings","" 
-"Oct 21, 2026 12:33 AM","(-) Expense","2000.00","Home","Savings","" 
-"Oct 21, 2026 2:29 PM","(-) Expense","209000.00","Loan","Savings","هیدایەت" 
-"Oct 21, 2026 11:19 PM","(-) Expense","7500.00","Delevery app","Savings","" 
-"Oct 22, 2026 11:17 PM","(-) Expense","9500.00","Home","Savings","" 
-"Oct 30, 2026 2:17 PM","(-) Expense","25000.00","Home","Savings","" 
-"Oct 31, 2026 2:16 PM","(-) Expense","30000.00","Paray molida","Savings","" 
-"Nov 01, 2026 2:17 PM","(-) Expense","4500.00","Food","Savings","" 
-"Nov 02, 2026 9:09 PM","(-) Expense","7250.00","Home","Savings","" 
-"Nov 03, 2026 2:02 AM","(-) Expense","20000.00","Petrol","Savings","" 
-"Nov 05, 2026 1:49 AM","(-) Expense","10500.00","Delevery app","Savings","" 
-"Nov 05, 2026 2:02 AM","(+) Income","977000.00","Salary","Savings","" 
-"Nov 05, 2026 9:28 PM","(-) Expense","60000.00","Petrol","Savings","" 
-"Nov 05, 2026 9:55 PM","(-) Expense","3250.00","Food","Savings","" 
-"Nov 06, 2026 1:52 AM","(-) Expense","31500.00","Hotel","Savings","" 
-"Nov 06, 2026 1:30 PM","(-) Expense","2500.00","Food","Savings","" 
-"Nov 06, 2026 3:46 PM","(-) Expense","5000.00","Travel","Savings","" 
-"Nov 06, 2026 3:46 PM","(-) Expense","15000.00","Food","Savings","" 
-"Nov 06, 2026 6:08 PM","(-) Expense","5000.00","Home","Savings","بۆن" 
-"Nov 06, 2026 6:09 PM","(-) Expense","7500.00","Delevery app","Savings","فلامینگۆ" 
-"Nov 06, 2026 6:15 PM","(-) Expense","5000.00","Food","Savings","میدیا" 
-"Nov 07, 2026 11:05 PM","(-) Expense","30500.00","Home","Savings","" 
-"Nov 08, 2026 6:43 PM","(-) Expense","32500.00","paray runaki","Savings","ڕەیسی" 
-"Nov 08, 2026 6:44 PM","(-) Expense","27750.00","Clothing","Savings","pinduoduo" 
-"Nov 08, 2026 11:33 PM","(-) Expense","5500.00","Oil [Naft]","Savings","" 
-"Nov 08, 2026 11:35 PM","(-) Expense","400000.00","مشروع","Savings","" 
-"Nov 11, 2026 11:14 AM","(-) Expense","90000.00","Car","Savings","oil and filters" 
-"Nov 12, 2026 9:54 PM","(-) Expense","25000.00","Home","Savings","سۆپا" 
-"Nov 12, 2026 9:56 PM","(-) Expense","33000.00","Food","Savings","مریشک" 
-"Nov 12, 2026 9:56 PM","(-) Expense","5500.00","Food","Savings","جبس" 
-"Nov 14, 2026 5:19 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Nov 14, 2026 5:19 PM","(-) Expense","30000.00","Paray molida","Savings","" 
-"Nov 17, 2026 10:39 AM","(-) Expense","26500.00","Telephone","Savings","کۆڕەک سێ مانگ" 
-"Nov 17, 2026 10:08 PM","(-) Expense","13000.00","Home","Savings","فۆتۆکۆپی و ئەشیای شفتە" 
-"Nov 19, 2026 10:07 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Nov 20, 2026 10:07 PM","(-) Expense","8000.00","Food","Savings","" 
-"Nov 21, 2026 10:07 PM","(-) Expense","10000.00","Health","Savings","" 
-"Nov 22, 2026 10:08 PM","(-) Expense","5000.00","Home","Savings","" 
-"Nov 24, 2026 1:59 PM","(-) Expense","20000.00","Petrol","Savings","" 
-"Nov 25, 2026 12:49 AM","(-) Expense","8500.00","Delevery app","Savings","" 
-`;
-function csvRows(s){var r=[],row=[],f='',q=0,i=0,c;s=s.replace(/^\uFEFF/,'');for(;i<s.length;i++){c=s[i];if(q){if(c==='"'){if(s[i+1]==='"'){f+='"';i++}else q=0}else f+=c}else if(c==='"')q=1;else if(c===','){row.push(f);f=''}else if(c==='\n'||c==='\r'){if(c==='\r'&&s[i+1]==='\n')i++;row.push(f);f='';if(row.length>1)r.push(row);row=[]}else f+=c}if(f||row.length){row.push(f);if(row.length>1)r.push(row)}return r}
 var CMAP={food:'food',petrol:'fuel',health:'health',cafe:'cafe',gift:'gift',barber:'barber',father:'father',hotel:'hotel',gym:'gym',cigarette:'cig',tax:'tax',sport:'sport',entertainment:'ent',clothing:'cloth',transportation:'trans',travel:'travel',telephone:'phone',shopping:'shop','delevery app':'deliv','delivery app':'deliv',salary:'sal',refunds:'refund'},
 CNEW={home:['ic:home','#ad1457'],mother:['ic:person','#e91e63'],'buy thing for home':['ic:box','#ad1457'],car:['ic:car','#6a1b9a'],qarz:['ic:coin','#546e7a'],loan:['ic:bank','#37474f'],'ژن هینان':['ic:ring','#c2185b'],'مشروع':['ic:case','#00695c'],'driver salary':['ic:person','#ef6c00'],lottery:['ic:star','#ca8a04'],'online buying':['ic:bag','#db2777'],'oil [naft]':['ic:fuel','#b45309'],'paray molida':['ic:coin','#8d6e63'],'paray runaki':['ic:coin','#8d6e63']},
 MON={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12},CA={cash:'cash',savings:'bank',card:'bank'};
-function csvImport(text){var R=csvRows(text),h=R.shift().map(function(x){return x.trim().toUpperCase()}),I=function(n){return h.indexOf(n)},sig={},out=[],nc=S.cats.length,sk=0;
- S.tx.forEach(function(x){if(x.src==='csv')sig[x.ts+x.type+x.amt+x.acc+(x.to||'')+x.cat+(x.note||'')]=1});
- var catId=function(n){n=(n||'').trim();if(!n||n==='-')return'';var k=n.toLowerCase();if(CMAP[k])return CMAP[k];var c=S.cats.filter(function(x){return x.name.toLowerCase()===k})[0];if(!c){var d=CNEW[k]||['ic:tag','#64748b'];c={id:'u'+uid()+S.cats.length,name:n,emoji:d[0],color:d[1]};S.cats.push(c)}return c.id};
- R.forEach(function(r,n){var m=/^(\w{3})\w* (\d+), (\d{4}) (\d+):(\d\d) (AM|PM)$/.exec((r[I('TIME')]||'').trim()),ty0=(r[I('TYPE')]||'').trim().slice(0,3),amt=Math.round(parseFloat(r[I('AMOUNT')])*100),ac=(r[I('ACCOUNT')]||'').trim().toLowerCase().split('->').map(function(a){return CA[a.trim()]});
-  if(!m||!(amt>0)||!ac[0]||!MON[m[1].toLowerCase()]){sk++;return}
-  var hh=(+m[4])%12+(m[6]==='PM'?12:0),ts=m[3]+'-'+pad(MON[m[1].toLowerCase()])+'-'+pad(+m[2])+'T'+pad(hh)+':'+m[5],type=ty0==='(+)'?'inc':ty0==='(-)'?'exp':'trf',cu=cc(ac[0]),note=(r[I('NOTES')]||'').trim();
-  var x={id:uid()+n.toString(36),type:type,amt:amt,cur:cu,fx:S.R[cu]||1,acc:ac[0],cat:type==='trf'?'':catId(r[I('CATEGORY')]),note:note,ts:ts,src:'csv'};
-  if(type==='trf'){if(!ac[1]||ac[1]===ac[0]){sk++;return}x.to=ac[1]}
-  var g=x.ts+x.type+x.amt+x.acc+(x.to||'')+x.cat+x.note;if(sig[g]){sk++;return}sig[g]=1;out.push(x)});
- S.tx=S.tx.concat(out);var b=bals();if(!S.set.od&&ACC.some(function(a){return b[a]<0}))S.set.od=true;S.impDone=1;persist();return{n:out.length,c:S.cats.length-nc,sk:sk}}
-function csvRun(text){var r=csvImport(text);closeM();render();toast(r.n?T2('impdone',r.n,r.c):t('impnone'))}
-H.impgo=function(){csvRun(CSVD)};
-H.impskip=function(){S.impDone=1;persist();closeM()};
-function offerImport(){if(S.impDone||$('#dlg').open)return;openM('<h3>'+t('impcsv')+'</h3><p>'+T2('impfound',csvRows(CSVD).length-1)+'</p><div class="acts"><button class="btn" data-a="impskip">'+t('impskip')+'</button><button class="btn p" data-a="impgo">'+ic('dl')+t('impcsv')+'</button></div>')}
 /* ---------- OLD DATA: file / paste / manual ---------- */
 var OLD={c:[],map:{}},OD_EX='"TIME","TYPE","AMOUNT","CATEGORY","ACCOUNT","NOTES"\n"Jul 01, 2025 1:53 AM","(+) Income","347250.00","Salary","Cash",""\n"Jul 02, 2025 1:57 AM","(-) Expense","45750.00","Health","Cash","note"';
 var OHA={time:['time','date','datetime','date & time','timestamp','بەروار','ڕێکەوت'],type:['type','جۆر'],amount:['amount','sum','value','بڕ'],category:['category','cat','بەش'],account:['account','acc','هەژمار'],notes:['notes','note','memo','description','تێبینی']};
@@ -2691,10 +2004,10 @@ function csvSec(){
  ao=ACC.map(function(a){return'<option value="'+a+'">'+esc(ACN[a]||t(a))+' ('+cc(a)+')</option>'}).join(''),
  dl=S.cats.map(function(c){return c.name}).concat(EC.concat(IC).map(function(c){return t(c[0])})).map(function(n){return'<option value="'+esc(n)+'">'}).join('');
  return'<section class="card pad mb" id="odsec"><h2>'+t('od_title')+'</h2><p class="sub">'+t('od_sub')+'</p>'+
- '<div id="oddrop" class="row wrap mt" style="gap:10px;padding:12px;border:2px dashed var(--line);border-radius:14px"><label class="btn p" style="margin:0;color:var(--on)"><input type="file" id="odf" accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm,.ods,text/csv" hidden>'+ic('dl')+t('od_file')+'</label><span class="sub">'+t('od_drop')+'</span><button class="btn sm" data-a="impgo">'+t('impbtn')+'</button></div>'+
+ '<div id="oddrop" class="row wrap mt" style="gap:10px;padding:12px;border:2px dashed var(--line);border-radius:14px"><label class="btn p" style="margin:0;color:var(--on)"><input type="file" id="odf" accept=".csv,.tsv,.txt,.xlsx,.xls,.xlsm,.ods,text/csv" hidden>'+ic('dl')+t('od_file')+'</label><span class="sub">'+t('od_drop')+'</span></div>'+
  '<label>'+t('od_paste')+'</label><textarea id="odtxt" rows="4" dir="ltr" style="width:100%;font-family:monospace;font-size:12px" placeholder="TIME,TYPE,AMOUNT,CATEGORY,ACCOUNT,NOTES"></textarea><div class="row wrap mt"><button class="btn sm p" data-a="odread">'+t('od_read')+'</button><button class="btn sm" data-a="odex">'+t('od_ex')+'</button></div>'+
  '<div id="odprev">'+odPrevHtml()+'</div></section>'}
-document.addEventListener('change',function(e){var el=e.target;if(el.id==='odf'&&el.files[0]){odFile(el.files[0]);el.value=''}else if(el.id==='csvf'&&el.files[0]){el.files[0].text().then(csvRun);el.value=''}else if(el.dataset&&el.dataset.odmap){OLD.map[el.dataset.odmap]=el.value;odShow()}});
+document.addEventListener('change',function(e){var el=e.target;if(el.id==='odf'&&el.files[0]){odFile(el.files[0]);el.value=''}else if(el.dataset&&el.dataset.odmap){OLD.map[el.dataset.odmap]=el.value;odShow()}});
 document.addEventListener('dragover',function(e){if(e.target.closest&&e.target.closest('#oddrop'))e.preventDefault()});
 document.addEventListener('drop',function(e){var z=e.target.closest&&e.target.closest('#oddrop');if(z){e.preventDefault();if(e.dataTransfer.files[0])odFile(e.dataTransfer.files[0])}});
 document.addEventListener('click',function(e){var el=e.target.closest('[data-a]');if(!el)return;var f=H[el.dataset.a];if(f){e.preventDefault();f(el.dataset,el)}});
