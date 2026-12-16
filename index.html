@@ -453,35 +453,6 @@ dialog#npd .grab{margin:-12px -14px -10px;padding-top:12px}
 .cal .h span{display:grid;place-items:center;height:28px;border-radius:10px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800;line-height:1}
 .cal .h.we span{background:color-mix(in srgb,var(--red) 14%,var(--card));color:var(--red)}
 .cal .h.tdy span{background:var(--accent);color:var(--on);box-shadow:0 6px 14px -8px var(--accent)}
-
-/* ===== Dahati Gemini assistant ===== */
-#dh-ai-fab{position:fixed;z-index:1000;right:20px;bottom:calc(82px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border:0;border-radius:50%;background:var(--accent,#2563eb);color:#fff;box-shadow:0 8px 26px #0003;display:grid;place-items:center;cursor:pointer}
-#dh-ai-fab svg{width:27px;height:27px;stroke:currentColor;fill:none;stroke-width:1.8}
-#dh-ai-panel{position:fixed;z-index:1001;inset:0;background:var(--bg);color:var(--text);display:none;flex-direction:column;font-family:inherit}
-#dh-ai-panel.open{display:flex}
-.dhai-head{display:flex;align-items:center;gap:12px;padding:14px 16px;padding-top:max(14px,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:var(--card)}
-.dhai-head .dhai-back{border:0;background:var(--bg);color:var(--text);width:38px;height:38px;border-radius:12px;font-size:22px}
-.dhai-avatar{width:40px;height:40px;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center}
-.dhai-avatar svg{width:23px;height:23px;stroke:currentColor;fill:none;stroke-width:1.8}
-.dhai-head b{font-size:15px}.dhai-head small{display:block;color:var(--muted);font-size:11px;margin-top:2px}
-.dhai-messages{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:12px;overscroll-behavior:contain}
-.dhai-msg{max-width:min(88%,620px);padding:12px 14px;border-radius:17px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px}
-.dhai-msg.user{align-self:flex-start;background:var(--accent);color:#fff;border-bottom-right-radius:5px}
-.dhai-msg.ai{align-self:flex-end;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:5px}
-.dhai-msg.err{border-color:var(--red);color:var(--red)}
-.dhai-suggestions{display:flex;gap:7px;overflow:auto;padding:0 14px 10px;scrollbar-width:none}
-.dhai-suggestions button{flex:none;border:1px solid var(--line);border-radius:20px;background:var(--card);color:var(--text);padding:8px 11px;font-size:11px}
-.dhai-compose{display:flex;gap:8px;align-items:flex-end;padding:10px 12px calc(12px + env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
-.dhai-compose textarea{resize:none;max-height:120px;min-height:44px;border-radius:15px;flex:1;background:var(--bg);border:1px solid var(--line);padding:12px;outline:none}
-.dhai-action{width:44px;height:44px;flex:none;border:0;border-radius:14px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:18px}
-.dhai-action.send{background:var(--accent);color:#fff}
-.dhai-action:disabled{opacity:.45}
-.dhai-typing{display:flex;gap:4px;align-items:center;padding:5px}
-.dhai-typing i{width:6px;height:6px;background:var(--muted);border-radius:50%;animation:dhaiPulse 1s infinite alternate}
-.dhai-typing i:nth-child(2){animation-delay:.2s}.dhai-typing i:nth-child(3){animation-delay:.4s}
-@keyframes dhaiPulse{to{opacity:.25;transform:translateY(-3px)}}
-@media(min-width:700px){#dh-ai-panel{inset:auto 24px 24px auto;width:430px;height:min(720px,calc(100vh - 48px));border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 60px #0003;overflow:hidden}#dh-ai-fab{right:28px;bottom:28px}.dhai-head{padding-top:14px}}
-
 </style>
 <style>
 #gate{--g-bg:#f5f7fb;--g-card:#ffffff;--g-text:#111827;--g-muted:#6b7280;--g-line:#e3e8f1;--g-accent:#2563eb;--g-field:#f9fafc;
@@ -695,6 +666,98 @@ body.locked>*:not(#gate){display:none!important}
 @keyframes btup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
 @keyframes btbar{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
 @media (prefers-reduced-motion:reduce){#gate .bt *{animation:none!important}}
+
+/* ===== Dahati AI assistant ===== */
+#aifab{position:fixed;z-index:60;inset-inline-end:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 12px 28px -8px color-mix(in srgb,var(--accent) 75%,#000),inset 0 1px 0 rgba(255,255,255,.38);animation:aiFloat 4.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:transform .18s}
+#aifab:active{transform:scale(.9)}
+#aifab svg{width:27px;height:27px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+#aifab .ai-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:aiRing 3.4s ease-out infinite;pointer-events:none}
+@keyframes aiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes aiRing{0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.6)}}
+@media(min-width:821px){#aifab{bottom:26px}}
+body.locked #aifab,html.ai-on #aifab,html.mo #aifab{display:none}
+html.ai-on{overflow:hidden}
+html.ai-on #syncpill{display:none!important}
+
+.aiscr{position:fixed;left:0;right:0;top:0;height:100%;z-index:95;display:flex;flex-direction:column;background:var(--bg);color:var(--text);opacity:0;transform:translateY(22px) scale(.985);transition:opacity .22s,transform .22s;overflow:hidden}
+.aiscr[hidden]{display:none}
+.aiscr.on{opacity:1;transform:none}
+.aiscr:before{content:"";position:absolute;left:-10%;right:-10%;top:-12%;height:52%;background:radial-gradient(55% 60% at 28% 18%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 72%),radial-gradient(45% 50% at 82% 8%,rgba(139,92,246,.22),transparent 72%);pointer-events:none}
+.ai-hd{position:relative;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}
+.ai-orb{flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 8px 22px -8px var(--accent),inset 0 1px 0 rgba(255,255,255,.4)}
+.ai-orb svg{width:55%;height:55%}
+.ai-orb.sm{width:40px;height:40px}
+.ai-orb.lg{width:84px;height:84px;margin:0 auto 14px;animation:aiFloat 4.6s ease-in-out infinite;position:relative}
+.ai-orb.lg:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:aiRing 3.2s ease-out infinite}
+.ai-ttl{flex:1;min-width:0;line-height:1.25}
+.ai-ttl b{font-size:16px;font-weight:800;display:block}
+.ai-ttl small{color:var(--muted);font-size:11.5px;display:flex;align-items:center;gap:5px}
+.ai-ttl small:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 25%,transparent)}
+.ai-ib{width:38px;height:38px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.ai-ib svg{width:19px;height:19px}
+.ai-ib.on{background:var(--soft);border-color:var(--accent);color:var(--accent)}
+.ai-ib:active{transform:scale(.92)}
+.ai-body{position:relative;flex:1;overflow-y:auto;overscroll-behavior:contain;padding:16px 14px 8px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;z-index:1}
+.ai-empty{margin:auto 0;text-align:center;padding:6px 4px 12px}
+.ai-empty h2{font-size:20px;font-weight:800;margin:0 0 6px}
+.ai-empty p{color:var(--muted);margin:0 auto 18px;max-width:320px;line-height:1.7;font-size:13px}
+.ai-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px;text-align:start}
+.ai-sg{display:flex;flex-direction:column;gap:8px;align-items:flex-start;padding:12px 13px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit;font-size:12.5px;font-weight:600;line-height:1.5;text-align:start;cursor:pointer;transition:transform .15s,border-color .15s,box-shadow .15s;-webkit-tap-highlight-color:transparent}
+.ai-sg span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;background:var(--soft);color:var(--accent)}
+.ai-sg span svg{width:20px;height:20px}
+.ai-vl svg{width:12px;height:12px;vertical-align:-2px}
+.ai-sg:active{transform:scale(.97);border-color:var(--accent)}
+.ai-m{display:flex;align-items:flex-end;gap:8px;max-width:92%}
+.ai-m.ai-u{align-self:flex-end}
+.ai-m.ai-a{align-self:flex-start}
+.ai-m.ai-n{animation:aiIn .3s cubic-bezier(.2,.8,.3,1) both}
+@keyframes aiIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
+.ai-av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6)}
+.ai-av svg{width:15px;height:15px}
+.ai-c{min-width:0;display:flex;flex-direction:column;gap:3px}
+.ai-m.ai-u .ai-c{align-items:flex-end}
+.ai-b{padding:10px 14px;border-radius:19px;line-height:1.75;font-size:14px;word-break:break-word;overflow-wrap:anywhere}
+.ai-m.ai-a .ai-b{background:var(--card);border:1px solid var(--line);border-end-start-radius:6px;box-shadow:0 6px 18px -14px rgba(0,0,0,.5)}
+.ai-m.ai-u .ai-b{background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 62%,#7c3aed));color:#fff;border-end-end-radius:6px}
+.ai-b.err{border-color:color-mix(in srgb,var(--red) 55%,var(--line));background:color-mix(in srgb,var(--red) 8%,var(--card))}
+.ai-b b{font-weight:800}
+.ai-b ul,.ai-b ol{margin:6px 0;padding-inline-start:20px}
+.ai-b li{margin:2px 0}
+.ai-b code{background:var(--bg);border-radius:6px;padding:1px 5px;font-size:12.5px}
+.ai-hd2{font-weight:800;margin:6px 0 2px}
+.ai-sp{height:6px}
+.ai-tm{display:flex;align-items:center;gap:8px;font-size:10.5px;color:var(--muted);padding:0 4px}
+.ai-tm button{border:0;background:none;color:var(--accent);font:inherit;font-weight:700;padding:2px 4px;cursor:pointer;display:inline-flex;align-items:center;gap:4px}
+.ai-tm button svg{width:14px;height:14px}
+.ai-dots{display:flex;gap:5px;align-items:center;padding:14px 16px!important}
+.ai-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:aiDot 1.15s infinite ease-in-out}
+.ai-dots i:nth-child(2){animation-delay:.16s}
+.ai-dots i:nth-child(3){animation-delay:.32s}
+@keyframes aiDot{0%,80%,100%{transform:translateY(0);opacity:.4}40%{transform:translateY(-5px);opacity:1}}
+.ai-ft{position:relative;z-index:2;padding:6px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 78%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+.ai-chips{display:flex;gap:7px;overflow-x:auto;padding:4px 2px 8px;scrollbar-width:none}
+.ai-chips::-webkit-scrollbar{display:none}
+.ai-chips:empty{display:none}
+.ai-chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:99px;padding:7px 13px;font:inherit;font-size:12px;font-weight:600;white-space:nowrap;cursor:pointer}
+.ai-chips button:active{border-color:var(--accent);background:var(--soft)}
+.ai-bar{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px;transition:border-color .15s,box-shadow .15s}
+.ai-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
+.ai-bar textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;outline:0;padding:9px 6px;font:inherit;font-size:14px;line-height:1.5;max-height:120px;min-height:40px!important;height:40px;border-radius:0}
+.ai-bar textarea:focus{outline:0;box-shadow:none}
+.ai-mic,.ai-send{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
+.ai-mic svg,.ai-send svg{width:20px;height:20px}
+.ai-mic{background:var(--bg);color:var(--text);border:1px solid var(--line)}
+.ai-mic.rec{background:var(--red);border-color:var(--red);color:#fff;animation:aiRec 1.2s infinite}
+.ai-mic.proc{opacity:.6;pointer-events:none}
+@keyframes aiRec{0%{box-shadow:0 0 0 0 rgba(220,38,38,.5)}100%{box-shadow:0 0 0 14px rgba(220,38,38,0)}}
+.ai-send{background:linear-gradient(135deg,var(--accent),#8b5cf6);color:#fff;box-shadow:0 6px 16px -6px var(--accent)}
+.ai-send:disabled{opacity:.4;box-shadow:none}
+.ai-send:active,.ai-mic:active{transform:scale(.9)}
+.ai-nr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:0 4px}
+.ai-note{font-size:10.5px;color:var(--muted);line-height:1.5}
+.ai-vl{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 10px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
+@media(min-width:821px){.aiscr{left:auto;right:24px;top:24px;height:min(760px,calc(100% - 48px))!important;width:440px;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}[dir=rtl] .aiscr{right:auto;left:24px}}
+@media(prefers-reduced-motion:reduce){#aifab,#aifab .ai-ring,.ai-orb.lg,.ai-orb.lg:after,.ai-m.ai-n{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -931,6 +994,13 @@ body.locked>*:not(#gate){display:none!important}
 
   /* ---------- Account card on the Profile page ---------- */
   window.gSigned=function(){return !!sess};
+  /* Dahati AI: hands the chat the signed-in user's token (and first uploads any unsynced edits so the AI reads fresh data) */
+  window.gAiAuth=async function(){
+    if(!sess||!ready)return null;
+    var tk=await token();if(!tk)return null;
+    if(isDirty()&&navigator.onLine&&!hold){try{await push(heda());setDirty(false)}catch(e){}}
+    return{token:tk,url:API,key:KEY};
+  };
   window.gAcct=function(o){
     o=o||{};
     var u=window.gUser||{name:'',email:''};
@@ -3289,6 +3359,187 @@ setTimeout(function(){dnPoll();dnInit()},1200);
 setInterval(dnPoll,30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){if(dnLN())dnSync(false);else dnCheck()}});
 
+/* ===== Dahati AI assistant: Gemini runs on the Supabase Edge Function "ai-assistant" (the API key never reaches this file) ===== */
+var AI={open:false,busy:false,voice:false,hist:[],rs:'idle',sr:null,mr:null,warnedTTS:false};
+var aiT=function(ku,en){return S.set.lang==='ckb'?ku:en};
+var AIS={
+ spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 5.6 5.6 2.1-5.6 2.1L12 17.9l-2.1-5.6L4.3 10.2l5.6-2.1z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".85"/><path d="M5.5 15.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" opacity=".7"/></svg>',
+ send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
+ mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
+ vol:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>',
+ muted:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5L6 9H3v6h3l5 4z"/><path d="M22 9l-6 6M16 9l6 6"/></svg>',
+ trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>'
+};
+function aiKey(){return 'dahati-ai-hist:'+((window.gUser&&window.gUser.email)||'guest')}
+function aiLoad(){try{var a=JSON.parse(localStorage.getItem(aiKey())||'[]');return Array.isArray(a)?a.filter(function(m){return m&&typeof m.t==='string'&&(m.r==='u'||m.r==='a')}):[]}catch(e){return[]}}
+function aiSave(){try{localStorage.setItem(aiKey(),JSON.stringify(AI.hist.filter(function(m){return!m.err}).slice(-80).map(function(m){return{r:m.r,t:m.t,ts:m.ts}})))}catch(e){}}
+var SGW=function(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
+var SGI={wallet:SGW('<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="14.5" r="1"/>'),trend:SGW('<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>'),coin:SGW('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.6c0-1.1 1.1-1.6 2.5-1.6s2.5.5 2.5 1.6c0 2.4-5 1.2-5 3.8 0 1.1 1.1 1.6 2.5 1.6s2.5-.5 2.5-1.6"/>'),bars:SGW('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),receipt:SGW('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),bag:SGW('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')};
+function aiSug(){return[
+ {l:aiT('ئەم مانگە چەندم خەرجکردووە؟','How much did I spend this month?'),i:SGI.wallet},
+ {l:aiT('خەرجییەکانم تا کۆتایی ئەم مانگە پێشبینی بکە.','Predict my expenses until the end of this month.'),i:SGI.trend},
+ {l:aiT('چەند پارە کۆدەکەمەوە؟','How much money will I save?'),i:SGI.coin},
+ {l:aiT('داهات و خەرجییەکانم شیکاربکە.','Analyze my income and expenses.'),i:SGI.bars},
+ {l:aiT('گەورەترین خەرجییەکانم چین؟','What are my biggest expenses?'),i:SGI.receipt},
+ {l:aiT('دەتوانم کڕینێک بکەم؟','Can I afford a purchase?'),i:SGI.bag,fill:aiT('دەتوانم شتێک بکڕم بە نرخی ','Can I afford a purchase of ')}
+]}
+/* safe mini-markdown: **bold**, `code`, - bullets, 1. lists, # headings */
+function aiMd(s){
+ var out=[],list=null,inl=function(x){return esc(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/`([^`]+)`/g,'<code>$1</code>')};
+ var end=function(){if(list){out.push('</'+list+'>');list=null}};
+ String(s).replace(/\r/g,'').split('\n').forEach(function(l){var m;
+  if((m=l.match(/^\s*[-*•]\s+(.*)/))){if(list!=='ul'){end();out.push('<ul>');list='ul'}out.push('<li>'+inl(m[1])+'</li>')}
+  else if((m=l.match(/^\s*\d+[.)]\s+(.*)/))){if(list!=='ol'){end();out.push('<ol>');list='ol'}out.push('<li>'+inl(m[1])+'</li>')}
+  else{end();if(/^\s*$/.test(l))out.push('<div class="ai-sp"></div>');else if((m=l.match(/^#{1,4}\s+(.*)/)))out.push('<div class="ai-hd2">'+inl(m[1])+'</div>');else out.push('<div>'+inl(l)+'</div>')}});
+ end();return out.join('')}
+function aiTime(ts){try{return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
+function aiMsg(m,i){var u=m.r==='u';
+ return'<div class="ai-m '+(u?'ai-u':'ai-a')+(m.n?' ai-n':'')+'">'+(u?'':'<div class="ai-av">'+AIS.spark+'</div>')+'<div class="ai-c"><div class="ai-b'+(m.err?' err':'')+'" dir="auto">'+(u?esc(m.t).replace(/\n/g,'<br>'):aiMd(m.t))+'</div><div class="ai-tm"><span>'+aiTime(m.ts)+'</span>'+
+  (!u&&!m.err?'<button type="button" data-p="'+i+'" aria-label="play">'+AIS.vol+'</button>':'')+
+  (m.err&&m.retry?'<button type="button" data-r="1">'+aiT('دووبارە هەوڵبدەرەوە','Retry')+'</button>':'')+
+  (m.signin?'<button type="button" data-si="1">'+aiT('چوونەژوورەوە','Sign in')+'</button>':'')+'</div></div></div>'}
+function aiRender(){
+ var b=$('#ai-body');if(!b)return;var h='';
+ if(!AI.hist.length&&!AI.busy){
+  h='<div class="ai-empty"><div class="ai-orb lg">'+AIS.spark+'</div><h2>'+aiT('سڵاو، من ڕاوێژکاری داراییتم','Hi, I\'m your finance assistant')+'</h2><p>'+aiT('پرسیار بکە دەربارەی داهات، خەرجی و کۆکردنەوەی پارە. وەڵامەکان لە تۆمارە ڕاستەقینەکانی خۆتەوە دێن.','Ask about your income, spending and savings. Answers come from your real records.')+'</p><div class="ai-grid">'+aiSug().map(function(s,i){return'<button type="button" class="ai-sg" data-i="'+i+'"><span>'+s.i+'</span>'+esc(s.l)+'</button>'}).join('')+'</div></div>'}
+ else h=AI.hist.map(aiMsg).join('');
+ if(AI.busy)h+='<div class="ai-m ai-a ai-n"><div class="ai-av">'+AIS.spark+'</div><div class="ai-b ai-dots" aria-label="typing"><i></i><i></i><i></i></div></div>';
+ b.innerHTML=h;AI.hist.forEach(function(m){m.n=0});
+ var c=$('#ai-chips');if(c)c.innerHTML=(AI.hist.length&&!AI.busy)?aiSug().map(function(s,i){return'<button type="button" data-i="'+i+'">'+esc(s.l)+'</button>'}).join(''):'';
+ b.scrollTop=b.scrollHeight;
+ var g=$('#ai-go');if(g)g.disabled=AI.busy;
+}
+function aiGrow(){var t=$('#ai-in');if(!t)return;t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px'}
+function aiVV(){var sc=$('#aiscr');if(!sc||!AI.open)return;var vv=window.visualViewport;if(vv&&window.innerWidth<=820){sc.style.height=vv.height+'px';sc.style.top=vv.offsetTop+'px'}else{sc.style.height='';sc.style.top=''}}
+function aiLangLabel(){var v=aiVL();return v==='ckb'?'KU':v==='ar'?'AR':'EN'}
+function aiVL(){var v=null;try{v=localStorage.getItem('dahati-ai-vl')}catch(e){}return v==='ckb'||v==='en'||v==='ar'?v:(S.set.lang==='ckb'?'ckb':'en')}
+function aiTexts(){
+ $('#ai-sub').textContent=aiT('ڕاوێژکاری دارایی','Financial assistant');
+ $('#ai-in').placeholder=AI.rs==='listen'?aiT('گوێم لێیە...','Listening…'):aiT('پرسیارێک بنووسە...','Ask about your money…');
+ $('#ai-note').textContent=aiT('وەڵامەکان لە تۆمارەکانی خۆتەوەن. پێشبینییەکان خەمڵاندنن، ڕاوێژی دارایی فەرمی نین.','Answers use your own records. Forecasts are estimates, not financial advice.');
+ $('#ai-vl').innerHTML=AIS.mic+' '+aiLangLabel();
+ $('#ai-vo').classList.toggle('on',AI.voice);$('#ai-vo').innerHTML=AI.voice?AIS.vol:AIS.muted;
+ var mc=$('#ai-mic');mc.className='ai-mic'+(AI.rs==='listen'?' rec':AI.rs==='proc'?' proc':'');mc.innerHTML=AI.rs==='listen'?AIS.stop:AIS.mic}
+function aiBuild(){
+ if($('#aiscr'))return;
+ var f=document.createElement('button');f.id='aifab';f.type='button';f.setAttribute('aria-label','Dahati AI');f.innerHTML='<span class="ai-ring"></span>'+AIS.spark;f.onclick=aiOpen;document.body.appendChild(f);
+ var sc=document.createElement('div');sc.id='aiscr';sc.className='aiscr';sc.hidden=true;sc.setAttribute('role','dialog');sc.setAttribute('aria-label','Dahati AI');
+ sc.innerHTML='<div class="ai-hd"><div class="ai-orb sm">'+AIS.spark+'</div><div class="ai-ttl"><b>Dahati AI</b><small id="ai-sub"></small></div><button type="button" class="ai-ib" id="ai-vo" aria-label="voice replies"></button><button type="button" class="ai-ib" id="ai-cl" aria-label="clear">'+AIS.trash+'</button><button type="button" class="ai-ib" id="ai-x" aria-label="close">'+AIS.x+'</button></div>'+
+  '<div class="ai-body" id="ai-body"></div>'+
+  '<div class="ai-ft"><div class="ai-chips" id="ai-chips"></div><div class="ai-bar"><button type="button" class="ai-mic" id="ai-mic" aria-label="microphone"></button><textarea id="ai-in" rows="1" maxlength="1000"></textarea><button type="button" class="ai-send" id="ai-go" aria-label="send">'+AIS.send+'</button></div><div class="ai-nr"><div class="ai-note" id="ai-note"></div><button type="button" class="ai-vl" id="ai-vl"></button></div></div>';
+ document.body.appendChild(sc);
+ $('#ai-x').onclick=aiClose;
+ $('#ai-go').onclick=function(){aiAsk($('#ai-in').value)};
+ $('#ai-in').addEventListener('input',aiGrow);
+ $('#ai-in').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();aiAsk(this.value)}});
+ $('#ai-mic').onclick=aiMic;
+ $('#ai-vl').onclick=function(){var n={ckb:'en',en:'ar',ar:'ckb'}[aiVL()];try{localStorage.setItem('dahati-ai-vl',n)}catch(e){}aiTexts()};
+ $('#ai-vo').onclick=function(){AI.voice=!AI.voice;try{localStorage.setItem('dahati-ai-voice',AI.voice?'1':'0')}catch(e){}if(!AI.voice&&window.speechSynthesis)speechSynthesis.cancel();aiTexts();toast(AI.voice?aiT('وەڵامی دەنگی چالاک کرا','Voice replies on'):aiT('وەڵامی دەنگی ڕاگیرا','Voice replies off'))};
+ $('#ai-cl').onclick=function(){if(!AI.hist.length)return;ask(aiT('گفتوگۆکە بسڕدرێتەوە؟','Clear this conversation?'),function(){AI.hist=[];aiSave();aiRender()})};
+ $('#ai-body').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.dataset.i!=null)return aiPick(+b.dataset.i);
+  if(b.dataset.p!=null){var m=AI.hist[+b.dataset.p];if(m)aiSpeak(m.t,true);return}
+  if(b.dataset.r){AI.hist=AI.hist.filter(function(m){return!m.err});return aiRun(false)}
+  if(b.dataset.si){aiClose();if(window.gAuth)window.gAuth('in')}});
+ $('#ai-chips').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.i!=null)aiPick(+b.dataset.i)});
+ if(window.visualViewport){visualViewport.addEventListener('resize',aiVV);visualViewport.addEventListener('scroll',aiVV)}
+ try{AI.voice=localStorage.getItem('dahati-ai-voice')==='1'}catch(e){}
+}
+function aiPick(i){var s=aiSug()[i];if(!s)return;if(s.fill){var t=$('#ai-in');t.value=s.fill;aiGrow();t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}}else aiAsk(s.l)}
+function aiOpen(){aiBuild();AI.hist=aiLoad();AI.open=true;var sc=$('#aiscr');sc.hidden=false;document.documentElement.classList.add('ai-on');aiTexts();aiRender();aiVV();requestAnimationFrame(function(){sc.classList.add('on')})}
+function aiClose(){AI.open=false;var sc=$('#aiscr');if(!sc)return;aiMicStop();if(window.speechSynthesis)speechSynthesis.cancel();sc.classList.remove('on');document.documentElement.classList.remove('ai-on');setTimeout(function(){if(!AI.open)sc.hidden=true},230)}
+function aiPush(r,t,x){var m={r:r,t:t,ts:new Date().toISOString(),n:1};if(x)for(var k in x)m[k]=x[k];AI.hist.push(m);AI.hist=AI.hist.slice(-80);aiSave();return m}
+function aiAsk(text,viaVoice){text=String(text||'').trim();if(!text||AI.busy)return;AI.hist=AI.hist.filter(function(m){return!m.err});aiPush('u',text);var t=$('#ai-in');t.value='';aiGrow();if(window.speechSynthesis)speechSynthesis.cancel();aiRun(viaVoice)}
+function aiErr(e){var c=e&&e.code,s=e&&e.status,m=String(e&&e.message||'');
+ if(e&&e.name==='AbortError')return aiT('وەڵامەکە زۆری خایاند. دووبارە هەوڵبدەرەوە.','That took too long. Please try again.');
+ if(/failed to fetch|networkerror|load failed/i.test(m)||(e&&e.name==='TypeError'))return aiT('پەیوەندی نییە. ئینتەرنێتەکەت بپشکنە.','No connection. Check your internet and try again.');
+ if(c==='auth'||s===401)return aiT('نشستەکەت کۆتایی هات. تکایە دووبارە بچۆ ژوورەوە.','Your session ended. Please sign in again.');
+ if(c==='rate'||c==='quota'||s===429)return aiT('ئێستا زۆر داواکاری هەیە. کەمێکی تر هەوڵبدەرەوە.','Too many requests right now. Please try again in a moment.');
+ if(c==='not_configured'||c==='key'||c==='model')return aiT('خزمەتگوزاری AI هێشتا ڕێکنەخراوە (کلیلی Gemini یان مۆدێلەکە).','The AI service is not set up yet (Gemini key or model). The app owner needs to finish setup.');
+ if(s===404)return aiT('فەنکشنی ai-assistant هێشتا بڵاونەکراوەتەوە لە Supabase.','The ai-assistant function is not deployed on Supabase yet.');
+ if(c==='blocked')return aiT('نەمتوانی وەڵامی ئەو پرسیارە بدەمەوە. بە شێوازێکی تر بیپرسە.','I could not answer that. Try rephrasing your question.');
+ if(c==='db')return aiT('نەتوانرا زانیارییەکانت بخوێندرێنەوە. دواتر هەوڵبدەرەوە.','Could not read your data. Please try again later.');
+ return aiT('هەڵەیەک ڕوویدا. دووبارە هەوڵبدەرەوە.','Something went wrong. Please try again.')}
+async function aiRun(viaVoice){
+ AI.busy=true;aiRender();
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},70000);
+ try{
+  var au=null;try{au=window.gAiAuth?await window.gAiAuth():null}catch(e){au=null}
+  if(!au){aiPush('a',aiT('بۆ بەکارهێنانی Dahati AI پێویستە بچیتە ژوورەوە، چونکە زانیارییەکانت بە سەلامەتی لە هەژمارەکەتەوە دەخوێنرێنەوە.','Please sign in to use Dahati AI. It reads your data securely from your account.'),{err:1,signin:1});return}
+  var msgs=AI.hist.filter(function(m){return!m.err}).slice(-14).map(function(m){return{role:m.r==='u'?'user':'assistant',text:m.t}});
+  var r=await fetch(au.url+'/functions/v1/ai-assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:au.key,Authorization:'Bearer '+au.token},body:JSON.stringify({mode:'chat',messages:msgs,lang:S.set.lang,now:now(),account:dkey(PX.active)}),signal:ctl.signal});
+  var j=null;try{j=await r.json()}catch(e){}
+  if(!r.ok||!j||!j.reply){var er=new Error((j&&j.error)||('HTTP '+r.status));er.code=j&&j.code;er.status=r.status;throw er}
+  aiPush('a',j.reply);if(AI.voice||viaVoice)aiSpeak(j.reply)
+ }catch(e){aiPush('a',aiErr(e),{err:1,retry:1})}
+ finally{clearTimeout(to);AI.busy=false;aiRender()}
+}
+/* ---- voice out ---- */
+function aiPlain(s){return String(s).replace(/\*\*|`|^#+\s*/gm,'').replace(/^\s*[-•*]\s+/gm,'').replace(/\n+/g,'. ')}
+function aiSpeak(txt,manual){
+ if(!window.speechSynthesis||!window.SpeechSynthesisUtterance){toast(aiT('ئەم مۆبایلە نەتوانێ دەنگ بخوێنێتەوە.','Voice playback is not supported on this device.'),1);return}
+ try{speechSynthesis.cancel();
+  var kur=/[ەێۆڕڵڤ]/.test(txt),ar=/[\u0600-\u06FF]/.test(txt),codes=kur?['ckb','ku']:ar?['ar']:['en'],vs=speechSynthesis.getVoices()||[],v=null;
+  codes.forEach(function(c){if(!v)v=vs.filter(function(x){return String(x.lang||'').toLowerCase().replace('_','-').indexOf(c)===0})[0]||null});
+  if(!v&&kur){if(manual||!AI.warnedTTS){toast(aiT('دەنگی کوردی لەسەر ئەم مۆبایلە نییە.','No Kurdish voice is installed on this phone.'),1)}AI.warnedTTS=true;return}
+  var u=new SpeechSynthesisUtterance(aiPlain(txt));u.lang=v?v.lang:codes[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
+/* ---- voice in: phone speech recognition (English/Arabic) or a short recording transcribed by Gemini (Kurdish, or when the phone has no recognizer) ---- */
+function aiMicSet(st){AI.rs=st;if($('#ai-mic'))aiTexts()}
+function aiMic(){
+ if(AI.rs==='listen'){aiMicStop();return}
+ if(AI.rs==='proc'||AI.busy)return;
+ if(window.speechSynthesis)speechSynthesis.cancel();
+ var SR=window.SpeechRecognition||window.webkitSpeechRecognition,vl=aiVL();
+ if(SR&&vl!=='ckb')aiMicSR(SR,vl);else aiMicRec(vl)}
+function aiMicSR(SR,vl){
+ var r=new SR(),fin='',bad='';AI.sr=r;r.lang=vl==='ar'?'ar-IQ':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ r.onstart=function(){aiMicSet('listen')};
+ r.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;fin=s;$('#ai-in').value=s;aiGrow()};
+ r.onerror=function(e){bad=e.error||'error'};
+ r.onend=function(){AI.sr=null;aiMicSet('idle');
+  if(fin.trim()){if(AI.open)aiAsk(fin,true);return}
+  if(bad==='not-allowed'||bad==='service-not-allowed')toast(aiT('مۆڵەتی مایکرۆفۆن نەدراوە.','Microphone permission was denied.'),1);
+  else if(bad==='network'||bad==='language-not-supported')aiMicRec(vl);
+  else toast(aiT('هیچ دەنگێک نەبیسترا.','I did not catch that. Try again.'),1)};
+ try{r.start()}catch(e){aiMicRec(vl)}}
+async function aiMicRec(vl){
+ if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast(aiT('تۆمارکردنی دەنگ لێرە پشتگیری ناکرێت.','Voice recording is not supported here.'),1);return}
+ var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(aiT('مۆڵەتی مایکرۆفۆن نەدراوە.','Microphone permission was denied.'),1);return}
+ var rec=new MediaRecorder(st),chunks=[];AI.mr=rec;
+ rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
+ rec.onstop=async function(){clearTimeout(AI.mt);st.getTracks().forEach(function(t){t.stop()});AI.mr=null;
+  if(!chunks.length){aiMicSet('idle');return}
+  aiMicSet('proc');
+  try{var wav=await aiToWav(new Blob(chunks,{type:rec.mimeType||'audio/webm'})),txt=await aiTranscribe(wav,vl);
+   if(txt)aiAsk(txt,true);else toast(aiT('هیچ دەنگێک نەبیسترا.','I did not catch that. Try again.'),1)}
+  catch(e){toast(aiErr(e),1)}
+  finally{aiMicSet('idle')}};
+ rec.start();aiMicSet('listen');AI.mt=setTimeout(function(){if(rec.state==='recording')rec.stop()},45000)}
+function aiMicStop(){
+ if(AI.sr){try{AI.sr.stop()}catch(e){}}
+ if(AI.mr&&AI.mr.state==='recording'){try{AI.mr.stop()}catch(e){}}
+ else if(!AI.sr&&AI.rs==='listen')aiMicSet('idle')}
+async function aiToWav(blob){
+ var buf=await blob.arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+ var dec=await new Promise(function(ok,no){ctx.decodeAudioData(buf,ok,no)});try{ctx.close()}catch(e){}
+ var rate=16000,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext,off=new OC(1,Math.max(1,Math.ceil(dec.duration*rate)),rate),src=off.createBufferSource();
+ src.buffer=dec;src.connect(off.destination);src.start();
+ var pcm=(await off.startRendering()).getChannelData(0),ab=new ArrayBuffer(44+pcm.length*2),v=new DataView(ab);
+ var ws=function(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+ ws(0,'RIFF');v.setUint32(4,36+pcm.length*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,pcm.length*2,true);
+ for(var i=0;i<pcm.length;i++){var x=Math.max(-1,Math.min(1,pcm[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
+ return new Blob([ab],{type:'audio/wav'})}
+function aiB64(blob){return new Promise(function(ok,no){var f=new FileReader();f.onload=function(){ok(String(f.result).split(',')[1]||'')};f.onerror=no;f.readAsDataURL(blob)})}
+async function aiTranscribe(wav,vl){
+ var au=window.gAiAuth?await window.gAiAuth():null;if(!au){var e0=new Error('auth');e0.code='auth';throw e0}
+ var r=await fetch(au.url+'/functions/v1/ai-assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:au.key,Authorization:'Bearer '+au.token},body:JSON.stringify({mode:'transcribe',speech:vl,lang:S.set.lang,audio:{mime:'audio/wav',data:await aiB64(wav)}})});
+ var j=null;try{j=await r.json()}catch(e){}
+ if(!r.ok||!j){var er=new Error((j&&j.error)||('HTTP '+r.status));er.code=j&&j.code;er.status=r.status;throw er}
+ return String(j.text||'').trim()}
+aiBuild();
+
 /* ===== Android back button: close sheet -> go home -> confirm exit ===== */
 (function(){
  var exiting=false,A=null;
@@ -3299,6 +3550,7 @@ document.addEventListener('visibilitychange',function(){if(!document.hidden){if(
  function back(){
   var order=['npd','dps','pks','dlg'];
   for(var i=0;i<order.length;i++){var d=$('#'+order[i]);if(d&&d.open){closeM();return}}
+  if(AI.open){aiClose();return}
   var adm=document.getElementById('adm');if(adm&&adm.style.display==='flex'){adm.style.display='none';return}
   if(document.getElementById('welcome')){if(window.gWelcomeBack&&window.gWelcomeBack())return;ask(t('exitq'),doExit);return}
   if(page!=='home'){H.go({p:'home'});return}
@@ -3339,91 +3591,6 @@ try{emRun(document.body)}catch(e){}emMO.observe(document.body,{childList:true,su
    if(dy>110||(v>.6&&dy>30)){d.style.transform='translateY(100%)';setTimeout(function(){if(d.open)d.close()},200)}else{d.style.transform='';setTimeout(function(){d.style.transition=''},240)}};
   g.addEventListener('pointerup',end);g.addEventListener('pointercancel',end);
   d.addEventListener('close',function(){d.style.transform='';d.style.transition=''})})})();
-
-/* ===== Dahati AI assistant: secure Gemini backend proxy required ===== */
-(function(){
-  var AI_ENDPOINT='https://cfwoicjexgexczryekmc.supabase.co/functions/v1/dahati-ai';
-  var aiHistory=[],aiBusy=false,aiRecognition=null;
-  var langCK=function(){return typeof S!=='undefined'&&S.set&&S.set.lang==='ckb'};
-  var aiText=function(en,ck){return langCK()?ck:en};
-  var aiEsc=function(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})};
-  var fab=document.createElement('button');
-  fab.id='dh-ai-fab';fab.type='button';fab.title='AI assistant';fab.setAttribute('aria-label','Open AI assistant');
-  fab.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg>';
-  var panel=document.createElement('section');panel.id='dh-ai-panel';panel.setAttribute('aria-label','Dahati AI assistant');
-  panel.innerHTML='<header class="dhai-head"><button class="dhai-back" type="button" aria-label="Close">‹</button><div class="dhai-avatar"><svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3Z"/><path d="m19 15 .9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9L19 15Z"/></svg></div><div style="flex:1"><b>Dahati AI</b><small>'+aiText('Your personal finance assistant','یاریدەدەری دارایی تایبەتی تۆ')+'</small></div><button class="dhai-back" type="button" data-ai-clear="1" aria-label="New chat">↻</button></header><div class="dhai-messages" id="dhai-messages" aria-live="polite"></div><div class="dhai-suggestions" id="dhai-suggestions"></div><form class="dhai-compose" id="dhai-form"><button class="dhai-action" id="dhai-mic" type="button" title="Voice input" aria-label="Voice input">🎙</button><textarea id="dhai-input" rows="1" placeholder="'+aiText('Ask about your money…','پرسیارێک دەربارەی پارەکەت بکە…')+'" maxlength="1500"></textarea><button class="dhai-action send" id="dhai-send" type="submit" aria-label="Send">➤</button></form>';
-  document.body.appendChild(fab);document.body.appendChild(panel);
-  var messages=panel.querySelector('#dhai-messages'),input=panel.querySelector('#dhai-input'),send=panel.querySelector('#dhai-send'),mic=panel.querySelector('#dhai-mic');
-  var suggestions=[
-    ['How much did I spend this month?','ئەم مانگە چەندم خەرج کردووە؟'],
-    ['Predict my expenses this month','خەرجییەکانم بۆ ئەم مانگە پێشبینی بکە'],
-    ['What are my biggest expenses?','گەورەترین خەرجییەکانم چین؟'],
-    ['How much can I save?','چەند دەتوانم پاشەکەوت بکەم؟']
-  ];
-  function openAI(){panel.classList.add('open');fab.style.display='none';if(!messages.children.length){addMsg('ai',aiText('Hi! I’m your Dahati AI assistant. I can explain your income, expenses and spending trends using the transactions saved in your wallet. What would you like to know?','سڵاو! من یاریدەدەری دارایی داهاتیم. دەتوانم داهات و خەرجی و ڕەوتی خەرجکردنت بە پشتبەستن بە مامەڵەکانی ناو جزدانەکەت ڕوون بکەمەوە. چی دەتەوێت بزانیت؟'));renderSuggestions()}setTimeout(function(){input.focus()},100)}
-  function closeAI(){panel.classList.remove('open');fab.style.display='grid';if(aiRecognition){try{aiRecognition.stop()}catch(e){}}}
-  function addMsg(role,text,err){var d=document.createElement('div');d.className='dhai-msg '+role+(err?' err':'');d.textContent=text;messages.appendChild(d);messages.scrollTop=messages.scrollHeight;return d}
-  function renderSuggestions(){var box=panel.querySelector('#dhai-suggestions');box.innerHTML='';suggestions.forEach(function(pair){var b=document.createElement('button');b.type='button';b.textContent=langCK()?pair[1]:pair[0];b.addEventListener('click',function(){input.value=b.textContent;sendMessage()});box.appendChild(b)})}
-  function financialContext(){
-    var tx=(S&&Array.isArray(S.tx))?S.tx:[];
-    var base=(S&&S.base)||'IQD',today=new Date(),month=today.getFullYear()+'-'+String(today.getMonth()+1).padStart(2,'0');
-    var expTypes=['exp','dle','drp','lpay'],incTypes=['inc','dbo','drc'];
-    var monthTx=tx.filter(function(x){return String(x.ts||'').slice(0,7)===month});
-    var exp=monthTx.filter(function(x){return expTypes.indexOf(x.type)>=0}).reduce(function(a,x){return a+(typeof bv==='function'?bv(x):Number(x.amt)||0)},0);
-    var inc=monthTx.filter(function(x){return incTypes.indexOf(x.type)>=0}).reduce(function(a,x){return a+(typeof bv==='function'?bv(x):Number(x.amt)||0)},0);
-    var byCat={};monthTx.filter(function(x){return expTypes.indexOf(x.type)>=0}).forEach(function(x){var nm=x.cat&&typeof cinfo==='function'?cinfo(x.cat).name:(x.cat||'Other');byCat[nm]=(byCat[nm]||0)+(typeof bv==='function'?bv(x):Number(x.amt)||0)});
-    var recent=tx.slice().sort(function(a,b){return String(b.ts||'').localeCompare(String(a.ts||''))}).slice(0,100).map(function(x){return{date:String(x.ts||'').slice(0,16),type:x.type,category:x.cat&&typeof cinfo==='function'?cinfo(x.cat).name:(x.cat||''),amount:typeof bv==='function'?bv(x):Number(x.amt)||0,currency:base}});
-    var bal={};try{var b=bbal(bals());Object.keys(b).forEach(function(k){bal[k]=b[k]})}catch(e){}
-    var monthly={};for(var i=5;i>=0;i--){var d=new Date(today.getFullYear(),today.getMonth()-i,1),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),list=tx.filter(function(x){return String(x.ts||'').slice(0,7)===key});monthly[key]={income:list.filter(function(x){return incTypes.indexOf(x.type)>=0}).reduce(function(a,x){return a+(typeof bv==='function'?bv(x):Number(x.amt)||0)},0),expenses:list.filter(function(x){return expTypes.indexOf(x.type)>=0}).reduce(function(a,x){return a+(typeof bv==='function'?bv(x):Number(x.amt)||0)},0)}}
-    return{currency:base,currentMonth:month,monthToDate:{income:inc,expenses:exp,net:inc-exp,expenseByCategory:byCat},balances:bal,lastSixMonths:monthly,recentTransactions:recent};
-  }
-  function loading(){var d=document.createElement('div');d.className='dhai-msg ai';d.id='dhai-loading';d.innerHTML='<span class="dhai-typing"><i></i><i></i><i></i></span>';messages.appendChild(d);messages.scrollTop=messages.scrollHeight;return d}
-  async function aiSessionToken(){
-    try{
-      var key='girfan-auth',st=JSON.parse(localStorage.getItem(key)||'null');
-      if(!st)return '';
-      if(st.access_token&&(st.expires_at||0)>Math.floor(Date.now()/1000)+90)return st.access_token;
-      if(st.refresh_token){
-        var rr=await fetch('https://cfwoicjexgexczryekmc.supabase.co/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{'Content-Type':'application/json','apikey':'sb_publishable_NBJurc0mupUENq3_gLKdsg_tRVglAg2'},body:JSON.stringify({refresh_token:st.refresh_token})});
-        if(rr.ok){var fresh=await rr.json();fresh.expires_at=fresh.expires_at||(Math.floor(Date.now()/1000)+(fresh.expires_in||3600));localStorage.setItem(key,JSON.stringify(fresh));return fresh.access_token||''}
-      }
-    }catch(e){}
-    return '';
-  }
-  async function sendMessage(){
-    var q=input.value.trim();if(!q||aiBusy)return;
-    addMsg('user',q);input.value='';aiBusy=true;send.disabled=true;mic.disabled=true;
-    var wait=loading();
-    try{
-      var payload={message:q,history:aiHistory.slice(-10),financialContext:financialContext(),language:langCK()?'ckb':'en'};
-      var authToken=await aiSessionToken(),headers={'Content-Type':'application/json','apikey':'sb_publishable_NBJurc0mupUENq3_gLKdsg_tRVglAg2'};
-      if(authToken)headers.Authorization='Bearer '+authToken;
-      var res=await fetch(AI_ENDPOINT,{method:'POST',headers:headers,body:JSON.stringify(payload)});
-      var data={};try{data=await res.json()}catch(e){}
-      if(!res.ok)throw new Error(data.error||('AI service error ('+res.status+'). Check the backend setup.'));
-      var answer=String(data.reply||'').trim();if(!answer)throw new Error('The AI returned an empty response.');
-      wait.remove();addMsg('ai',answer);
-      aiHistory.push({role:'user',text:q},{role:'model',text:answer});if(aiHistory.length>20)aiHistory=aiHistory.slice(-20);
-    }catch(e){wait.remove();addMsg('ai',e.message||'Could not connect to the AI service.',true)}
-    finally{aiBusy=false;send.disabled=false;mic.disabled=false;input.focus()}
-  }
-  fab.addEventListener('click',openAI);panel.querySelector('.dhai-back').addEventListener('click',closeAI);
-  panel.querySelector('[data-ai-clear]').addEventListener('click',function(){aiHistory=[];messages.innerHTML='';addMsg('ai',aiText('New conversation started. How can I help?','گفتوگۆیەکی نوێ دەستی پێکرد. چۆن یارمەتیت بدەم؟'));renderSuggestions()});
-  panel.querySelector('#dhai-form').addEventListener('submit',function(e){e.preventDefault();sendMessage()});
-  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();sendMessage()}});
-  mic.addEventListener('click',function(){
-    var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-    if(!SR){addMsg('ai',aiText('Voice input is not supported in this browser. You can still type your question.','ئەم وێبگەڕە پشتگیری دەنگ ناکات؛ دەتوانیت پرسیارەکەت بنووسیت.'),true);return}
-    if(aiRecognition){try{aiRecognition.stop()}catch(e){}aiRecognition=null;mic.textContent='🎙';return}
-    aiRecognition=new SR();aiRecognition.lang=langCK()?'ckb-IQ':'en-US';aiRecognition.interimResults=false;aiRecognition.maxAlternatives=1;
-    mic.textContent='■';aiRecognition.onresult=function(e){input.value=e.results[0][0].transcript;input.focus()};aiRecognition.onerror=function(){addMsg('ai',aiText('Microphone input failed. Check microphone permission.','تۆمارکردنی دەنگ سەرکەوتوو نەبوو. مۆڵەتی مایکرۆفۆن بپشکنە.'),true)};
-    aiRecognition.onend=function(){mic.textContent='🎙';aiRecognition=null};try{aiRecognition.start()}catch(e){mic.textContent='🎙';aiRecognition=null}
-  });
-  /* Expose an optional browser speech playback action on assistant bubbles (long-press / double click). */
-  messages.addEventListener('dblclick',function(e){var n=e.target.closest('.dhai-msg.ai');if(!n||!window.speechSynthesis)return;var u=new SpeechSynthesisUtterance(n.textContent);u.lang=langCK()?'ckb-IQ':'en-US';window.speechSynthesis.cancel();window.speechSynthesis.speak(u)});
-  window.dahatiOpenAI=openAI;
-})();
-
 })();
 </script>
 <script>if('serviceWorker' in navigator&&location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}</script>
