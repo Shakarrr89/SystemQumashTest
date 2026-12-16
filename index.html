@@ -460,10 +460,7 @@ position:fixed;inset:0;z-index:10000;display:flex;align-items:center;justify-con
 background:radial-gradient(900px 500px at 15% -10%,color-mix(in srgb,var(--g-accent) 18%,transparent),transparent 60%),radial-gradient(800px 500px at 110% 110%,color-mix(in srgb,var(--g-accent) 14%,transparent),transparent 60%),var(--g-bg);
 font-family:'Noto Sans Arabic',Tahoma,Arial,sans-serif;color:var(--g-text);box-sizing:border-box}
 @media (prefers-color-scheme:dark){#gate{--g-bg:#0d1220;--g-card:#151b2d;--g-text:#eef2fb;--g-muted:#9aa5bd;--g-line:#252d44;--g-field:#0f1527}}
-#gate.hide{display:none}
 #gate.boot .gcard{display:none}
-#gate.boot::after{content:"";width:96px;height:96px;background:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 512 512%22%3E%3Cdefs%3E%3ClinearGradient id=%22g%22 x1=%220%22 y1=%220%22 x2=%221%22 y2=%221%22%3E%3Cstop offset=%220%22 stop-color=%22%233b82f6%22/%3E%3Cstop offset=%221%22 stop-color=%22%231e40af%22/%3E%3C/linearGradient%3E%3C/defs%3E%3Cstyle%3E.arc%7Bstroke-dasharray:100%3Banimation:d 2.4s ease-in-out infinite%7D.bar%7Banimation:b 2.4s ease-in-out infinite%7D.dot%7Btransform-origin:341px 171px%3Banimation:p 2.4s ease-in-out infinite%7D.glow%7Btransform-origin:256px 256px%3Banimation:w 2.4s ease-in-out infinite%7D%40keyframes d%7B0%25%7Bstroke-dashoffset:100%7D55%25%2C100%25%7Bstroke-dashoffset:0%7D%7D%40keyframes b%7B0%25%2C50%25%7Bopacity:0%7D65%25%2C100%25%7Bopacity:1%7D%7D%40keyframes p%7B0%25%2C55%25%7Btransform:scale%280%29%7D70%25%7Btransform:scale%281.35%29%7D80%25%2C100%25%7Btransform:scale%281%29%7D%7D%40keyframes w%7B0%25%2C100%25%7Bopacity:.18%3Btransform:scale%28.9%29%7D50%25%7Bopacity:.4%3Btransform:scale%281.08%29%7D%7D%3C/style%3E%3Crect width=%22512%22 height=%22512%22 rx=%22116%22 fill=%22url%28%23g%29%22/%3E%3Cg transform=%22translate%280.0 0.0%29 scale%281%29%22%3E%3Ccircle class=%22glow%22 cx=%22256%22 cy=%22256%22 r=%22170%22 fill=%22%2393c5fd%22 opacity=%22.25%22/%3E%3Cpath class=%22arc%22 pathLength=%22100%22 d=%22M341 171A120 120 0 1 0 376 256%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2246%22 stroke-linecap=%22round%22/%3E%3Cpath class=%22bar%22 d=%22M376 256H282%22 fill=%22none%22 stroke=%22%23fff%22 stroke-width=%2246%22 stroke-linecap=%22round%22/%3E%3Ccircle class=%22dot%22 cx=%22341%22 cy=%22171%22 r=%2223%22 fill=%22%2334d399%22/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
-@keyframes gspin{to{transform:rotate(360deg)}}
 #gate *{box-sizing:border-box}
 #gate .gcard{width:100%;max-width:380px;background:var(--g-card);border:1px solid var(--g-line);border-radius:24px;padding:36px 30px 26px;box-shadow:0 24px 60px -28px rgba(15,23,42,.35)}
 #gate .gbrand{display:flex;flex-direction:column;align-items:center;gap:12px;margin-bottom:22px}
@@ -646,6 +643,29 @@ body.locked>*:not(#gate){display:none!important}
 .bd .g{animation:none!important}
 
 .acts3{display:grid;gap:10px;margin-top:6px}.acts3>.btn{min-height:48px;width:100%}
+
+/* ===== Dahati boot screen: logo animation ===== */
+#gate[data-t="dark"]{--g-bg:#0d1220;--g-card:#151b2d;--g-text:#eef2fb;--g-muted:#9aa5bd;--g-line:#252d44;--g-field:#0f1527}
+#gate[data-t="light"]{--g-bg:#f5f7fb;--g-card:#ffffff;--g-text:#111827;--g-muted:#6b7280;--g-line:#e3e8f1;--g-field:#f9fafc}
+#gate{background:radial-gradient(120% 70% at 50% 0%,color-mix(in srgb,var(--g-accent) 18%,transparent),transparent 62%),var(--g-bg)}
+#gate.hide{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .4s ease,visibility 0s .4s}
+#gate .bt{display:flex;flex-direction:column;align-items:center;gap:18px}
+#gate .bt-lw{position:relative;width:104px;height:104px}
+#gate .bt-logo{position:relative;width:104px;height:104px;border-radius:30px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(135deg,var(--g-accent),color-mix(in srgb,var(--g-accent) 58%,#000));border:1px solid rgba(255,255,255,.22);box-shadow:0 24px 50px -20px var(--g-accent),inset 0 1px 0 rgba(255,255,255,.28);animation:btin .75s cubic-bezier(.2,.9,.25,1.15) both,btfloat 3.2s ease-in-out .8s infinite}
+#gate .bt-logo .mk{width:78px;height:78px;animation:btpop .8s .12s cubic-bezier(.2,.9,.25,1.3) both}
+#gate .bt-logo::after{content:"";position:absolute;top:-20%;bottom:-20%;left:-60%;width:42%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-18deg);animation:btshine 2.4s ease-in-out .6s infinite}
+#gate .bt-ring{position:absolute;inset:-12px;border-radius:40px;border:2px solid var(--g-accent);opacity:0;animation:btring 2.2s ease-out .7s infinite}
+#gate .bt-name{font-size:28px;font-weight:800;letter-spacing:2px;direction:ltr;color:var(--g-text);animation:btup .6s .4s ease both}
+#gate .bt-bar{width:124px;height:4px;border-radius:4px;overflow:hidden;background:color-mix(in srgb,var(--g-accent) 20%,transparent);animation:btup .6s .55s ease both}
+#gate .bt-bar i{display:block;width:38%;height:100%;border-radius:4px;background:linear-gradient(90deg,var(--g-accent),color-mix(in srgb,var(--g-accent) 55%,#fff));animation:btbar 1.25s ease-in-out infinite}
+@keyframes btin{from{opacity:0;transform:scale(.55) translateY(16px)}to{opacity:1;transform:none}}
+@keyframes btpop{from{opacity:0;transform:scale(.4) rotate(-14deg)}to{opacity:1;transform:none}}
+@keyframes btfloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes btshine{0%{left:-60%}60%,100%{left:135%}}
+@keyframes btring{0%{opacity:.6;transform:scale(.92)}100%{opacity:0;transform:scale(1.25)}}
+@keyframes btup{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes btbar{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+@media (prefers-reduced-motion:reduce){#gate .bt *{animation:none!important}}
 </style>
 </head>
 <body class="locked">
@@ -656,7 +676,7 @@ body.locked>*:not(#gate){display:none!important}
 <dialog id="pks"><div class="grab" aria-hidden="true"></div><div id="pkc"></div></dialog>
 <dialog id="dps"><div class="grab" aria-hidden="true"></div><div id="dpc" class="dpp" style="border:0;padding:0;margin:0"></div></dialog>
 <div id="toasts"></div>
-<div id="gate" class="boot"></div>
+<div id="gate" class="boot"><div class="bt"><div class="bt-lw"><span class="bt-ring"></span><div class="bt-logo"><span class="mk"></span></div></div><div class="bt-name">Dahati</div><div class="bt-bar"><i></i></div></div></div>
 <svg width="0" height="0" style="position:absolute"><clipPath id="hc"><path d="M48 0V48H0z"/></clipPath>
 <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
 <symbol id="flag" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
@@ -692,6 +712,8 @@ body.locked>*:not(#gate){display:none!important}
   var API='https://cfwoicjexgexczryekmc.supabase.co', KEY='sb_publishable_NBJurc0mupUENq3_gLKdsg_tRVglAg2', AUTH_KEY='girfan-auth', APP_KEY='heda-fin-v2';
   var $=function(id){return document.getElementById(id)};
   var gate=$('gate');
+  var T0=Date.now();
+  try{var sv=JSON.parse(localStorage.getItem(APP_KEY)||'{}').set||{};if(/^#[0-9a-f]{6}$/i.test(sv.accent||''))gate.style.setProperty('--g-accent',sv.accent);if(sv.theme==='dark'||sv.theme==='light')gate.setAttribute('data-t',sv.theme)}catch(e){}
   var sess=null, ready=false, saveT=null, isAdmin=false, hold=false;
   var rawSet=Storage.prototype.setItem, rawRemove=Storage.prototype.removeItem;
   var nowS=function(){return Math.floor(Date.now()/1000)};
@@ -911,7 +933,7 @@ body.locked>*:not(#gate){display:none!important}
   function unlock(){
     if(ready)return;
     ready=true;
-    gate.classList.add('hide');
+    setTimeout(function(){gate.classList.add('hide')},Math.max(0,850-(Date.now()-T0)));
     document.body.classList.remove('locked');
     var s=document.createElement('script');
     s.textContent=document.getElementById('app-src').textContent;
