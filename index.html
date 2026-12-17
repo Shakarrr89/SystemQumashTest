@@ -3451,21 +3451,32 @@ function aiPick(i){var s=aiSug()[i];if(!s)return;if(s.fill){var t=$('#ai-in');t.
 function aiOpen(){aiBuild();AI.hist=aiLoad();AI.open=true;var sc=$('#aiscr');sc.hidden=false;document.documentElement.classList.add('ai-on');aiTexts();aiRender();aiVV();requestAnimationFrame(function(){sc.classList.add('on')})}
 function aiClose(){AI.open=false;var sc=$('#aiscr');if(!sc)return;aiMicStop();if(window.speechSynthesis)speechSynthesis.cancel();sc.classList.remove('on');document.documentElement.classList.remove('ai-on');setTimeout(function(){if(!AI.open)sc.hidden=true},230)}
 function aiPush(r,t,x){var m={r:r,t:t,ts:new Date().toISOString(),n:1};if(x)for(var k in x)m[k]=x[k];AI.hist.push(m);AI.hist=AI.hist.slice(-80);aiSave();return m}
-function aiAsk(text,viaVoice){text=String(text||'').trim();if(!text||AI.busy)return;AI.hist=AI.hist.filter(function(m){return!m.err});aiPush('u',text);var t=$('#ai-in');t.value='';aiGrow();if(window.speechSynthesis)speechSynthesis.cancel();aiRun(viaVoice)}
+async function aiDiag(){
+ AI.busy=true;aiRender();var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},125000);
+ try{var au=window.gAiAuth?await window.gAiAuth():null;if(!au){aiPush('a','Not signed in.',{err:1});return}
+  var r=await fetch(au.url+'/functions/v1/ai-assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:au.key,Authorization:'Bearer '+au.token},body:JSON.stringify({mode:'diag'}),signal:ctl.signal});
+  var j=null;try{j=await r.json()}catch(e){}
+  if(!j||!j.diag){aiPush('a','Self-test failed: HTTP '+r.status+(j&&j.detail?' · '+j.detail:'')+(j&&j.error?' · '+j.error:''),{err:1});return}
+  aiPush('a','**AI self-test**\n'+Object.keys(j.diag).map(function(k){var v=j.diag[k];return'- '+k+': '+(Array.isArray(v)?v.join(', '):v)}).join('\n'))
+ }catch(e){aiPush('a','Self-test did not finish: '+(e&&e.name==='AbortError'?'no answer from the server in 2 minutes (the function may not be deployed or is stuck)':String(e&&e.message||e)),{err:1})}
+ finally{clearTimeout(to);AI.busy=false;aiRender()}}
+function aiAsk(text,viaVoice){text=String(text||'').trim();if(!text||AI.busy)return;
+ if(text==='/test'){$('#ai-in').value='';aiGrow();aiDiag();return}AI.hist=AI.hist.filter(function(m){return!m.err});aiPush('u',text);var t=$('#ai-in');t.value='';aiGrow();if(window.speechSynthesis)speechSynthesis.cancel();aiRun(viaVoice)}
 function aiErr(e){var c=e&&e.code,s=e&&e.status,m=String(e&&e.message||'');
  if(e&&e.name==='AbortError')return aiT('وەڵامەکە زۆری خایاند. دووبارە هەوڵبدەرەوە.','That took too long. Please try again.');
  if(/failed to fetch|networkerror|load failed/i.test(m)||(e&&e.name==='TypeError'))return aiT('پەیوەندی نییە. ئینتەرنێتەکەت بپشکنە.','No connection. Check your internet and try again.');
  if(c==='auth'||s===401)return aiT('نشستەکەت کۆتایی هات. تکایە دووبارە بچۆ ژوورەوە.','Your session ended. Please sign in again.');
  if(c==='rate'||c==='quota'||s===429)return aiT('ئێستا زۆر داواکاری هەیە. کەمێکی تر هەوڵبدەرەوە.','Too many requests right now. Please try again in a moment.');
- if(c==='not_configured'||c==='key'||c==='model')return aiT('خزمەتگوزاری AI هێشتا ڕێکنەخراوە (کلیلی Gemini یان مۆدێلەکە).','The AI service is not set up yet (Gemini key or model). The app owner needs to finish setup.');
+ if(c==='not_configured'||c==='key'||c==='model')return aiT('خزمەتگوزاری AI هێشتا ڕێکنەخراوە (کلیلی AI یان مۆدێلەکە).','The AI service is not set up yet (AI key or model). The app owner needs to finish setup.');
  if(s===404)return aiT('فەنکشنی ai-assistant هێشتا بڵاونەکراوەتەوە لە Supabase.','The ai-assistant function is not deployed on Supabase yet.');
  if(c==='blocked')return aiT('نەمتوانی وەڵامی ئەو پرسیارە بدەمەوە. بە شێوازێکی تر بیپرسە.','I could not answer that. Try rephrasing your question.');
- if(c==='unavailable')return aiT('Gemini وەڵامی نەدایەوە یان زۆر خاو بوو. دووبارە هەوڵبدەرەوە.','Gemini did not answer in time. Please try again.');
+ if(c==='no_stt_lang')return aiT('نووسینی کوردی بە دەنگ بەردەست نییە. ئینگلیزی/عەرەبی بەکاربهێنە یان بنووسە.','Kurdish voice typing is not available. Use English/Arabic or type.');
+ if(c==='unavailable')return aiT('AI وەڵامی نەدایەوە یان زۆر خاو بوو. دووبارە هەوڵبدەرەوە.','The AI did not answer in time. Please try again.');
  if(c==='db')return aiT('نەتوانرا زانیارییەکانت بخوێندرێنەوە. دواتر هەوڵبدەرەوە.','Could not read your data. Please try again later.');
  return aiT('هەڵەیەک ڕوویدا. دووبارە هەوڵبدەرەوە.','Something went wrong. Please try again.')}
 async function aiRun(viaVoice){
  AI.busy=true;aiRender();
- var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},70000);
+ var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},125000);
  try{
   var au=null;try{au=window.gAiAuth?await window.gAiAuth():null}catch(e){au=null}
   if(!au){aiPush('a',aiT('بۆ بەکارهێنانی Dahati AI پێویستە بچیتە ژوورەوە، چونکە زانیارییەکانت بە سەلامەتی لە هەژمارەکەتەوە دەخوێنرێنەوە.','Please sign in to use Dahati AI. It reads your data securely from your account.'),{err:1,signin:1});return}
