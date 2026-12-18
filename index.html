@@ -668,9 +668,10 @@ body.locked>*:not(#gate){display:none!important}
 @media (prefers-reduced-motion:reduce){#gate .bt *{animation:none!important}}
 
 /* ===== Dahati AI assistant ===== */
-#aifab{position:fixed;z-index:60;inset-inline-end:16px;bottom:calc(92px + env(safe-area-inset-bottom,0px));width:58px;height:58px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 12px 28px -8px color-mix(in srgb,var(--accent) 75%,#000),inset 0 1px 0 rgba(255,255,255,.38);animation:aiFloat 4.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:transform .18s}
-#aifab:active{transform:scale(.9)}
-#aifab svg{width:27px;height:27px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
+#aifab{position:fixed;z-index:60;right:14px;bottom:calc(92px + env(safe-area-inset-bottom,0px));touch-action:none;user-select:none;-webkit-user-select:none;width:58px;height:58px;border-radius:50%;border:0;padding:0;display:grid;place-items:center;color:#fff;cursor:pointer;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 12px 28px -8px color-mix(in srgb,var(--accent) 75%,#000),inset 0 1px 0 rgba(255,255,255,.38);animation:aiFloat 4.6s ease-in-out infinite;-webkit-tap-highlight-color:transparent;transition:transform .18s}
+#aifab:active{transform:scale(.92)}
+#aifab.ai-drag{animation:none;cursor:grabbing;transform:scale(1.08);box-shadow:0 18px 34px -8px color-mix(in srgb,var(--accent) 80%,#000)}
+#aifab svg{width:33px;height:33px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.3))}
 #aifab .ai-ring{position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:aiRing 3.4s ease-out infinite;pointer-events:none}
 @keyframes aiFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
 @keyframes aiRing{0%{opacity:.5;transform:scale(1)}70%,100%{opacity:0;transform:scale(1.6)}}
@@ -685,7 +686,7 @@ html.ai-on #syncpill{display:none!important}
 .aiscr:before{content:"";position:absolute;left:-10%;right:-10%;top:-12%;height:52%;background:radial-gradient(55% 60% at 28% 18%,color-mix(in srgb,var(--accent) 26%,transparent),transparent 72%),radial-gradient(45% 50% at 82% 8%,rgba(139,92,246,.22),transparent 72%);pointer-events:none}
 .ai-hd{position:relative;display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top,0px)) 14px 10px;background:color-mix(in srgb,var(--bg) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:2}
 .ai-orb{flex:none;display:grid;place-items:center;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6);box-shadow:0 8px 22px -8px var(--accent),inset 0 1px 0 rgba(255,255,255,.4)}
-.ai-orb svg{width:55%;height:55%}
+.ai-orb svg{width:68%;height:68%}
 .ai-orb.sm{width:40px;height:40px}
 .ai-orb.lg{width:84px;height:84px;margin:0 auto 14px;animation:aiFloat 4.6s ease-in-out infinite;position:relative}
 .ai-orb.lg:after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid color-mix(in srgb,var(--accent) 45%,transparent);animation:aiRing 3.2s ease-out infinite}
@@ -708,8 +709,8 @@ html.ai-on #syncpill{display:none!important}
 .ai-vl svg{width:12px;height:12px;vertical-align:-2px}
 .ai-sg:active{transform:scale(.97);border-color:var(--accent)}
 .ai-m{display:flex;align-items:flex-end;gap:8px;max-width:92%}
-.ai-m.ai-u{align-self:flex-end}
-.ai-m.ai-a{align-self:flex-start}
+.ai-m.ai-u{align-self:flex-end;flex-direction:row}
+.ai-m.ai-a{align-self:flex-start;flex-direction:row}
 .ai-m.ai-n{animation:aiIn .3s cubic-bezier(.2,.8,.3,1) both}
 @keyframes aiIn{from{opacity:0;transform:translateY(10px) scale(.97)}to{opacity:1;transform:none}}
 .ai-av{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(135deg,var(--accent),#8b5cf6)}
@@ -742,7 +743,7 @@ html.ai-on #syncpill{display:none!important}
 .ai-chips button:active{border-color:var(--accent);background:var(--soft)}
 .ai-bar{display:flex;align-items:flex-end;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:24px;padding:6px;transition:border-color .15s,box-shadow .15s}
 .ai-bar:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 18%,transparent)}
-.ai-bar textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;outline:0;padding:9px 6px;font:inherit;font-size:14px;line-height:1.5;max-height:120px;min-height:40px!important;height:40px;border-radius:0}
+.ai-bar textarea{flex:1;min-width:0;border:0;background:transparent;resize:none;outline:0;padding:9px 6px;font:inherit;font-size:16px;line-height:1.5;max-height:120px;min-height:40px!important;height:40px;border-radius:0}
 .ai-bar textarea:focus{outline:0;box-shadow:none}
 .ai-mic,.ai-send{flex:none;width:40px;height:40px;border-radius:50%;border:0;display:grid;place-items:center;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .15s,background .15s}
 .ai-mic svg,.ai-send svg{width:20px;height:20px}
@@ -756,8 +757,21 @@ html.ai-on #syncpill{display:none!important}
 .ai-nr{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:7px;padding:0 4px}
 .ai-note{font-size:10.5px;color:var(--muted);line-height:1.5}
 .ai-vl{flex:none;border:1px solid var(--line);background:var(--card);color:var(--muted);border-radius:99px;padding:3px 10px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer}
-@media(min-width:821px){.aiscr{left:auto;right:24px;top:24px;height:min(760px,calc(100% - 48px))!important;width:440px;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}[dir=rtl] .aiscr{right:auto;left:24px}}
+@media(min-width:821px){.aiscr{left:auto;right:24px;top:24px;height:min(760px,calc(100% - 48px))!important;width:440px;border-radius:26px;border:1px solid var(--line);box-shadow:0 30px 80px -20px rgba(0,0,0,.55)}.aiscr[dir=rtl]{right:auto;left:24px}}
 @media(prefers-reduced-motion:reduce){#aifab,#aifab .ai-ring,.ai-orb.lg,.ai-orb.lg:after,.ai-m.ai-n{animation:none!important}}
+
+/* ===== profile photo viewer (hold the photo on the profile page, like Instagram) ===== */
+.av,.av *{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.av img{pointer-events:none;-webkit-user-drag:none}
+.av{touch-action:manipulation;transition:transform .25s}
+.av.avhold{transform:scale(.88)}
+#avview{position:fixed;inset:0;z-index:120;display:grid;place-items:center;align-content:center;gap:16px;background:rgba(5,8,18,.78);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);opacity:0;transition:opacity .22s;touch-action:manipulation}
+#avview.on{opacity:1}
+#avview[hidden]{display:none}
+#avview .avbig{width:min(86vw,440px);height:min(86vw,440px);border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--accent);color:#fff;font-size:clamp(80px,32vw,170px);font-weight:800;box-shadow:0 30px 80px -10px rgba(0,0,0,.65),0 0 0 4px rgba(255,255,255,.16);transform:scale(.55);transition:transform .32s cubic-bezier(.2,.9,.3,1.15)}
+#avview.on .avbig{transform:scale(1)}
+#avview .avbig img{width:100%;height:100%;object-fit:cover;display:block;-webkit-touch-callout:none}
+#avview .avname{color:#fff;font-weight:700;font-size:16px;text-align:center;max-width:86vw;opacity:.92}
 </style>
 </head>
 <body class="locked">
@@ -3360,10 +3374,11 @@ setInterval(dnPoll,30000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden){if(dnLN())dnSync(false);else dnCheck()}});
 
 /* ===== Dahati AI assistant: Gemini runs on the Supabase Edge Function "ai-assistant" (the API key never reaches this file) ===== */
-var AI={open:false,busy:false,voice:false,hist:[],rs:'idle',sr:null,mr:null,warnedTTS:false};
+var AIX={open:false,busy:false,voice:false,hist:[],rs:'idle',sr:null,mr:null,warnedTTS:false};
 var aiT=function(ku,en){return S.set.lang==='ckb'?ku:en};
 var AIS={
  spark:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.1 5.6 5.6 2.1-5.6 2.1L12 17.9l-2.1-5.6L4.3 10.2l5.6-2.1z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z" opacity=".85"/><path d="M5.5 15.5l.6 1.4 1.4.6-1.4.6-.6 1.4-.6-1.4-1.4-.6 1.4-.6z" opacity=".7"/></svg>',
+ logo:'<svg viewBox="0 0 48 48" fill="none"><path fill="currentColor" fill-rule="evenodd" d="M14 12h9.5c7.4 0 12 4.4 12 11.6S30.9 35.2 23.5 35.2H14zM19.6 17.2v13.8h3.7c4.1 0 6.6-2.6 6.6-6.9s-2.5-6.9-6.6-6.9z"/><path d="M10.5 37c8.5 1.6 18.5-2.6 28-12" stroke="currentColor" stroke-opacity=".62" stroke-width="2.6" stroke-linecap="round"/><path fill="currentColor" d="M38 3.5l1.6 4.4 4.4 1.6-4.4 1.6L38 15.5l-1.6-4.4L32 9.5l4.4-1.6z"/></svg>',
  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>',
  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/></svg>',
@@ -3374,7 +3389,7 @@ var AIS={
 };
 function aiKey(){return 'dahati-ai-hist:'+((window.gUser&&window.gUser.email)||'guest')}
 function aiLoad(){try{var a=JSON.parse(localStorage.getItem(aiKey())||'[]');return Array.isArray(a)?a.filter(function(m){return m&&typeof m.t==='string'&&(m.r==='u'||m.r==='a')}):[]}catch(e){return[]}}
-function aiSave(){try{localStorage.setItem(aiKey(),JSON.stringify(AI.hist.filter(function(m){return!m.err}).slice(-80).map(function(m){return{r:m.r,t:m.t,ts:m.ts}})))}catch(e){}}
+function aiSave(){try{localStorage.setItem(aiKey(),JSON.stringify(AIX.hist.filter(function(m){return!m.err}).slice(-80).map(function(m){return{r:m.r,t:m.t,ts:m.ts}})))}catch(e){}}
 var SGW=function(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
 var SGI={wallet:SGW('<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="14.5" r="1"/>'),trend:SGW('<path d="M3 17l6-6 4 4 7-8"/><path d="M15 7h5v5"/>'),coin:SGW('<circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.6c0-1.1 1.1-1.6 2.5-1.6s2.5.5 2.5 1.6c0 2.4-5 1.2-5 3.8 0 1.1 1.1 1.6 2.5 1.6s2.5-.5 2.5-1.6"/>'),bars:SGW('<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>'),receipt:SGW('<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>'),bag:SGW('<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>')};
 function aiSug(){return[
@@ -3396,37 +3411,38 @@ function aiMd(s){
  end();return out.join('')}
 function aiTime(ts){try{return new Date(ts).toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}catch(e){return''}}
 function aiMsg(m,i){var u=m.r==='u';
- return'<div class="ai-m '+(u?'ai-u':'ai-a')+(m.n?' ai-n':'')+'">'+(u?'':'<div class="ai-av">'+AIS.spark+'</div>')+'<div class="ai-c"><div class="ai-b'+(m.err?' err':'')+'" dir="auto">'+(u?esc(m.t).replace(/\n/g,'<br>'):aiMd(m.t))+'</div><div class="ai-tm"><span>'+aiTime(m.ts)+'</span>'+
+ return'<div class="ai-m '+(u?'ai-u':'ai-a')+(m.n?' ai-n':'')+'">'+(u?'':'<div class="ai-av">'+AIS.logo+'</div>')+'<div class="ai-c"><div class="ai-b'+(m.err?' err':'')+'" dir="auto">'+(u?esc(m.t).replace(/\n/g,'<br>'):aiMd(m.t))+'</div><div class="ai-tm"><span>'+aiTime(m.ts)+'</span>'+
   (!u&&!m.err?'<button type="button" data-p="'+i+'" aria-label="play">'+AIS.vol+'</button>':'')+
   (m.err&&m.retry?'<button type="button" data-r="1">'+aiT('دووبارە هەوڵبدەرەوە','Retry')+'</button>':'')+
   (m.signin?'<button type="button" data-si="1">'+aiT('چوونەژوورەوە','Sign in')+'</button>':'')+'</div></div></div>'}
 function aiRender(){
  var b=$('#ai-body');if(!b)return;var h='';
- if(!AI.hist.length&&!AI.busy){
-  h='<div class="ai-empty"><div class="ai-orb lg">'+AIS.spark+'</div><h2>'+aiT('سڵاو، من ڕاوێژکاری داراییتم','Hi, I\'m your finance assistant')+'</h2><p>'+aiT('پرسیار بکە دەربارەی داهات، خەرجی و کۆکردنەوەی پارە. وەڵامەکان لە تۆمارە ڕاستەقینەکانی خۆتەوە دێن.','Ask about your income, spending and savings. Answers come from your real records.')+'</p><div class="ai-grid">'+aiSug().map(function(s,i){return'<button type="button" class="ai-sg" data-i="'+i+'"><span>'+s.i+'</span>'+esc(s.l)+'</button>'}).join('')+'</div></div>'}
- else h=AI.hist.map(aiMsg).join('');
- if(AI.busy)h+='<div class="ai-m ai-a ai-n"><div class="ai-av">'+AIS.spark+'</div><div class="ai-b ai-dots" aria-label="typing"><i></i><i></i><i></i></div></div>';
- b.innerHTML=h;AI.hist.forEach(function(m){m.n=0});
- var c=$('#ai-chips');if(c)c.innerHTML=(AI.hist.length&&!AI.busy)?aiSug().map(function(s,i){return'<button type="button" data-i="'+i+'">'+esc(s.l)+'</button>'}).join(''):'';
+ if(!AIX.hist.length&&!AIX.busy){
+  h='<div class="ai-empty"><div class="ai-orb lg">'+AIS.logo+'</div><h2>'+aiT('سڵاو، من ڕاوێژکاری داراییتم','Hi, I\'m your finance assistant')+'</h2><p>'+aiT('پرسیار بکە دەربارەی داهات، خەرجی و کۆکردنەوەی پارە. وەڵامەکان لە تۆمارە ڕاستەقینەکانی خۆتەوە دێن.','Ask about your income, spending and savings. Answers come from your real records.')+'</p><div class="ai-grid">'+aiSug().map(function(s,i){return'<button type="button" class="ai-sg" data-i="'+i+'"><span>'+s.i+'</span>'+esc(s.l)+'</button>'}).join('')+'</div></div>'}
+ else h=AIX.hist.map(aiMsg).join('');
+ if(AIX.busy)h+='<div class="ai-m ai-a ai-n"><div class="ai-av">'+AIS.logo+'</div><div class="ai-b ai-dots" aria-label="typing"><i></i><i></i><i></i></div></div>';
+ b.innerHTML=h;AIX.hist.forEach(function(m){m.n=0});
+ var c=$('#ai-chips');if(c)c.innerHTML=(AIX.hist.length&&!AIX.busy)?aiSug().map(function(s,i){return'<button type="button" data-i="'+i+'">'+esc(s.l)+'</button>'}).join(''):'';
  b.scrollTop=b.scrollHeight;
- var g=$('#ai-go');if(g)g.disabled=AI.busy;
+ var g=$('#ai-go');if(g)g.disabled=AIX.busy;
 }
 function aiGrow(){var t=$('#ai-in');if(!t)return;t.style.height='auto';t.style.height=Math.min(120,t.scrollHeight)+'px'}
-function aiVV(){var sc=$('#aiscr');if(!sc||!AI.open)return;var vv=window.visualViewport;if(vv&&window.innerWidth<=820){sc.style.height=vv.height+'px';sc.style.top=vv.offsetTop+'px'}else{sc.style.height='';sc.style.top=''}}
+function aiVV(){var sc=$('#aiscr');if(!sc||!AIX.open)return;var vv=window.visualViewport;if(vv&&window.innerWidth<=820){sc.style.height=vv.height+'px';sc.style.top=vv.offsetTop+'px'}else{sc.style.height='';sc.style.top=''}}
 function aiLangLabel(){var v=aiVL();return v==='ckb'?'KU':v==='ar'?'AR':'EN'}
 function aiVL(){var v=null;try{v=localStorage.getItem('dahati-ai-vl')}catch(e){}return v==='ckb'||v==='en'||v==='ar'?v:(S.set.lang==='ckb'?'ckb':'en')}
 function aiTexts(){
+ $('#aiscr').dir=S.set.lang==='ckb'?'rtl':'ltr';
  $('#ai-sub').textContent=aiT('ڕاوێژکاری دارایی','Financial assistant');
- $('#ai-in').placeholder=AI.rs==='listen'?aiT('گوێم لێیە...','Listening…'):aiT('پرسیارێک بنووسە...','Ask about your money…');
+ $('#ai-in').placeholder=AIX.rs==='listen'?aiT('گوێم لێیە...','Listening…'):aiT('پرسیارێک بنووسە...','Ask about your money…');
  $('#ai-note').textContent=aiT('وەڵامەکان لە تۆمارەکانی خۆتەوەن. پێشبینییەکان خەمڵاندنن، ڕاوێژی دارایی فەرمی نین.','Answers use your own records. Forecasts are estimates, not financial advice.');
  $('#ai-vl').innerHTML=AIS.mic+' '+aiLangLabel();
- $('#ai-vo').classList.toggle('on',AI.voice);$('#ai-vo').innerHTML=AI.voice?AIS.vol:AIS.muted;
- var mc=$('#ai-mic');mc.className='ai-mic'+(AI.rs==='listen'?' rec':AI.rs==='proc'?' proc':'');mc.innerHTML=AI.rs==='listen'?AIS.stop:AIS.mic}
+ $('#ai-vo').classList.toggle('on',AIX.voice);$('#ai-vo').innerHTML=AIX.voice?AIS.vol:AIS.muted;
+ var mc=$('#ai-mic');mc.className='ai-mic'+(AIX.rs==='listen'?' rec':AIX.rs==='proc'?' proc':'');mc.innerHTML=AIX.rs==='listen'?AIS.stop:AIS.mic}
 function aiBuild(){
  if($('#aiscr'))return;
- var f=document.createElement('button');f.id='aifab';f.type='button';f.setAttribute('aria-label','Dahati AI');f.innerHTML='<span class="ai-ring"></span>'+AIS.spark;f.onclick=aiOpen;document.body.appendChild(f);
+ var f=document.createElement('button');f.id='aifab';f.type='button';f.setAttribute('aria-label','Dahati AI');f.innerHTML='<span class="ai-ring"></span>'+AIS.logo;document.body.appendChild(f);aiFabInit(f);
  var sc=document.createElement('div');sc.id='aiscr';sc.className='aiscr';sc.hidden=true;sc.setAttribute('role','dialog');sc.setAttribute('aria-label','Dahati AI');
- sc.innerHTML='<div class="ai-hd"><div class="ai-orb sm">'+AIS.spark+'</div><div class="ai-ttl"><b>Dahati AI</b><small id="ai-sub"></small></div><button type="button" class="ai-ib" id="ai-vo" aria-label="voice replies"></button><button type="button" class="ai-ib" id="ai-cl" aria-label="clear">'+AIS.trash+'</button><button type="button" class="ai-ib" id="ai-x" aria-label="close">'+AIS.x+'</button></div>'+
+ sc.innerHTML='<div class="ai-hd"><div class="ai-orb sm">'+AIS.logo+'</div><div class="ai-ttl"><b>Dahati AI</b><small id="ai-sub"></small></div><button type="button" class="ai-ib" id="ai-vo" aria-label="voice replies"></button><button type="button" class="ai-ib" id="ai-cl" aria-label="clear">'+AIS.trash+'</button><button type="button" class="ai-ib" id="ai-x" aria-label="close">'+AIS.x+'</button></div>'+
   '<div class="ai-body" id="ai-body"></div>'+
   '<div class="ai-ft"><div class="ai-chips" id="ai-chips"></div><div class="ai-bar"><button type="button" class="ai-mic" id="ai-mic" aria-label="microphone"></button><textarea id="ai-in" rows="1" maxlength="1000"></textarea><button type="button" class="ai-send" id="ai-go" aria-label="send">'+AIS.send+'</button></div><div class="ai-nr"><div class="ai-note" id="ai-note"></div><button type="button" class="ai-vl" id="ai-vl"></button></div></div>';
  document.body.appendChild(sc);
@@ -3436,32 +3452,51 @@ function aiBuild(){
  $('#ai-in').addEventListener('keydown',function(e){if(e.key==='Enter'&&!e.shiftKey&&!('ontouchstart' in window)){e.preventDefault();aiAsk(this.value)}});
  $('#ai-mic').onclick=aiMic;
  $('#ai-vl').onclick=function(){var n={ckb:'en',en:'ar',ar:'ckb'}[aiVL()];try{localStorage.setItem('dahati-ai-vl',n)}catch(e){}aiTexts()};
- $('#ai-vo').onclick=function(){AI.voice=!AI.voice;try{localStorage.setItem('dahati-ai-voice',AI.voice?'1':'0')}catch(e){}if(!AI.voice&&window.speechSynthesis)speechSynthesis.cancel();aiTexts();toast(AI.voice?aiT('وەڵامی دەنگی چالاک کرا','Voice replies on'):aiT('وەڵامی دەنگی ڕاگیرا','Voice replies off'))};
- $('#ai-cl').onclick=function(){if(!AI.hist.length)return;ask(aiT('گفتوگۆکە بسڕدرێتەوە؟','Clear this conversation?'),function(){AI.hist=[];aiSave();aiRender()})};
+ $('#ai-vo').onclick=function(){AIX.voice=!AIX.voice;try{localStorage.setItem('dahati-ai-voice',AIX.voice?'1':'0')}catch(e){}if(!AIX.voice&&window.speechSynthesis)speechSynthesis.cancel();aiTexts();toast(AIX.voice?aiT('وەڵامی دەنگی چالاک کرا','Voice replies on'):aiT('وەڵامی دەنگی ڕاگیرا','Voice replies off'))};
+ $('#ai-cl').onclick=function(){if(!AIX.hist.length)return;ask(aiT('گفتوگۆکە بسڕدرێتەوە؟','Clear this conversation?'),function(){AIX.hist=[];aiSave();aiRender()})};
  $('#ai-body').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
   if(b.dataset.i!=null)return aiPick(+b.dataset.i);
-  if(b.dataset.p!=null){var m=AI.hist[+b.dataset.p];if(m)aiSpeak(m.t,true);return}
-  if(b.dataset.r){AI.hist=AI.hist.filter(function(m){return!m.err});return aiRun(false)}
+  if(b.dataset.p!=null){var m=AIX.hist[+b.dataset.p];if(m)aiSpeak(m.t,true);return}
+  if(b.dataset.r){AIX.hist=AIX.hist.filter(function(m){return!m.err});return aiRun(false)}
   if(b.dataset.si){aiClose();if(window.gAuth)window.gAuth('in')}});
  $('#ai-chips').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.i!=null)aiPick(+b.dataset.i)});
  if(window.visualViewport){visualViewport.addEventListener('resize',aiVV);visualViewport.addEventListener('scroll',aiVV)}
- try{AI.voice=localStorage.getItem('dahati-ai-voice')==='1'}catch(e){}
+ try{AIX.voice=localStorage.getItem('dahati-ai-voice')==='1'}catch(e){}
 }
+function aiFabPlace(){
+ var f=$('#aifab');if(!f)return;var ck=S.set.lang==='ckb',sv=null;try{sv=JSON.parse(localStorage.getItem('dahati-ai-fab')||'null')}catch(e){}
+ var side=ck?'r':'l',by=null;if(sv&&sv.lang===S.set.lang){side=sv.s==='l'?'l':'r';by=+sv.b}
+ AIX.fabLang=S.set.lang;
+ f.style.left=side==='l'?'14px':'auto';f.style.right=side==='r'?'14px':'auto';f.style.top='auto';
+ f.style.bottom=(by==null||isNaN(by))?(innerWidth<=820?'calc(92px + env(safe-area-inset-bottom,0px))':'26px'):Math.max(12,Math.min(innerHeight-76,by))+'px'}
+function aiFabInit(f){
+ var sx=0,sy=0,ox=0,oy=0,moved=false,down=false,skip=false;
+ f.addEventListener('pointerdown',function(e){down=true;moved=false;sx=e.clientX;sy=e.clientY;var r=f.getBoundingClientRect();ox=r.left;oy=r.top;try{f.setPointerCapture(e.pointerId)}catch(_){}});
+ f.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<8)return;moved=true;f.classList.add('ai-drag');
+  var x=Math.max(6,Math.min(innerWidth-f.offsetWidth-6,ox+dx)),y=Math.max(10,Math.min(innerHeight-f.offsetHeight-6,oy+dy));
+  f.style.left=x+'px';f.style.top=y+'px';f.style.right='auto';f.style.bottom='auto'});
+ f.addEventListener('pointerup',function(){if(!down)return;down=false;f.classList.remove('ai-drag');skip=true;
+  if(!moved){aiOpen();return}
+  var r=f.getBoundingClientRect(),side=(r.left+r.width/2)<innerWidth/2?'l':'r',by=Math.max(12,Math.round(innerHeight-r.bottom));
+  try{localStorage.setItem('dahati-ai-fab',JSON.stringify({s:side,b:by,lang:S.set.lang}))}catch(e){}aiFabPlace()});
+ f.addEventListener('pointercancel',function(){down=false;f.classList.remove('ai-drag');aiFabPlace()});
+ f.addEventListener('click',function(){if(skip){skip=false;return}aiOpen()});
+ aiFabPlace();addEventListener('resize',aiFabPlace);setInterval(function(){if(AIX.fabLang!==S.set.lang)aiFabPlace()},1500)}
 function aiPick(i){var s=aiSug()[i];if(!s)return;if(s.fill){var t=$('#ai-in');t.value=s.fill;aiGrow();t.focus();try{t.setSelectionRange(t.value.length,t.value.length)}catch(e){}}else aiAsk(s.l)}
-function aiOpen(){aiBuild();AI.hist=aiLoad();AI.open=true;var sc=$('#aiscr');sc.hidden=false;document.documentElement.classList.add('ai-on');aiTexts();aiRender();aiVV();requestAnimationFrame(function(){sc.classList.add('on')})}
-function aiClose(){AI.open=false;var sc=$('#aiscr');if(!sc)return;aiMicStop();if(window.speechSynthesis)speechSynthesis.cancel();sc.classList.remove('on');document.documentElement.classList.remove('ai-on');setTimeout(function(){if(!AI.open)sc.hidden=true},230)}
-function aiPush(r,t,x){var m={r:r,t:t,ts:new Date().toISOString(),n:1};if(x)for(var k in x)m[k]=x[k];AI.hist.push(m);AI.hist=AI.hist.slice(-80);aiSave();return m}
+function aiOpen(){aiBuild();AIX.hist=aiLoad();AIX.open=true;var sc=$('#aiscr');sc.hidden=false;document.documentElement.classList.add('ai-on');aiTexts();aiRender();aiVV();requestAnimationFrame(function(){sc.classList.add('on')})}
+function aiClose(){AIX.open=false;var sc=$('#aiscr');if(!sc)return;aiMicStop();if(window.speechSynthesis)speechSynthesis.cancel();sc.classList.remove('on');document.documentElement.classList.remove('ai-on');setTimeout(function(){if(!AIX.open)sc.hidden=true},230)}
+function aiPush(r,t,x){var m={r:r,t:t,ts:new Date().toISOString(),n:1};if(x)for(var k in x)m[k]=x[k];AIX.hist.push(m);AIX.hist=AIX.hist.slice(-80);aiSave();return m}
 async function aiDiag(){
- AI.busy=true;aiRender();var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},125000);
+ AIX.busy=true;aiRender();var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},125000);
  try{var au=window.gAiAuth?await window.gAiAuth():null;if(!au){aiPush('a','Not signed in.',{err:1});return}
   var r=await fetch(au.url+'/functions/v1/ai-assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:au.key,Authorization:'Bearer '+au.token},body:JSON.stringify({mode:'diag'}),signal:ctl.signal});
   var j=null;try{j=await r.json()}catch(e){}
   if(!j||!j.diag){aiPush('a','Self-test failed: HTTP '+r.status+(j&&j.detail?' · '+j.detail:'')+(j&&j.error?' · '+j.error:''),{err:1});return}
   aiPush('a','**AI self-test**\n'+Object.keys(j.diag).map(function(k){var v=j.diag[k];return'- '+k+': '+(Array.isArray(v)?v.join(', '):v)}).join('\n'))
  }catch(e){aiPush('a','Self-test did not finish: '+(e&&e.name==='AbortError'?'no answer from the server in 2 minutes (the function may not be deployed or is stuck)':String(e&&e.message||e)),{err:1})}
- finally{clearTimeout(to);AI.busy=false;aiRender()}}
-function aiAsk(text,viaVoice){text=String(text||'').trim();if(!text||AI.busy)return;
- if(text==='/test'){$('#ai-in').value='';aiGrow();aiDiag();return}AI.hist=AI.hist.filter(function(m){return!m.err});aiPush('u',text);var t=$('#ai-in');t.value='';aiGrow();if(window.speechSynthesis)speechSynthesis.cancel();aiRun(viaVoice)}
+ finally{clearTimeout(to);AIX.busy=false;aiRender()}}
+function aiAsk(text,viaVoice){text=String(text||'').trim();if(!text||AIX.busy)return;
+ if(text==='/test'){$('#ai-in').value='';aiGrow();aiDiag();return}AIX.hist=AIX.hist.filter(function(m){return!m.err});aiPush('u',text);var t=$('#ai-in');t.value='';aiGrow();if(window.speechSynthesis)speechSynthesis.cancel();aiRun(viaVoice)}
 function aiErr(e){var c=e&&e.code,s=e&&e.status,m=String(e&&e.message||'');
  if(e&&e.name==='AbortError')return aiT('وەڵامەکە زۆری خایاند. دووبارە هەوڵبدەرەوە.','That took too long. Please try again.');
  if(/failed to fetch|networkerror|load failed/i.test(m)||(e&&e.name==='TypeError'))return aiT('پەیوەندی نییە. ئینتەرنێتەکەت بپشکنە.','No connection. Check your internet and try again.');
@@ -3475,18 +3510,18 @@ function aiErr(e){var c=e&&e.code,s=e&&e.status,m=String(e&&e.message||'');
  if(c==='db')return aiT('نەتوانرا زانیارییەکانت بخوێندرێنەوە. دواتر هەوڵبدەرەوە.','Could not read your data. Please try again later.');
  return aiT('هەڵەیەک ڕوویدا. دووبارە هەوڵبدەرەوە.','Something went wrong. Please try again.')}
 async function aiRun(viaVoice){
- AI.busy=true;aiRender();
+ AIX.busy=true;aiRender();
  var ctl=new AbortController(),to=setTimeout(function(){ctl.abort()},125000);
  try{
   var au=null;try{au=window.gAiAuth?await window.gAiAuth():null}catch(e){au=null}
   if(!au){aiPush('a',aiT('بۆ بەکارهێنانی Dahati AI پێویستە بچیتە ژوورەوە، چونکە زانیارییەکانت بە سەلامەتی لە هەژمارەکەتەوە دەخوێنرێنەوە.','Please sign in to use Dahati AI. It reads your data securely from your account.'),{err:1,signin:1});return}
-  var msgs=AI.hist.filter(function(m){return!m.err}).slice(-14).map(function(m){return{role:m.r==='u'?'user':'assistant',text:m.t}});
+  var msgs=AIX.hist.filter(function(m){return!m.err}).slice(-14).map(function(m){return{role:m.r==='u'?'user':'assistant',text:m.t}});
   var r=await fetch(au.url+'/functions/v1/ai-assistant',{method:'POST',headers:{'Content-Type':'application/json',apikey:au.key,Authorization:'Bearer '+au.token},body:JSON.stringify({mode:'chat',messages:msgs,lang:S.set.lang,now:now(),account:dkey(PX.active)}),signal:ctl.signal});
   var j=null;try{j=await r.json()}catch(e){}
   if(!r.ok||!j||!j.reply){var er=new Error((j&&j.error)||('HTTP '+r.status));er.code=j&&j.code;er.status=r.status;er.detail=j&&j.detail;throw er}
-  aiPush('a',j.reply);if(AI.voice||viaVoice)aiSpeak(j.reply)
+  aiPush('a',j.reply);if(AIX.voice||viaVoice)aiSpeak(j.reply)
  }catch(e){var tech=(e&&(e.code||e.status))&&e.code!=='auth'&&e.code!=='rate'?'\n\n('+[e.code,e.status,e.detail].filter(Boolean).join(' · ')+')':'';aiPush('a',aiErr(e)+tech,{err:1,retry:1})}
- finally{clearTimeout(to);AI.busy=false;aiRender()}
+ finally{clearTimeout(to);AIX.busy=false;aiRender()}
 }
 /* ---- voice out ---- */
 function aiPlain(s){return String(s).replace(/\*\*|`|^#+\s*/gm,'').replace(/^\s*[-•*]\s+/gm,'').replace(/\n+/g,'. ')}
@@ -3495,23 +3530,23 @@ function aiSpeak(txt,manual){
  try{speechSynthesis.cancel();
   var kur=/[ەێۆڕڵڤ]/.test(txt),ar=/[\u0600-\u06FF]/.test(txt),codes=kur?['ckb','ku']:ar?['ar']:['en'],vs=speechSynthesis.getVoices()||[],v=null;
   codes.forEach(function(c){if(!v)v=vs.filter(function(x){return String(x.lang||'').toLowerCase().replace('_','-').indexOf(c)===0})[0]||null});
-  if(!v&&kur){if(manual||!AI.warnedTTS){toast(aiT('دەنگی کوردی لەسەر ئەم مۆبایلە نییە.','No Kurdish voice is installed on this phone.'),1)}AI.warnedTTS=true;return}
+  if(!v&&kur){if(manual||!AIX.warnedTTS){toast(aiT('دەنگی کوردی لەسەر ئەم مۆبایلە نییە.','No Kurdish voice is installed on this phone.'),1)}AIX.warnedTTS=true;return}
   var u=new SpeechSynthesisUtterance(aiPlain(txt));u.lang=v?v.lang:codes[0];if(v)u.voice=v;speechSynthesis.speak(u)}catch(e){}}
 /* ---- voice in: phone speech recognition (English/Arabic) or a short recording transcribed by Gemini (Kurdish, or when the phone has no recognizer) ---- */
-function aiMicSet(st){AI.rs=st;if($('#ai-mic'))aiTexts()}
+function aiMicSet(st){AIX.rs=st;if($('#ai-mic'))aiTexts()}
 function aiMic(){
- if(AI.rs==='listen'){aiMicStop();return}
- if(AI.rs==='proc'||AI.busy)return;
+ if(AIX.rs==='listen'){aiMicStop();return}
+ if(AIX.rs==='proc'||AIX.busy)return;
  if(window.speechSynthesis)speechSynthesis.cancel();
  var SR=window.SpeechRecognition||window.webkitSpeechRecognition,vl=aiVL();
  if(SR&&vl!=='ckb')aiMicSR(SR,vl);else aiMicRec(vl)}
 function aiMicSR(SR,vl){
- var r=new SR(),fin='',bad='';AI.sr=r;r.lang=vl==='ar'?'ar-IQ':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
+ var r=new SR(),fin='',bad='';AIX.sr=r;r.lang=vl==='ar'?'ar-IQ':'en-US';r.interimResults=true;r.continuous=false;r.maxAlternatives=1;
  r.onstart=function(){aiMicSet('listen')};
  r.onresult=function(e){var s='';for(var i=0;i<e.results.length;i++)s+=e.results[i][0].transcript;fin=s;$('#ai-in').value=s;aiGrow()};
  r.onerror=function(e){bad=e.error||'error'};
- r.onend=function(){AI.sr=null;aiMicSet('idle');
-  if(fin.trim()){if(AI.open)aiAsk(fin,true);return}
+ r.onend=function(){AIX.sr=null;aiMicSet('idle');
+  if(fin.trim()){if(AIX.open)aiAsk(fin,true);return}
   if(bad==='not-allowed'||bad==='service-not-allowed')toast(aiT('مۆڵەتی مایکرۆفۆن نەدراوە.','Microphone permission was denied.'),1);
   else if(bad==='network'||bad==='language-not-supported')aiMicRec(vl);
   else toast(aiT('هیچ دەنگێک نەبیسترا.','I did not catch that. Try again.'),1)};
@@ -3519,20 +3554,20 @@ function aiMicSR(SR,vl){
 async function aiMicRec(vl){
  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia||!window.MediaRecorder){toast(aiT('تۆمارکردنی دەنگ لێرە پشتگیری ناکرێت.','Voice recording is not supported here.'),1);return}
  var st;try{st=await navigator.mediaDevices.getUserMedia({audio:true})}catch(e){toast(aiT('مۆڵەتی مایکرۆفۆن نەدراوە.','Microphone permission was denied.'),1);return}
- var rec=new MediaRecorder(st),chunks=[];AI.mr=rec;
+ var rec=new MediaRecorder(st),chunks=[];AIX.mr=rec;
  rec.ondataavailable=function(e){if(e.data&&e.data.size)chunks.push(e.data)};
- rec.onstop=async function(){clearTimeout(AI.mt);st.getTracks().forEach(function(t){t.stop()});AI.mr=null;
+ rec.onstop=async function(){clearTimeout(AIX.mt);st.getTracks().forEach(function(t){t.stop()});AIX.mr=null;
   if(!chunks.length){aiMicSet('idle');return}
   aiMicSet('proc');
   try{var wav=await aiToWav(new Blob(chunks,{type:rec.mimeType||'audio/webm'})),txt=await aiTranscribe(wav,vl);
    if(txt)aiAsk(txt,true);else toast(aiT('هیچ دەنگێک نەبیسترا.','I did not catch that. Try again.'),1)}
   catch(e){toast(aiErr(e),1)}
   finally{aiMicSet('idle')}};
- rec.start();aiMicSet('listen');AI.mt=setTimeout(function(){if(rec.state==='recording')rec.stop()},45000)}
+ rec.start();aiMicSet('listen');AIX.mt=setTimeout(function(){if(rec.state==='recording')rec.stop()},45000)}
 function aiMicStop(){
- if(AI.sr){try{AI.sr.stop()}catch(e){}}
- if(AI.mr&&AI.mr.state==='recording'){try{AI.mr.stop()}catch(e){}}
- else if(!AI.sr&&AI.rs==='listen')aiMicSet('idle')}
+ if(AIX.sr){try{AIX.sr.stop()}catch(e){}}
+ if(AIX.mr&&AIX.mr.state==='recording'){try{AIX.mr.stop()}catch(e){}}
+ else if(!AIX.sr&&AIX.rs==='listen')aiMicSet('idle')}
 async function aiToWav(blob){
  var buf=await blob.arrayBuffer(),AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
  var dec=await new Promise(function(ok,no){ctx.decodeAudioData(buf,ok,no)});try{ctx.close()}catch(e){}
@@ -3552,6 +3587,33 @@ async function aiTranscribe(wav,vl){
  return String(j.text||'').trim()}
 aiBuild();
 
+/* ===== profile photo viewer: hold the photo on the profile page to see it big (like Instagram) ===== */
+var AVX={open:false,hold:1500,t:null,held:false,down:false,t0:0,el:null,x:0,y:0};
+function avOpen(){
+ var u=S.user||{},img=u.av&&u.av.img,v=$('#avview');
+ if(!v){v=document.createElement('div');v.id='avview';v.hidden=true;document.body.appendChild(v);v.addEventListener('click',avClose)}
+ v.innerHTML='<div class="avbig">'+(img?'<img src="'+img+'" alt="">':esc((u.name||'D').trim().charAt(0).toUpperCase()))+'</div>'+(u.name?'<div class="avname">'+esc(u.name)+'</div>':'');
+ v.hidden=false;AVX.open=true;requestAnimationFrame(function(){requestAnimationFrame(function(){v.classList.add('on')})})}
+function avClose(){var v=$('#avview');if(!v)return;AVX.open=false;v.classList.remove('on');setTimeout(function(){if(!AVX.open)v.hidden=true},240)}
+function avCancel(restart){clearTimeout(AVX.t);AVX.t=null;if(AVX.el){AVX.el.classList.remove('avhold');AVX.el=null}}
+/* real touch screens: use touch events (long presses on Android can cancel pointer events), mouse uses pointer events */
+function avStart(el,x,y){AVX.held=false;AVX.down=true;AVX.x=x;AVX.y=y;AVX.t0=Date.now();avCancel(true);AVX.el=el;el.classList.add('avhold');
+ AVX.t=setTimeout(function(){if(!AVX.down)return;AVX.held=true;if(AVX.el)AVX.el.classList.remove('avhold');AVX.el=null;AVX.t=null;try{navigator.vibrate&&navigator.vibrate(18)}catch(_){}avOpen()},AVX.hold)}
+function avEnd(){AVX.down=false;if(AVX.t)avCancel()}
+function avMove(x,y){if(AVX.t&&Math.hypot(x-AVX.x,y-AVX.y)>14)avCancel()}
+document.addEventListener('touchstart',function(e){var el=e.target.closest&&e.target.closest('.av');if(!el||e.touches.length!==1||el.closest('#avview'))return;avStart(el,e.touches[0].clientX,e.touches[0].clientY)},{capture:true,passive:true});
+document.addEventListener('touchmove',function(e){if(e.touches[0])avMove(e.touches[0].clientX,e.touches[0].clientY)},{capture:true,passive:true});
+document.addEventListener('touchend',avEnd,true);
+/* Android may send touchcancel when a long press starts its own menu: keep holding in that case, but stop if the page starts scrolling right away */
+document.addEventListener('touchcancel',function(){if(AVX.t&&Date.now()-AVX.t0<300)avEnd()},true);
+document.addEventListener('pointerdown',function(e){if(e.pointerType==='touch')return;var el=e.target.closest&&e.target.closest('.av');if(!el||el.closest('#avview'))return;avStart(el,e.clientX,e.clientY)},true);
+document.addEventListener('pointermove',function(e){if(e.pointerType!=='touch')avMove(e.clientX,e.clientY)},true);
+document.addEventListener('pointerup',function(e){if(e.pointerType!=='touch')avEnd()},true);
+document.addEventListener('contextmenu',function(e){if(e.target.closest&&e.target.closest('.av'))e.preventDefault()},true);
+/* the click that follows a long hold must not trigger what the avatar normally does (change photo, open menus) */
+document.addEventListener('click',function(e){if(AVX.held&&e.target.closest&&e.target.closest('.av,.gav')){e.preventDefault();e.stopPropagation();AVX.held=false}},true);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&AVX.open)avClose()});
+
 /* ===== Android back button: close sheet -> go home -> confirm exit ===== */
 (function(){
  var exiting=false,A=null;
@@ -3562,7 +3624,8 @@ aiBuild();
  function back(){
   var order=['npd','dps','pks','dlg'];
   for(var i=0;i<order.length;i++){var d=$('#'+order[i]);if(d&&d.open){closeM();return}}
-  if(AI.open){aiClose();return}
+  if(AVX.open){avClose();return}
+  if(AIX.open){aiClose();return}
   var adm=document.getElementById('adm');if(adm&&adm.style.display==='flex'){adm.style.display='none';return}
   if(document.getElementById('welcome')){if(window.gWelcomeBack&&window.gWelcomeBack())return;ask(t('exitq'),doExit);return}
   if(page!=='home'){H.go({p:'home'});return}
