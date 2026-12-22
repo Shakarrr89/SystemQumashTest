@@ -640,7 +640,91 @@ body.locked>*:not(#gate){display:none!important}
 .icrow svg.i{width:16px;height:16px;transform:rotate(-90deg);opacity:.6}
 .icg1{width:34px;height:34px;border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
 .icg1 svg{width:20px;height:20px;fill:#fff}
-.bd .g{animation:none!important}
+.bd .g,.ico .g,.icg1 .g{transform-box:fill-box;transform-origin:50% 50%;animation:var(--gm,gPop) var(--gp,4.4s) cubic-bezier(.45,0,.25,1) infinite;animation-delay:var(--gd,0s)}
+.bd.xs .g{animation-duration:3.8s}
+@keyframes gPop{0%,58%,100%{transform:scale(1)}16%{transform:scale(.84)}34%{transform:scale(1.12)}}
+@keyframes gRoll{0%,58%,100%{transform:translateX(0) rotate(0)}16%{transform:translateX(-2px) rotate(-4deg)}36%{transform:translateX(2.4px) rotate(3deg)}50%{transform:translateX(0)}}
+@keyframes gFly{0%,58%,100%{transform:translate(0,0) rotate(0)}22%{transform:translate(2.6px,-2.6px) rotate(-6deg)}40%{transform:translate(-.6px,.6px)}}
+@keyframes gBeat{0%,52%,100%{transform:scale(1)}10%{transform:scale(1.2)}20%{transform:scale(.94)}30%{transform:scale(1.14)}42%{transform:scale(1)}}
+@keyframes gWig{0%,56%,100%{transform:rotate(0)}12%{transform:rotate(-16deg)}26%{transform:rotate(14deg)}40%{transform:rotate(-7deg)}}
+@keyframes gHop{0%,56%,100%{transform:translateY(0) scale(1,1)}14%{transform:translateY(1px) scale(1.1,.88)}32%{transform:translateY(-3.4px) scale(.94,1.08)}48%{transform:translateY(.4px) scale(1.04,.96)}}
+@keyframes gSwing{0%,56%,100%{transform:rotate(0)}16%{transform:rotate(11deg)}32%{transform:rotate(-9deg)}46%{transform:rotate(4deg)}}
+@keyframes gSpin{0%,52%,100%{transform:rotate(0)}40%{transform:rotate(360deg)}}
+@keyframes gTwk{0%,56%,100%{transform:rotate(0) scale(1)}22%{transform:rotate(72deg) scale(.8)}42%{transform:rotate(144deg) scale(1.16)}}
+@keyframes gRise{0%,56%,100%{transform:translateY(0)}20%{transform:translateY(-3px)}38%{transform:translateY(.6px)}}
+@keyframes gFall{0%,56%,100%{transform:translateY(0)}20%{transform:translateY(3px)}38%{transform:translateY(-.6px)}}
+@keyframes gShake{0%,50%,100%{transform:rotate(0)}6%{transform:rotate(-9deg)}12%{transform:rotate(9deg)}18%{transform:rotate(-6deg)}24%{transform:rotate(5deg)}30%{transform:rotate(-2deg)}}
+@keyframes gNod{0%,56%,100%{transform:translateY(0) scale(1)}18%{transform:translateY(1.4px) scale(1.05,.9)}36%{transform:translateY(-1.8px) scale(.97,1.05)}}
+.g.g-swing{transform-origin:50% 8%}
+html.kbd .g{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.g{animation:none!important}}
+.g.g-out{--gm:gFly;--gd:.4s}.g.g-in{--gm:gFall;--gd:.9s}.g.g-swap{--gm:gRoll;--gd:1.3s}.g.g-bell{--gm:gShake;--gd:.2s}.g.g-alarm{--gm:gShake;--gd:1.7s}.g.g-hourg{--gm:gSpin;--gd:2.1s}
+.g.g-home{--gm:gNod;--gd:0.00s}
+.g.g-cart{--gm:gRoll;--gd:0.37s}
+.g.g-food{--gm:gNod;--gd:0.74s}
+.g.g-bus{--gm:gRoll;--gd:1.11s}
+.g.g-fuel{--gm:gNod;--gd:1.48s}
+.g.g-bag{--gm:gSwing;--gd:1.85s}
+.g.g-shirt{--gm:gSwing;--gd:2.22s}
+.g.g-health{--gm:gBeat;--gd:2.59s}
+.g.g-cap{--gm:gSwing;--gd:2.96s}
+.g.g-film{--gm:gShake;--gd:3.33s}
+.g.g-bill{--gm:gShake;--gd:3.70s}
+.g.g-wifi{--gm:gShake;--gd:4.07s}
+.g.g-plane{--gm:gFly;--gd:0.24s}
+.g.g-bottle{--gm:gHop;--gd:0.61s}
+.g.g-family{--gm:gBeat;--gd:0.98s}
+.g.g-gift{--gm:gSwing;--gd:1.35s}
+.g.g-wrench{--gm:gWig;--gd:1.72s}
+.g.g-repeat{--gm:gSpin;--gd:2.09s}
+.g.g-box{--gm:gRoll;--gd:2.46s}
+.g.g-case{--gm:gNod;--gd:2.83s}
+.g.g-laptop{--gm:gNod;--gd:3.20s}
+.g.g-store{--gm:gNod;--gd:3.57s}
+.g.g-trend{--gm:gRise;--gd:3.94s}
+.g.g-undo{--gm:gRise;--gd:0.11s}
+.g.g-star{--gm:gTwk;--gd:0.48s}
+.g.g-coin{--gm:gHop;--gd:0.85s}
+.g.g-leaf{--gm:gTwk;--gd:1.22s}
+.g.g-milk{--gm:gHop;--gd:1.59s}
+.g.g-meat{--gm:gNod;--gd:1.96s}
+.g.g-bread{--gm:gNod;--gd:2.33s}
+.g.g-cup{--gm:gHop;--gd:2.70s}
+.g.g-broom{--gm:gWig;--gd:3.07s}
+.g.g-baby{--gm:gBeat;--gd:3.44s}
+.g.g-scissors{--gm:gWig;--gd:3.81s}
+.g.g-lip{--gm:gBeat;--gd:4.18s}
+.g.g-coffee{--gm:gHop;--gd:0.35s}
+.g.g-cig{--gm:gHop;--gd:0.72s}
+.g.g-scooter{--gm:gRoll;--gd:1.09s}
+.g.g-tv{--gm:gShake;--gd:1.46s}
+.g.g-person{--gm:gNod;--gd:1.83s}
+.g.g-dumbbell{--gm:gWig;--gd:2.20s}
+.g.g-bed{--gm:gNod;--gd:2.57s}
+.g.g-paw{--gm:gWig;--gd:2.94s}
+.g.g-phone{--gm:gShake;--gd:3.31s}
+.g.g-game{--gm:gShake;--gd:3.68s}
+.g.g-heart{--gm:gBeat;--gd:4.05s}
+.g.g-pct{--gm:gSpin;--gd:0.22s}
+.g.g-shield{--gm:gNod;--gd:0.59s}
+.g.g-ball{--gm:gHop;--gd:0.96s}
+.g.g-music{--gm:gShake;--gd:1.33s}
+.g.g-book{--gm:gNod;--gd:1.70s}
+.g.g-bank{--gm:gNod;--gd:2.07s}
+.g.g-piggy{--gm:gNod;--gd:2.44s}
+.g.g-cash{--gm:gHop;--gd:2.81s}
+.g.g-card{--gm:gNod;--gd:3.18s}
+.g.g-cal{--gm:gNod;--gd:3.55s}
+.g.g-dn{--gm:gFall;--gd:3.92s}
+.g.g-up{--gm:gRise;--gd:0.09s}
+.g.g-car{--gm:gRoll;--gd:0.46s}
+.g.g-target{--gm:gSpin;--gd:0.83s}
+.g.g-pizza{--gm:gHop;--gd:1.20s}
+.g.g-tag{--gm:gSwing;--gd:1.57s}
+.g.g-ring{--gm:gSwing;--gd:1.94s}
+.g.g-hospital{--gm:gBeat;--gd:2.31s}
+.g.g-umbrella{--gm:gSwing;--gd:2.68s}
+.g.g-plus{--gm:gTwk;--gd:3.05s}
 
 .acts3{display:grid;gap:10px;margin-top:6px}.acts3>.btn{min-height:48px;width:100%}
 
@@ -3237,7 +3321,7 @@ var H={};
 var R=function(x,y,w,h,r){r=r||0;return'M'+(x+r)+' '+y+'h'+(w-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' '+r+'v'+(h-2*r)+'a'+r+' '+r+' 0 0 1 -'+r+' '+r+'h-'+(w-2*r)+'a'+r+' '+r+' 0 0 1 -'+r+' -'+r+'v-'+(h-2*r)+'a'+r+' '+r+' 0 0 1 '+r+' -'+r+'z'},
  O=function(x,y,r,h){var v=h?0:1;return'M'+(x-r)+' '+y+'a'+r+' '+r+' 0 1 '+v+' '+2*r+' 0a'+r+' '+r+' 0 1 '+v+' -'+2*r+' 0z'},
  Q=function(x,y,w,h){return'M'+x+' '+y+'v'+h+'h'+w+'v-'+h+'z'};
-var GL={plus:'M21 11h6v10h10v6H27v10h-6V27H11v-6h10z',home:'M24 10l15 14h-4v13H13V24H9z'+Q(21,27,6,10),
+var GL={out:'M14 30.5L25.5 19H16v-5h18v18h-5v-9.5L17.5 34z',in:'M34 17.5L22.5 29H32v5H14V16h5v9.5L30.5 14z',swap:'M10 15h18v-4l9 7-9 7v-4H10z'+'M38 31H20v-4l-9 7 9 7v-4h18z',bell:'M24 8a3 3 0 0 1 3 3v1c5 1.5 8 6 8 12v6l3 4H10l3-4v-6c0-6 3-10.5 8-12v-1a3 3 0 0 1 3-3z'+O(24,40,3.2),alarm:O(24,26,13)+O(10,13,4.5)+O(38,13,4.5)+Q(22.8,18,2.4,9),hourg:'M14 8h20v5c0 5-4 8-7 11 3 3 7 6 7 11v5H14v-5c0-5 4-8 7-11-3-3-7-6-7-11z',plus:'M21 11h6v10h10v6H27v10h-6V27H11v-6h10z',home:'M24 10l15 14h-4v13H13V24H9z'+Q(21,27,6,10),
 cart:'M10 12h5l1 3h23l-3 13H19z'+O(21,34,2.7)+O(32,34,2.7),
 food:R(14.5,10,2.4,10,1.2)+R(19,10,2.4,10,1.2)+R(23.5,10,2.4,10,1.2)+R(14.5,17,11.4,6,3)+R(18.2,20,4,17,2)+'M30 10c5 2 6 8 6 13h-3v14h-3z',
 bus:R(12,11,24,24,4)+Q(15,15,18,8)+O(17,29,2,1)+O(31,29,2,1)+R(14,35,5,4,1)+R(29,35,5,4,1),
@@ -3302,11 +3386,11 @@ tag:'M9 9h14l16 16-14 14L9 23z'+O(16,16,2.6,1),
 ring:O(24,29,10)+O(24,29,6.5,1)+'M19 14l5-5 5 5-5 6z',
 hospital:R(10,16,28,22,2)+'M22 20v5h-5v4h5v5h4v-5h5v-4h-5v-5z',
 umbrella:'M8 24a16 16 0 0 1 32 0z'+R(23,24,2.4,13,1)};
-var EM={'🛒':'cart','🍽️':'food','🚌':'bus','⛽':'fuel','🛍️':'bag','👕':'shirt','💊':'health','🎓':'cap','🎬':'film','💡':'bill','🏠':'home','📶':'wifi','✈️':'plane','🧴':'bottle','👨‍👩‍👧':'family','🎁':'gift','🔧':'wrench','🛠️':'wrench','🔁':'repeat','📦':'box','💼':'case','💻':'laptop','🏪':'store','📈':'trend','↩️':'undo','⭐':'star','💰':'coin','🥬':'leaf','🌱':'leaf','🥛':'milk','🥩':'meat','🍞':'bread','🥤':'cup','🧽':'broom','🧸':'baby','👶':'baby','💄':'lip','☕':'coffee','🐶':'paw','📱':'phone','🎮':'game','💵':'cash','🏦':'bank','🐷':'piggy','💳':'card','🗓️':'cal','📥':'dn','📤':'up','💸':'up','🚗':'car','🚕':'car','🎯':'target','🍕':'pizza','🏷️':'tag','💍':'ring','🏥':'hospital','🏝️':'umbrella','📚':'book','🎵':'music','⚽':'ball','🧾':'bill','📄':'bill','📊':'trend'};
+var EM={'↗':'out','↙':'in','⇄':'swap','🤝':'person','🔔':'bell','⏰':'alarm','⏳':'hourg','🛒':'cart','🍽️':'food','🚌':'bus','⛽':'fuel','🛍️':'bag','👕':'shirt','💊':'health','🎓':'cap','🎬':'film','💡':'bill','🏠':'home','📶':'wifi','✈️':'plane','🧴':'bottle','👨‍👩‍👧':'family','🎁':'gift','🔧':'wrench','🛠️':'wrench','🔁':'repeat','📦':'box','💼':'case','💻':'laptop','🏪':'store','📈':'trend','↩️':'undo','⭐':'star','💰':'coin','🥬':'leaf','🌱':'leaf','🥛':'milk','🥩':'meat','🍞':'bread','🥤':'cup','🧽':'broom','🧸':'baby','👶':'baby','💄':'lip','☕':'coffee','🐶':'paw','📱':'phone','🎮':'game','💵':'cash','🏦':'bank','🐷':'piggy','💳':'card','🗓️':'cal','📥':'dn','📤':'up','💸':'up','🚗':'car','🚕':'car','🎯':'target','🍕':'pizza','🏷️':'tag','💍':'ring','🏥':'hospital','🏝️':'umbrella','📚':'book','🎵':'music','⚽':'ball','🧾':'bill','📄':'bill','📊':'trend'};
 GL.debtx='M29 10l10 8-10 8v-5H11v-6h18z M19 22l-10 8 10 8v-5h18v-6H19z';GL.mosque='M13 24a11 11 0 0 1 22 0z'+R(12,24,24,14,1)+R(23.2,8,1.6,7,.6)+'M5 38V19l3-5 3 5v19z'+'M37 38V19l3-5 3 5v19z'+Q(21,30,6,8);GL.moon='M42 25.6A18 18 0 1 1 22.4 6 14 14 0 0 0 42 25.6z';GL.fx=GL.repeat+O(24,24,4.5);
 EM['🤝']='debtx';EM['🕋']='mosque';EM['🕌']='mosque';EM['🌙']='moon';EM['💱']='fx';EM['🏛️']='bank';EM['👤']='person';EM['🏛']='bank';
 function GK(e){e=e||'';return e.slice(0,3)==='ic:'&&GL[e.slice(3)]?e.slice(3):(EM[e]||'')}
-function badge(c,k,cls){var g='<path d="'+GL[k]+'"/>';return'<span class="bx bd '+(cls||'')+'" style="--c:'+c+'"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" class="b0"/><path d="M41 7A24 24 0 0 1 7 41z" class="b1"/><g class="g"><g class="gl">'+g+'</g><g class="gs">'+g+'</g></g></svg></span>'}
+function badge(c,k,cls){var g='<path d="'+GL[k]+'"/>';return'<span class="bx bd '+(cls||'')+'" style="--c:'+c+'"><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="24" class="b0"/><path d="M41 7A24 24 0 0 1 7 41z" class="b1"/><g class="g g-'+k+'"><g class="gl">'+g+'</g><g class="gs">'+g+'</g></g></svg></span>'}
 function ico(e,c){return bub(c,e,'xs')}
 /* ===== full-screen style category picker ===== */
 var BK={tx:function(){txModal()},rec:function(){recM2()},bud:function(){budM()},debt:function(){debtM()}};
@@ -3656,7 +3740,7 @@ H.pkreset=function(){pv=pv||{accent:S.set.accent,card:''};pv.card='';var y=scrol
 H.papply=function(){if(pv){S.set.accent=pv.accent;S.set.card=pv.card||''}pv=null;persist();render();toast(t('ok_save'))};
 /* ===== categories: every category (defaults too) can be edited, hidden or restored ===== */
 var CE=['🏷️','ic:coffee','ic:pizza','ic:paw','ic:music','ic:ball','ic:bill','ic:wrench','ic:leaf','ic:lip','ic:book','ic:baby','ic:car','ic:hospital','ic:card','ic:target','ic:scissors','ic:dumbbell','ic:bed','ic:game','ic:phone','ic:tv','ic:scooter','ic:shield','ic:pct','ic:heart','ic:plane','ic:bag','ic:gift','ic:mosque','ic:moon','ic:coin'];
-function lightIcon(e){var k=GK(e);return k?'<svg viewBox="0 0 48 48" aria-hidden="true"><path d="'+GL[k]+'"/></svg>':'<span class="lem">'+esc(e)+'</span>'}
+function lightIcon(e){var k=GK(e);return k?'<svg viewBox="0 0 48 48" aria-hidden="true"><g class="g g-'+k+'"><path d="'+GL[k]+'"/></g></svg>':'<span class="lem">'+esc(e)+'</span>'}
 function icoBtn(e,sel,act,k){return'<button type="button" class="ico'+(e===sel?' on':'')+'" data-a="'+act+'"'+(k?' data-k="'+k+'"':'')+' data-v="'+esc(e)+'">'+lightIcon(e)+'</button>'}
 function catIcons(){var base=CE.slice();EC.concat(IC).forEach(function(x){if(base.indexOf(x[1])<0)base.push(x[1])});if(form.ce&&base.indexOf(form.ce)<0)base.unshift(form.ce);return base}
 H.cat=function(d){
