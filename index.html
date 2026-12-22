@@ -903,9 +903,6 @@ html.ai-on #syncpill{display:none!important}
 @keyframes chipOn{0%{transform:scale(.9)}60%{transform:scale(1.06)}100%{transform:scale(1)}}
 @keyframes subIn{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:no-preference){
- .ubtabs button.on svg{animation:icPop .55s cubic-bezier(.3,1.6,.5,1)}
- .thm.on svg{animation:icPop .55s cubic-bezier(.3,1.6,.5,1)}
- .thm.on[data-v=light] svg{animation:icSpin .7s cubic-bezier(.2,.9,.3,1.2)}
  #main.ub-sw .ubtabs~*{animation:subIn .42s cubic-bezier(.2,.8,.2,1) both}
  #main.ub-sw .ubtabs~*:nth-child(n+2){animation-delay:.06s}
  #main.ub-sw .ubtabs~*:nth-child(n+3){animation-delay:.12s}
@@ -916,8 +913,6 @@ html.ai-on #syncpill{display:none!important}
  #main.ak-in>*:nth-child(5){animation-delay:.2s}
  #main.ak-in>*:nth-child(6){animation-delay:.25s}
  #main.ak-in>*:nth-child(n+7){animation-delay:.3s}
- #main.ak-in .mic,#main.ak-in .ubi,#main.ak-in .bub{animation:icPop .6s cubic-bezier(.3,1.5,.5,1) both;animation-delay:.14s}
- #main.ak-in .mrow:nth-child(2) .mic{animation-delay:.2s}#main.ak-in .mrow:nth-child(3) .mic{animation-delay:.26s}#main.ak-in .mrow:nth-child(4) .mic{animation-delay:.32s}#main.ak-in .mrow:nth-child(n+5) .mic{animation-delay:.38s}
  .chip.on{animation:chipOn .34s cubic-bezier(.3,1.6,.5,1)}
  .btn,.chip,.mrow,.ib,.thm,.usw,.ubnav,.sg,.ai-sg{transition:transform .15s ease,background-color .2s,border-color .2s,box-shadow .2s,color .2s}
  .btn:active,.chip:active,.mrow:active,.ib:active,.thm:active,.usw:active,.ubnav:active{transform:scale(.965)}
@@ -929,6 +924,125 @@ html.ai-on #syncpill{display:none!important}
  .usw input[type=checkbox]:checked{animation:chipOn .3s}
  .card{transition:box-shadow .25s,transform .2s}
 }
+/* ===== every interface icon has its own motion inside a stable icon (category badges excluded) ===== */
+svg.i .a{transform-box:fill-box;transform-origin:50% 50%;animation-duration:var(--p,4.6s);animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.45,0,.25,1);animation-delay:var(--d,0s)}
+.nav a.on svg.i,.ubtabs button.on svg.i,.btn:active svg.i,.ib:active svg.i{--p:2.4s}
+html.kbd svg.i .a{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){svg.i .a{animation:none!important}}
+@keyframes iSq{0%,60%,100%{transform:scale(1)}18%{transform:scale(.7)}38%{transform:scale(1.12)}}
+@keyframes iDr{0%{stroke-dashoffset:1}26%,70%{stroke-dashoffset:0}100%{stroke-dashoffset:-1}}
+@keyframes iBob{0%,55%,100%{transform:translateY(0)}18%{transform:translateY(-1.6px)}36%{transform:translateY(.4px)}}
+@keyframes iSqu{0%,55%,100%{transform:scaleY(1)}18%{transform:scaleY(.9)}}
+@keyframes iRot90{0%{transform:rotate(0)}24%,100%{transform:rotate(90deg)}}
+@keyframes iSx{0%,60%,100%{transform:scaleX(1)}20%{transform:scaleX(.5)}40%{transform:scaleX(1.08)}}
+@keyframes iOut{0%,50%,100%{transform:translate(0,0)}22%{transform:translate(1.8px,-1.8px)}}
+@keyframes iIn{0%,50%,100%{transform:translate(0,0)}22%{transform:translate(-1.8px,1.8px)}}
+@keyframes iR{0%,55%,100%{transform:translateX(0)}22%{transform:translateX(2px)}}
+@keyframes iL{0%,55%,100%{transform:translateX(0)}22%{transform:translateX(-2px)}}
+@keyframes iBlink{0%,55%,100%{opacity:1}20%{opacity:.15}38%{opacity:1}}
+@keyframes iWave{0%,60%,100%{opacity:1}14%{opacity:.12}34%{opacity:1}}
+@keyframes iRoll{0%,60%,100%{transform:translateX(0) rotate(0)}14%{transform:translateX(-1.2px) rotate(-3deg)}34%{transform:translateX(1.8px) rotate(2deg)}48%{transform:translateX(0)}}
+@keyframes iBell{0%,48%,100%{transform:rotate(0)}6%{transform:rotate(15deg)}14%{transform:rotate(-13deg)}22%{transform:rotate(10deg)}30%{transform:rotate(-7deg)}38%{transform:rotate(3deg)}}
+@keyframes iBell2{0%,48%,100%{transform:translateX(0)}6%{transform:translateX(-1.2px)}14%{transform:translateX(1.2px)}22%{transform:translateX(-.8px)}30%{transform:translateX(.6px)}}
+@keyframes iSpin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
+@keyframes iSpinE{0%{transform:rotate(0)}36%,100%{transform:rotate(360deg)}}
+@keyframes iLid{0%,56%,100%{transform:rotate(0) translateY(0)}20%,36%{transform:rotate(-16deg) translateY(-1.6px)}}
+@keyframes iPen{0%,60%,100%{transform:translate(0,0) rotate(0)}15%{transform:translate(-1.6px,.9px) rotate(-4deg)}30%{transform:translate(.9px,-.5px) rotate(3deg)}45%{transform:translate(-.6px,.5px)}}
+@keyframes iPenL{0%,60%,100%{transform:scaleX(1)}12%{transform:scaleX(.3)}40%{transform:scaleX(1)}}
+@keyframes iNode{0%,60%,100%{transform:scale(1)}18%{transform:scale(.68)}38%{transform:scale(1.18)}}
+@keyframes iNudge{0%,55%,100%{transform:translateX(0)}22%{transform:translateX(-2px)}}
+@keyframes iBar{0%,60%,100%{transform:scaleY(1)}20%{transform:scaleY(.5)}}
+@keyframes iRing{0%,55%,100%{transform:translateY(0)}20%{transform:translateY(-1.5px)}}
+@keyframes iDot{0%,55%,100%{transform:translateY(0)}16%{transform:translateY(-3.4px)}32%{transform:translateY(.8px)}}
+@keyframes iDown{0%,60%,100%{transform:translateY(0)}22%{transform:translateY(2.4px)}40%{transform:translateY(-.6px)}}
+@keyframes iRise{0%,60%,100%{transform:scaleY(1)}14%{transform:scaleY(.3)}38%{transform:scaleY(1.08)}}
+@keyframes iRoof{0%,60%,100%{transform:translateY(0)}20%{transform:translateY(-1.8px)}}
+@keyframes iGlow{0%,60%,100%{opacity:1;transform:scale(1)}30%{opacity:.4;transform:scale(1.07)}}
+@keyframes iWav{0%,60%,100%{opacity:1}25%{opacity:.2}}
+@keyframes iLine{0%,60%,100%{transform:scaleX(1)}14%{transform:scaleX(.12)}38%{transform:scaleX(1)}}
+@keyframes iFlip{0%,64%,100%{transform:scaleX(1)}16%{transform:scaleX(0)}32%{transform:scaleX(-1)}48%{transform:scaleX(0)}}
+@keyframes iBars{0%,60%,100%{transform:scaleY(1)}18%{transform:scaleY(.45)}40%{transform:scaleY(1.06)}}
+@keyframes iShake{0%,46%,100%{transform:rotate(0)}5%{transform:rotate(-7deg)}10%{transform:rotate(7deg)}15%{transform:rotate(-5deg)}20%{transform:rotate(4deg)}26%{transform:rotate(-2deg)}}
+@keyframes iWig{0%,55%,100%{transform:rotate(0)}12%{transform:rotate(-14deg)}26%{transform:rotate(12deg)}40%{transform:rotate(-6deg)}}
+@keyframes iCirc{0%,60%,100%{transform:translate(0,0)}15%{transform:translate(1.6px,-1.2px)}30%{transform:translate(0,-1.8px)}45%{transform:translate(-1.6px,-.4px)}}
+@keyframes iLock{0%,70%,100%{transform:translateY(0)}20%,45%{transform:translateY(-2.2px)}}
+@keyframes iTro{0%,58%,100%{transform:rotate(0) scale(1)}12%{transform:rotate(-8deg) scale(1.08)}28%{transform:rotate(7deg) scale(1.08)}42%{transform:rotate(0) scale(1)}}
+@keyframes iTw{0%,60%,100%{transform:rotate(0) scale(1)}24%{transform:rotate(90deg) scale(.78)}44%{transform:rotate(180deg) scale(1.12)}}
+@keyframes iTw2{0%,60%,100%{transform:scale(1);opacity:1}20%{transform:scale(.3);opacity:.3}40%{transform:scale(1.4);opacity:1}}
+@keyframes iSun{0%,60%,100%{transform:scale(1)}22%{transform:scale(1.5)}40%{transform:scale(.85)}}
+svg.i .sq1{animation-name:iSq}
+svg.i .sq2{animation-name:iSq;animation-delay:calc(var(--d,0s) + 0.14s)}
+svg.i .sq3{animation-name:iSq;animation-delay:calc(var(--d,0s) + 0.28s)}
+svg.i .sq4{animation-name:iSq;animation-delay:calc(var(--d,0s) + 0.42s)}
+svg.i .rg2{animation-name:iSq}
+svg.i .rg3{animation-name:iSq;animation-delay:calc(var(--d,0s) + 0.12s)}
+svg.i .dr{animation-name:iDr;stroke-dasharray:1 2;animation-timing-function:ease-in-out}
+svg.i .uh{animation-name:iBob}
+svg.i .ub{animation-name:iSqu;transform-origin:50% 100%}
+svg.i .pl{animation-name:iRot90}
+svg.i .mi{animation-name:iSx}
+svg.i .ot{animation-name:iOut}
+svg.i .inn{animation-name:iIn}
+svg.i .sw1{animation-name:iR}
+svg.i .sw2{animation-name:iL}
+svg.i .cd{animation-name:iBlink}
+svg.i .cr1{animation-name:iWave;animation-delay:calc(var(--d,0s) + 0.1s)}
+svg.i .cr2{animation-name:iWave;animation-delay:calc(var(--d,0s) + 0.3s)}
+svg.i .cr3{animation-name:iWave;animation-delay:calc(var(--d,0s) + 0.5s)}
+svg.i .ct{animation-name:iRoll}
+svg.i .bl{animation-name:iBell;transform-origin:50% 0}
+svg.i .bc{animation-name:iBell2}
+svg.i .ck{animation-name:iSpin;transform-box:view-box;transform-origin:12px 12px;animation-timing-function:linear;animation-duration:calc(var(--p,4.6s)*1.6)}
+svg.i .tl{animation-name:iLid;transform-origin:85% 100%}
+svg.i .pn{animation-name:iPen}
+svg.i .pl2{animation-name:iPenL;transform-origin:100% 50%}
+svg.i .sh1{animation-name:iNode}
+svg.i .sh2{animation-name:iNode;animation-delay:calc(var(--d,0s) + 0.16s)}
+svg.i .sh3{animation-name:iNode;animation-delay:calc(var(--d,0s) + 0.32s)}
+svg.i .bk{animation-name:iNudge}
+svg.i .ps1{animation-name:iBar}
+svg.i .ps2{animation-name:iBar;animation-delay:calc(var(--d,0s) + 0.2s)}
+svg.i .rn1{animation-name:iRing}
+svg.i .rn2{animation-name:iRing;animation-delay:calc(var(--d,0s) + 0.14s)}
+svg.i .ln{animation-name:iSx}
+svg.i .d1{animation-name:iDot}
+svg.i .d2{animation-name:iDot;animation-delay:calc(var(--d,0s) + 0.14s)}
+svg.i .d3{animation-name:iDot;animation-delay:calc(var(--d,0s) + 0.28s)}
+svg.i .dw{animation-name:iDown}
+svg.i .rp{animation-name:iSpinE;transform-box:view-box;transform-origin:12px 12px}
+svg.i .rf{animation-name:iRoof}
+svg.i .cl1{animation-name:iRise;transform-origin:50% 100%}
+svg.i .cl2{animation-name:iRise;transform-origin:50% 100%;animation-delay:calc(var(--d,0s) + 0.1s)}
+svg.i .cl3{animation-name:iRise;transform-origin:50% 100%;animation-delay:calc(var(--d,0s) + 0.2s)}
+svg.i .cl4{animation-name:iRise;transform-origin:50% 100%;animation-delay:calc(var(--d,0s) + 0.3s)}
+svg.i .bg{animation-name:iGlow}
+svg.i .hh{animation-name:iBob}
+svg.i .hw{animation-name:iWav}
+svg.i .rl1{animation-name:iLine;transform-origin:0 50%}
+svg.i .rl2{animation-name:iLine;transform-origin:0 50%;animation-delay:calc(var(--d,0s) + 0.14s)}
+svg.i .rl3{animation-name:iLine;transform-origin:0 50%;animation-delay:calc(var(--d,0s) + 0.28s)}
+svg.i .fl{animation-name:iFlip}
+svg.i .tb1{animation-name:iBars;transform-origin:50% 100%}
+svg.i .tb2{animation-name:iBars;transform-origin:50% 100%;animation-delay:calc(var(--d,0s) + 0.2s)}
+svg.i .td{animation-name:iWave;animation-delay:calc(var(--d,0s) + 0.1s)}
+svg.i .al{animation-name:iShake;transform-origin:50% 100%}
+svg.i .ax{animation-name:iBlink;animation-delay:calc(var(--d,0s) + 0.1s)}
+svg.i .cp{animation-name:iWig}
+svg.i .sr{animation-name:iCirc}
+svg.i .lk{animation-name:iLock}
+svg.i .tr{animation-name:iTro;transform-origin:50% 100%}
+svg.i .sp1{animation-name:iTw}
+svg.i .sp2{animation-name:iTw2;animation-delay:calc(var(--d,0s) + 0.3s)}
+svg.i .im{animation-name:iSun}
+
+/* ===== Bakarhenar icons: inner motion (new parts) ===== */
+@keyframes iFlap{0%,60%,100%{transform:scaleY(1)}22%{transform:scaleY(-.6)}42%{transform:scaleY(1.06)}}
+@keyframes iMoon{0%,60%,100%{transform:rotate(0)}24%{transform:rotate(-16deg)}48%{transform:rotate(7deg)}}
+@keyframes iUp{0%,60%,100%{transform:translateY(0)}22%{transform:translateY(-2.4px)}40%{transform:translateY(.6px)}}
+svg.i .ml{animation-name:iFlap;transform-origin:50% 0}
+svg.i .mn{animation-name:iMoon;transform-origin:60% 60%}
+svg.i .ua{animation-name:iUp}
+svg.i .rn3{animation-name:iRing;animation-delay:calc(var(--d,0s) + 0.28s)}
 </style>
 </head>
 <body class="locked">
@@ -2806,7 +2920,46 @@ function saveOthersIfCatsChanged(){var sg=JSON.stringify([S.cats,S.catOv]);if(sg
 var t=function(k){return ACN[k]||(T[S.set.lang]||T.en)[k]||T.en[k]||k};
 function persist(){try{DATA[PX.active]=S;localStorage.setItem(dkey(PX.active),JSON.stringify(S));localStorage.setItem(PKEY,JSON.stringify(PX))}catch(e){toast(t('e_store'),1)}}
 function toast(m,err){var d=document.createElement('div');d.textContent=m;if(err)d.className='err';$('#toasts').appendChild(d);setTimeout(function(){d.remove()},3600)}
-function ic(n){return'<svg class="i"><use href="#'+n+'"/></svg>'}
+var ICM={
+grid:'<rect class="a sq1" x="3" y="3" width="7" height="7" rx="1"/><rect class="a sq2" x="14" y="3" width="7" height="7" rx="1"/><rect class="a sq3" x="14" y="14" width="7" height="7" rx="1"/><rect class="a sq4" x="3" y="14" width="7" height="7" rx="1"/>',
+flag:'<circle cx="12" cy="12" r="9"/><circle class="a rg2" cx="12" cy="12" r="5"/><circle class="a rg3" cx="12" cy="12" r="1"/>',
+chart:'<path d="M3 3v18h18"/><path class="a dr" pathLength="1" d="m19 9-5 5-4-4-3 3"/>',
+user:'<circle class="a uh" cx="12" cy="8" r="4"/><path class="a ub" d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
+plus:'<path class="a pl" d="M5 12h14M12 5v14"/>',
+minus:'<path class="a mi" d="M5 12h14"/>',
+out:'<path class="a ot" d="M7 17V7h10M17 17 7 7"/>',
+in:'<path class="a inn" d="M17 7 7 17M17 17H7V7"/>',
+swap:'<path class="a sw1" d="M17 3l4 4-4 4M21 7H8"/><path class="a sw2" d="M7 21l-4-4 4-4M3 17h13"/>',
+calc:'<rect x="4" y="2" width="16" height="20" rx="2"/><path class="a cd" d="M8 6h8"/><path class="a cr1" d="M8 11h.01M12 11h.01M16 11h.01"/><path class="a cr2" d="M8 15h.01M12 15h.01M16 15h.01"/><path class="a cr3" d="M8 18h.01M12 18h.01M16 18h.01"/>',
+cart:'<g class="a ct"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.7 13.4a2 2 0 0 0 2 1.6h9.7a2 2 0 0 0 2-1.6L23 6H6"/></g>',
+bell:'<path class="a bl" d="M6 9a6 6 0 0 1 12 0c0 6 2 7 2 8H4c0-1 2-2 2-8z"/><path class="a bc" d="M10 20.5a2.2 2.2 0 0 0 4 0"/>',
+clock:'<circle cx="12" cy="12" r="10"/><path class="a ck" d="M12 6v6l4 2"/>',
+trash:'<g class="a tl"><path d="M3 6h18M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></g><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6"/>',
+pen:'<path class="a pn" d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/><path class="a pl2" d="M12 20h9"/>',
+check:'<path class="a dr" pathLength="1" d="M20 6 9 17l-5-5"/>',
+share:'<circle class="a sh1" cx="18" cy="5" r="3"/><circle class="a sh2" cx="6" cy="12" r="3"/><circle class="a sh3" cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/>',
+back:'<path class="a bk" d="m9 18 6-6-6-6"/>',
+pause:'<path class="a ps1" d="M8 5v14"/><path class="a ps2" d="M16 5v14"/>',
+cal:'<rect x="3" y="4" width="18" height="18" rx="2"/><path class="a rn1" d="M8 2v4"/><path class="a rn2" d="M16 2v4"/><path class="a ln" d="M3 10h18"/>',
+more:'<circle class="a d1" cx="5" cy="12" r="1.5"/><circle class="a d2" cx="12" cy="12" r="1.5"/><circle class="a d3" cx="19" cy="12" r="1.5"/>',
+dl:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path class="a dw" d="M7 10l5 5 5-5M12 15V3"/>',
+repeat:'<g class="a rp"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></g>',
+bank:'<path class="a rf" d="M3 10 12 4l9 6"/><path class="a cl1" d="M5 10v8"/><path class="a cl2" d="M9.5 10v8"/><path class="a cl3" d="M14.5 10v8"/><path class="a cl4" d="M19 10v8"/><path d="M3 21h18"/>',
+bulb:'<path d="M9 18h6M10 21h4"/><path class="a bg" d="M12 3a6 6 0 0 0-3.5 10.9c.7.6 1 1.2 1 2.1h5c0-.9.3-1.5 1-2.1A6 6 0 0 0 12 3Z"/>',
+hand:'<circle class="a hh" cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5v1"/><path class="a hw" d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.5a5 5 0 0 1 3 4.5v1"/>',
+calchk:'<rect x="3" y="4" width="18" height="18" rx="2"/><path class="a rn1" d="M8 2v4"/><path class="a rn2" d="M16 2v4"/><path d="M3 10h18"/><path class="a dr" pathLength="1" d="m9 16 2 2 4-4"/>',
+rcpt:'<path d="M5 3v18l2.5-1.5L10 21l2-1.5 2 1.5 2.5-1.5L19 21V3l-2.5 1.5L14 3l-2 1.5L10 3 7.5 4.5Z"/><path class="a rl1" d="M9 8h6"/><path class="a rl2" d="M9 12h6"/><path class="a rl3" d="M9 16h3"/>',
+fx:'<circle cx="12" cy="12" r="9"/><path class="a fl" d="M12 7v10M14.8 9.2c-.6-.8-1.6-1.2-2.8-1.2-1.7 0-2.8.9-2.8 2s1 1.7 2.8 2 2.8.9 2.8 2-1.1 2-2.8 2c-1.2 0-2.2-.4-2.8-1.2"/>',
+trend:'<rect class="a tb1" x="3.5" y="11" width="6.5" height="9.5" rx="1.8"/><rect class="a tb2" x="14" y="3.5" width="6.5" height="17" rx="1.8"/><path class="a td" d="M12 8.5v.01M12 12.5v.01M12 16.5v.01"/>',
+alert:'<path class="a al" d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path class="a ax" d="M12 9v4M12 17h.01"/>',
+clip:'<path class="a cp" d="M21.4 11.1l-9.2 9.2a6 6 0 0 1-8.5-8.5l9.2-9.2a4 4 0 0 1 5.7 5.7l-9.2 9.2a2 2 0 0 1-2.8-2.8l8.5-8.5"/>',
+search:'<g class="a sr"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></g>',
+lock:'<rect x="4" y="11" width="16" height="10" rx="2"/><path class="a lk" d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+trophy:'<path class="a tr" d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM17 5h3v2a3 3 0 0 1-3 3M7 5H4v2a3 3 0 0 0 3 3"/>',
+spark:'<path class="a sp1" d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path class="a sp2" d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+image:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle class="a im" cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/>'};
+var icn=0;
+function ic(n){var m=ICM[n];if(!m)return'<svg class="i"><use href="#'+n+'"/></svg>';icn=(icn+1)%11;return'<svg class="i" viewBox="0 0 24 24" style="--d:-'+(icn*.47).toFixed(2)+'s">'+m+'</svg>'}
 var ACC=['cash','bank','sav'],AI={cash:'💵',bank:'🏦',sav:'🐷'},AC={cash:'#059669',bank:'#2563eb',sav:'#d97706'},ACN={},AF2={};
 function AEf(a){var e=AI[a]||'';return e.slice(0,3)==='ic:'?'💳':e}
 function syncAcc(){ACC.length=3;Object.keys(ACN).forEach(function(k){delete ACN[k]});((typeof S!=='undefined'&&S&&S.accs)||[]).forEach(function(x){ACC.push(x.id);AI[x.id]=x.emoji;AC[x.id]=x.color;ACN[x.id]=x.name;if(S.acur&&!S.acur[x.id])S.acur[x.id]=x.cur||'IQD'})}
@@ -3027,14 +3180,30 @@ async function exportXlsx(){if(!window.XLSX){toast(t('e_lib'),1);return}var D=re
 function acctAv(){return'<label class="gav"><input type="file" id="avf" accept="image/*" hidden>'+avatar(72)+'<span class="gav-b">'+ic('pen')+'</span></label>'}
 /* ===== Bakarhenar (profile / settings) ===== */
 var ubTab=(function(){try{var v=localStorage.getItem('dahati-ub-tab');return v==='prefs'||v==='data'?v:'look'}catch(e){return'look'}})();
-var UBS=function(d){return'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">'+d+'</svg>'};
-var UBI={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 7.5l8.5 6 8.5-6"/>',lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>',
- sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',moon:'<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/>',auto:'<circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
- palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>',globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
- bell:'<path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/>',cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/>',
- wallet:'<path d="M3 7a2 2 0 0 1 2-2h12v4"/><path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><circle cx="16.5" cy="14.5" r="1"/>',folder:'<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>',
- dl:'<path d="M12 4v11M7 11l5 5 5-5M5 20h14"/>',up:'<path d="M12 16V5M7 9l5-5 5 5M5 20h14"/>',trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
- db:'<ellipse cx="12" cy="6" rx="8" ry="3"/><path d="M4 6v12c0 1.7 3.6 3 8 3s8-1.3 8-3V6M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',warn:'<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',spark:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/>',chev:'<path d="M15 6l-6 6 6 6"/>'};
+var ubn=0;var UBS=function(d){ubn=(ubn+1)%11;return'<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" style="--d:-'+(ubn*.47).toFixed(2)+'s">'+d+'</svg>'};
+var UBI={
+ user:'<circle class="a uh" cx="12" cy="8" r="4"/><path class="a ub" d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/>',
+ mail:'<rect x="3" y="5" width="18" height="14" rx="3"/><path class="a ml" d="M3.5 7.5l8.5 6 8.5-6"/>',
+ lock:'<rect x="5" y="11" width="14" height="10" rx="3"/><path class="a lk" d="M8 11V8a4 4 0 0 1 8 0v3"/>',
+ sun:'<circle class="a im" cx="12" cy="12" r="4"/><g class="a ck"><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g>',
+ moon:'<path class="a mn" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/><path class="a sp2" d="M18 3.5v3M16.5 5h3"/>',
+ auto:'<circle cx="12" cy="12" r="9"/><path class="a rp" d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/>',
+ palette:'<path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.5-2.2-.5-1.2.3-2.3 1.6-2.3H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><circle class="a d1" cx="7.5" cy="11" r="1"/><circle class="a d2" cx="10" cy="7" r="1"/><circle class="a d3" cx="15" cy="7.5" r="1"/>',
+ globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path class="a mi" d="M12 3c2.5 2.5 3.5 5.5 3.5 9S14.5 18.5 12 21c-2.5-2.5-3.5-5.5-3.5-9S9.5 5.5 12 3z"/>',
+ bell:'<path class="a bl" d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path class="a bc" d="M10 21h4"/>',
+ cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path class="a dr" pathLength="1" d="M9 15l2 2 4-4"/>',
+ shield:'<path class="a bg" d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path class="a dr" pathLength="1" d="M8.5 12l2.5 2.5 4.5-4.5"/>',
+ wallet:'<path d="M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2"/><path class="a rf" d="M3 7a2 2 0 0 1 2-2h12v4"/><circle class="a sh1" cx="16.5" cy="14.5" r="1"/>',
+ folder:'<path d="M3 9a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path class="a rf" d="M3 9V6a1 1 0 0 1 1-1h5l2 2"/>',
+ dl:'<path class="a dw" d="M12 4v11M7 11l5 5 5-5"/><path d="M5 20h14"/>',
+ up:'<path class="a ua" d="M12 16V5M7 9l5-5 5 5"/><path d="M5 20h14"/>',
+ trash:'<g class="a tl"><path d="M4 7h16M9 7V4h6v3"/></g><path d="M10 11v6M14 11v6M6 7l1 13h10l1-13"/>',
+ sliders:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle class="a sw1" cx="16" cy="7" r="2"/><circle class="a sw2" cx="8" cy="17" r="2"/>',
+ db:'<ellipse class="a rn1" cx="12" cy="6" rx="8" ry="3"/><path class="a rn2" d="M4 6v6c0 1.7 3.6 3 8 3s8-1.3 8-3V6"/><path class="a rn3" d="M4 12v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/>',
+ warn:'<path class="a al" d="M12 3l10 18H2z"/><path class="a ax" d="M12 10v5M12 18v.5"/>',
+ clock:'<circle cx="12" cy="12" r="9"/><path class="a ck" d="M12 7v5l3 2"/>',
+ spark:'<path class="a sp1" d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path class="a sp2" d="M19 3v3M17.5 4.5h3"/>',
+ chev:'<path class="a bk" d="M15 6l-6 6 6 6"/>'};
 function acctForm(){var signed=window.gSigned&&window.gSigned(),hasPh=S.user.av&&S.user.av.img;
  return'<div class="gform ubf"><div class="ubr"><span class="ubi">'+UBS(UBI.user)+'</span><div class="ubc"><small>'+t('fullname')+'</small><input id="un" value="'+esc(S.user.name)+'" maxlength="50" autocomplete="name"></div></div>'+
  '<div class="ubr"><span class="ubi">'+UBS(UBI.mail)+'</span><div class="ubc"><small>'+t('email')+'</small><input id="ue" type="email" dir="ltr" value="'+esc(S.user.email)+'"'+(signed?' readonly':'')+' autocomplete="email"></div>'+(signed?'<span class="ubl">'+UBS(UBI.lock)+'</span>':'')+'</div>'+
@@ -4467,6 +4636,8 @@ document.addEventListener('keydown',function(e){if(e.key==='Escape'&&AVX.open)av
   if(page!=='home'){H.go({p:'home'});return}
   ask(t('exitq'),doExit)}
  window.dhBack=back;
+ document.addEventListener('focusin',function(e){if(/^(INPUT|TEXTAREA|SELECT)$/.test((e.target||{}).tagName))document.documentElement.classList.add('kbd')});
+ document.addEventListener('focusout',function(){document.documentElement.classList.remove('kbd')});
  if(A&&A.addListener){try{A.addListener('backButton',function(){back()});return}catch(e){}}
  var push=function(){try{history.pushState({dh:1},'')}catch(e){}};
  try{history.replaceState({dh:0},'')}catch(e){}
